@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "tables": {
+      "$code": { ".read": "auth != null", ".write": "auth != null" }
+    },
+    "locks": {
+      "$k": { ".read": "auth != null", ".write": "auth != null" }
+    },
+    "presence": {
+      "$code": {
+        ".read": "auth != null",
+        "$uid": { ".write": "auth != null && auth.uid === $uid" }
+      }
+    }
+  }
+}

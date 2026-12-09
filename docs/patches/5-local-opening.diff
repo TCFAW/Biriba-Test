@@ -1,0 +1,9 @@
+--- local-opening.js
++++ tests/local-opening.js
+@@ -28,5 +28,5 @@
+ function packetTray(r,mine) {
+  const choices=B.availablePackets(r);
+  const pick=mine&&r.phase==='packet';
+- return `<div class="packet-tray" role="group" aria-label="[0,1]}$<"الباكيهين.map(i=>`<button class="packet-slot ${choices.includes(i)?'':'taken'}" data-act="choosePacket" data-packet="${i}" ${!pick||!choices.includes(i)||S.busy?'disabled':''} aria-label="${(choices.includes(i)?'باكيه ':'اتاخد باكيه ')+AR(i+1)}"><span class="packet-back" aria-hidden="true">${choices.includes(i)?'♠':'✓'}</span></button>`).join('')}</div>`;
++ return `<div class="packet-tray" role="group" aria-label="الباكيهين">${[0,1].map(i=>`<button class="packet-slot ${choices.includes(i)?'':'taken'}" data-act="choosePacket" data-packet="${i}" ${!pick||!choices.includes(i)||S.busy?'disabled':''} aria-label="${(choices.includes(i)?'باكيه ':'اتاخد باكيه ')+AR(i+1)}"><span class="packet-back" aria-hidden="true">${choices.includes(i)?'♠':'✓'}</span></button>`).join('')}</div>`;
+ }

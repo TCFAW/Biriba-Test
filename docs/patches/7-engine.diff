@@ -1,0 +1,66 @@
+--- engine
++++ engine
+@@ -99,7 +99,7 @@
+     G.dealer = (G.dealer + 1) % 4; G.rn++;
+     G.r = {
+       n: G.rn, trump: isJ(up) ? -1 : suit(up), stock: deck, pile: [up], hands, packets,
+-      pk: [false, false], pkHolder: [-1, -1], pkPlayed: [false, false], packetChoice: null,
++      seen: [[], [], [], []], pk: [false, false], pkHolder: [-1, -1], pkPlayed: [false, false], packetChoice: null,
+       melds: [[], []], mid: 1, turn: (G.dealer + 1) % 4, phase: 'draw', tn: 1,
+       need: G.extra ? [90, 90] : G.scores.map(needFor), startMelds: 0, last: false, undo: null, log: [], res: null,
+     };
+@@ -236,7 +236,7 @@
+       if (G.status !== 'lobby') no('اللعب بدأ خلاص');
+       const i = a.seat != null ? a.seat : G.seats.findIndex(x => !x);
+       if (i < 0 || i > 3 || G.seats[i]) no('مفيش مكان فاضي');
+-      const lv = ['easy', 'medium', 'hard'].includes(a.level) ? a.level : 'medium';
++      const lv = ['easy', 'medium', 'hard', 'pro'].includes(a.level) ? a.level : 'medium';
+       G.seats[i] = { id: 'bot' + i, name: 'كمبيوتر ' + '١٢٣٤'[i], bot: lv };
+     },
+     kick(G, seat, a) {
+@@ -265,7 +265,9 @@
+       if (a.src === 'pile') {
+         if (r.last && !canGoOut(r, team(seat))) no('الكومة خلصت — اقفل الجولة');
+         if (!r.pile.length) no('الأرض فاضية');
+-        const n = r.pile.length; h.push(...r.pile); r.pile = [];
++        const n = r.pile.length; h.push(...r.pile);
++        // everyone saw these cards go into this hand: public knowledge until they are played
++        r.seen = r.seen || [[], [], [], []]; r.seen[seat].push(...r.pile); r.pile = [];
+         log(G, seat, `خد الأرض (${n})`);
+       } else {
+         if (r.last) no('الكومة خلصت — خد الأرض أو اقفل الجولة');
+@@ -274,7 +276,7 @@
+       }
+       markPlayed(r, seat);
+       r.phase = 'play'; r.startMelds = r.melds[team(seat)].length;
+-      r.undo = JSON.stringify({ hands: r.hands, packets: r.packets, pk: r.pk, pkHolder: r.pkHolder, pkPlayed: r.pkPlayed, melds: r.melds, mid: r.mid, log: r.log });
++      r.undo = JSON.stringify({ seen: r.seen || null, hands: r.hands, packets: r.packets, pk: r.pk, pkHolder: r.pkHolder, pkPlayed: r.pkPlayed, melds: r.melds, mid: r.mid, log: r.log });
+     },
+     meld(G, seat, a) {
+       needTurn(G, seat, 'play');
+@@ -303,6 +305,7 @@
+         log(G, seat, 'نزّل فتحة');
+       }
+       r.hands[seat] = removeAll(r.hands[seat], cards);
++      if (r.seen) r.seen[seat] = removeAll(r.seen[seat], cards);
+       afterEmpty(G, seat);
+     },
+     flip(G, seat, a) {
+@@ -324,6 +327,7 @@
+       checkNeed(G, seat);
+       markPlayed(r, seat);
+       r.hands[seat] = removeAll(r.hands[seat], [a.card]);
++      if (r.seen) r.seen[seat] = removeAll(r.seen[seat], [a.card]);
+       r.pile.push(a.card);
+       log(G, seat, 'رمى ' + label(a.card));
+       if (!r.hands[seat].length) {
+@@ -336,7 +340,8 @@
+     undo(G, seat) {
+       needTurn(G, seat, 'play');
+       if (!G.r.undo) no('مفيش حاجة ترجع');
+-      Object.assign(G.r, JSON.parse(G.r.undo));
++      const u = JSON.parse(G.r.undo); if (u.seen == null) delete u.seen;
++      Object.assign(G.r, u);
+     },
+     choosePacket(G, seat, a) {
+       needTurn(G, seat, 'packet');

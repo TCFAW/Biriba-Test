@@ -1,0 +1,95 @@
+--- AI (قبل)
++++ AI (بعد)
+@@ -16,6 +16,7 @@
+   const okWild = (c, su, ctx) => ctx.trump == null || ctx.trump < 0 || su !== ctx.trump || ctx.forced || (!B.isJ(c) && B.suit(c) === su);
+   function forcedWild(G, t, P, needNow, wantOut) {
+     const r = G.r, hand = r.hands[G.r.turn];
++    if (P && P.forceW) return true; // hard/pro: a wild in hand is worth more on the table
+     return !!needNow || r.stock.length <= 4 || (!r.melds[t].some(B.isBiriba) && r.stock.length <= 12) || (wantOut && hand.length <= 3);
+   }
+   const setsOK = (r, t, seat) => r.pk[t] && (r.pkPlayed[t] || r.pkHolder[t] === seat);
+@@ -27,7 +28,14 @@
+     // hard: also keeps jokers for clean/late biribas and avoids discarding next to what is on the pile
+     hard: { pile: 'eval', pileBar: 0, pileCost: 0.05, hard: true, wildBir: 'always', wildPairs: 'bigHand', wildAddAny: false, guard: true, near: 60, ptsW: 0.6, noise: 0, addSkip: 0, smartOut: true, serW: 32 },
+   };
+-  const NAMES = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' };
++  /* Levels tuned by thousands of computer-vs-computer rounds:
++     hard: takes the pile once it has 2 cards (or 1 useful card), but late in the round leaves a pile it
++           cannot use (it would only be penalty points in hand); reads the cards the next player took from
++           the pile and does not feed them; uses its wilds instead of sitting on them.
++     pro:  all of that, plus it builds melds with a wild early and stops taking useless piles sooner. */
++  LV.hard = { ...LV.hard, pro: true, danger: 1, pileBar: -1e9, minPile: 2, late: 12, lateG: 0, forceW: 1, wp: 0 };
++  LV.pro = { ...LV.hard, late: 18, wp: 1 };
++  const NAMES = { easy: 'سهل', medium: 'متوسط', hard: 'صعب', pro: 'محترف' };
+ 
+   function rng(seed) {
+     let a = seed >>> 0;
+@@ -128,7 +136,9 @@
+     const gainNow = handValue(hand.concat(pile), own, allow, 0, r.trump) - handValue(hand, own, allow, 0, r.trump);
+     // future (sertina) value only counts while there is time left to use it, and never alone for a small pile
+     const gain = P.serW && r.stock.length > 8 ? handValue(hand.concat(pile), own, allow, P.serW, r.trump) - handValue(hand, own, allow, P.serW, r.trump) : gainNow;
+-    if (gainNow <= 0 && pile.length < 3 && !pile.some(isW)) return false;
++    if (gainNow <= 0 && pile.length < (P.minPile || 3) && !pile.some(isW)) return false;
++    // late in the round a pile we cannot use is just penalty points in hand when someone goes out
++    if (P.late && gainNow <= 0 && !pile.some(isW) && (r.stock.length <= P.late || (B.canGoOut(r, 1 - t) && [1, 3].map(d => r.hands[(seat + d) % 4].length).some(n => n <= 3)))) return false;
+     const wilds = pile.filter(isW).length;
+     const toBiriba = pile.some(c => !isW(c) && own.some(m => m.c.length === 6 && fits(m, c))) || pile.some(c => isW(c) && own.some(m => m.c.length === 6 && m.w < 0 && fits(m, c) && okWild(c, m.s, { trump: r.trump })));
+     const score = gain + wilds * 25 + (toBiriba ? 120 : 0) - P.pileCost * B.sum(pile);
+@@ -186,6 +196,11 @@
+     const oppSets = r.pk[1 - t] && r.pkPlayed[1 - t];
+     const pileNat = r.pile.filter(c => !isW(c));
+     const sc = new Map();
++    // what the next opponent gains from the pile if this card goes on top (they know their own cards; we know the ones they took)
++    const o = (seat + 1) % 4, ko = (r.seen && r.seen[o]) || [], oAllow = setsOK(r, 1 - t, o);
++    const pileV = X => handValue(ko.concat(X), opp, oAllow, 0, r.trump) - handValue(ko, opp, oAllow, 0, r.trump);
++    const base = P.pro ? pileV(r.pile) : 0;
++    const danger = c => Math.max(0, pileV(r.pile.concat(c)) - base);
+     for (const c of hand) {
+       if (isW(c)) { sc.set(c, B.isJ(c) ? 1e6 : 5e5); continue; }
+       let k = 0;
+@@ -209,6 +224,7 @@
+           || (oppSets && pileNat.some(d => B.rank(d) === B.rank(c)));
+         if (near) k += P.near;
+       }
++      if (P.pro) k += P.danger * danger(c);
+       sc.set(c, k - B.pts(c) * P.ptsW + rnd() * P.noise);
+     }
+     return hand.slice().sort((a, b) => sc.get(a) - sc.get(b));
+@@ -224,8 +240,9 @@
+     return put - left > -B.sum(r.hands[seat]);
+   }
+ 
++
+   // Plays one whole turn. Returns every intermediate state (for animation); the last one is the result.
+-  function turn(G0, seat, level, rnd = Math.random, onAction) {
++  function turn(G0, seat, level, rnd = Math.random, onAction, force) {
+     const P = LV[level] || LV.medium, t = seat % 2;
+     let G = G0;
+     const steps = [];
+@@ -254,7 +271,7 @@
+           trump: r.trump, forced,
+           allowSet: allow,
+           wBir: P.wildBir === 'always' || r.stock.length < 30,
+-          wPairs: P.pile === 'easy' || closing || urgent,
++          wPairs: P.pile === 'easy' || closing || urgent || P.wp === 1,
+           preferWild: P.pile !== 'easy',
+         };
+         if (own.length && !needNow && rnd() >= P.addSkip) {
+@@ -292,14 +309,15 @@
+         if (live() && !tryA({ k: 'endLast' })) { tryA({ k: 'undo' }); tryA({ k: 'endLast' }); }
+         return steps;
+       }
+-      const pile = choosePile(G, seat, P, rnd);
++      const pile = force && force.src ? force.src === 'pile' : choosePile(G, seat, P, rnd);
+       if (!tryA({ k: 'draw', src: pile ? 'pile' : 'stock' })) tryA({ k: 'draw', src: pile ? 'stock' : 'pile' });
+     }
+     if (!live()) return steps;
+     play();
+     if (!live()) return steps;
+     if (G.r.last) { if (!tryA({ k: 'endLast' })) { tryA({ k: 'undo' }); tryA({ k: 'endLast' }); } return steps; }
+-    for (const c of discardOrder(G, seat, P, rnd)) if (tryA({ k: 'discard', card: c })) { choosePacket(); return steps; }
++    const order = discardOrder(G, seat, P, rnd);
++    for (const c of order) if (tryA({ k: 'discard', card: c })) { choosePacket(); return steps; }
+     if (tryA({ k: 'undo' })) for (const c of discardOrder(G, seat, P, rnd)) if (tryA({ k: 'discard', card: c })) { choosePacket(); return steps; }
+     return steps;
+   }

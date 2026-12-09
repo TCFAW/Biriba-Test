@@ -1,0 +1,38 @@
+--- online/index.html
++++ index.html
+@@ -3,9 +3,12 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+-<title>بريبا أونلاين</title>
++<title>بريبا</title>
+ <script>window.addEventListener('error', function (e) { var a = document.getElementById('app'); if (a && /بتحمّل/.test(a.textContent)) { var p = document.createElement('p'); p.style.color = '#ffb3a1'; p.textContent = 'حصل خطأ: ' + (e.message || e); a.appendChild(p); } });</script>
+ <meta name="theme-color" content="#030b09">
++<link rel="manifest" href="manifest.webmanifest">
++<link rel="apple-touch-icon" href="icon-180.png">
++<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+@@ -1417,9 +1420,9 @@
+ const clone = o => JSON.parse(JSON.stringify(o));
+ const sleep = ms => new Promise(r => setTimeout(r, ms));
+ const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+-const RELEASE = 'بريبا أونلاين · تجريبية';
+-const ROOM_API = true;
+-const LOCAL_SAVE = 'biriba.online-site.local.v9';
++const RELEASE = 'بريبا أوفلاين';
++const ROOM_API = false;
++const LOCAL_SAVE = 'biriba.local.v9';
+ const TAB = Math.random().toString(36).slice(2, 8);
+ const SUITORD = [0, 1, 3, 2];
+ const LVN = { easy: 'سهل', medium: 'متوسط', hard: 'صعب', pro: 'محترف' };
+@@ -3296,7 +3299,7 @@
+ addEventListener('resize', () => { cancelAnimationFrame(rzT); rzT = requestAnimationFrame(() => { if (document.querySelector('.g')) render(); }); });
+ render();
+ (async () => {
+-  if (!ROOM_API) { S.ready=true; render(); return; }
++  if (!ROOM_API) { if(/^https?:/.test(location.protocol) && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{}); S.ready=true; render(); return; }
+   const cu = window.claude && window.claude.use;
+   if (!cu) {
+     if (window.FB_CONFIG) {

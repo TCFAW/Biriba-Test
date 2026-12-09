@@ -1,0 +1,59 @@
+--- tests/test-online.mjs
++++ tests/test-online.mjs
+@@ -2,9 +2,10 @@
+ import { DatabaseSync } from 'node:sqlite';
+ import { readFileSync } from 'node:fs';
+ import vm from 'node:vm';
+-import worker from './dist/server/index.js';
++import worker from '../deploy/cloudflare/worker/index.mjs';
++const here=f=>new URL(f,import.meta.url);
+ const sql=new DatabaseSync(':memory:');
+-for(const f of ['0000_rooms.sql','0001_room_expiry.sql','0002_match_rewards.sql','0003_purchases.sql','0004_equipped.sql','0005_quick_comments.sql','0006_daily_win_rewards.sql'])sql.exec(readFileSync('drizzle/'+f,'utf8'));
++for(const f of ['0000_rooms.sql','0001_room_expiry.sql','0002_match_rewards.sql','0003_purchases.sql','0004_equipped.sql','0005_quick_comments.sql','0006_daily_win_rewards.sql'])sql.exec(readFileSync(here('../deploy/cloudflare/migrations/'+f),'utf8'));
+ const DB={prepare(q){return {bind(...p){return {first:async()=>sql.prepare(q).get(...p)??null,run:async()=>({meta:sql.prepare(q).run(...p)}),all:async()=>({results:sql.prepare(q).all(...p)})};}}},async batch(stmts){sql.exec('BEGIN');try{const out=[];for(const st of stmts)out.push(await st.run());sql.exec('COMMIT');return out;}catch(e){sql.exec('ROLLBACK');throw e;}}};
+ const token=i=>String(i).padStart(64,'0');
+ async function req(path, json, key) {
+@@ -48,7 +49,7 @@
+ g=results.find(x=>x.status===200).data.game;
+ assert.equal(g.r.hands[first].length,12);
+ assert.equal(g.r.undo,'{}');
+-const clientScript=[...readFileSync('browser/index.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).find(x=>x.includes('const B ='));
++const clientScript=[...readFileSync(here('../online/index.html'),'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).find(x=>x.includes('const B ='));
+ const clientEngine=vm.runInNewContext(clientScript+'\nB');
+ assert.deepEqual(g.r.log,[]);
+ assert.equal(clientEngine.apply(g,first,{k:'discard',card:g.r.hands[first][0]}).err,undefined);
+@@ -76,12 +77,12 @@
+ assert.equal((await a2(guest2.token,g2.v,{k:'addBot'})).status,400);
+ assert.equal((await a2(own2.token,g2.v,{k:'kick',seat:1})).status,400);
+ g2=(await a2(own2.token,g2.v,{k:'addBot',level:'easy'})).data.game;
+-assert.equal(g2.seats[2].bot,'hard');
++assert.equal(g2.seats[2].bot,'pro');
+ assert.equal((await a2(guest2.token,g2.v,{k:'kick',seat:2})).status,400);
+ g2=(await a2(own2.token,g2.v,{k:'kick',seat:2})).data.game;
+ assert.equal(g2.seats[2],null);
+ for(let j=0;j<2;j++)g2=(await a2(own2.token,g2.v,{k:'addBot'})).data.game;
+-assert.equal(g2.seats.filter(p=>p?.bot==='hard').length,2);
++assert.equal(g2.seats.filter(p=>p?.bot==='pro').length,2);
+ g2=(await a2(own2.token,g2.v,{k:'start'})).data.game;
+ assert.equal(g2.status,'playing');
+ assert.equal((await a2(own2.token,g2.v,{k:'addBot'})).status,400);
+@@ -216,8 +217,8 @@
+ assert.ok(messages.data.game.r.hands[0].every(x=>x===null));
+ console.log('PASS: fixed quick comments authenticated, throttled, delivered to others, leave game revision unchanged');
+ 
+-const rawEngine=readFileSync('browser/index.html','utf8');
+-const opener=readFileSync('opening.mjs','utf8')+readFileSync('local-opening.js','utf8');
++const rawEngine=readFileSync(here('../online/index.html'),'utf8');
++const opener=readFileSync(here('opening.mjs'),'utf8')+readFileSync(here('local-opening.js'),'utf8');
+ const local=vm.runInNewContext([...rawEngine.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .map(x=>x[1]).find(x=>x.includes('const B ='))+'\n'+opener+'\n({moveLocalWithOpening,durableLocalGame})');
+ const fixture=JSON.parse(JSON.stringify(seed));fixture.r.melds[0]=[];fixture.r.phase='play';fixture.r.turn=0;fixture.r.startMelds=0;
+@@ -335,7 +336,7 @@
+ }finally{Date.now=realDateNow;}
+ console.log('PASS: loss gold, one first-win prize per Cairo day, day rollover, and no level-bonus duplication');
+ 
+-const handSource=readFileSync('browser/index.html','utf8').match(/function splitHandRows\(hand\) \{[^}]+\}/)?.[0];
++const handSource=readFileSync(here('../online/index.html'),'utf8').match(/function splitHandRows\(hand\) \{[^}]+\}/)?.[0];
+ assert.ok(handSource);
+ const splitHandRows=vm.runInNewContext(handSource+'; splitHandRows');
+ for(const [n,sizes] of [[0,[0]],[9,[9]],[10,[10]],[11,[6,5]],[12,[6,6]],[20,[10,10]],[21,[11,10]],[37,[19,18]]]){

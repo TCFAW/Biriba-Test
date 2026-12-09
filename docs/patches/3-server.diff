@@ -1,0 +1,29 @@
+--- server.mjs
++++ server.mjs
+@@ -73,7 +73,7 @@
+   if(!moves.length){
+     moves=[];
+     const plan=playDraft(g,seat,g.opening?.actions||[]).sim || g;
+-    AI.turn(plan,seat,'hard',secureRnd,a=>moves.push(a));
++    AI.turn(plan,seat,'pro',secureRnd,a=>moves.push(a));
+     if(!moves.length)timerMove(plan,a=>moves.push(a));
+   }
+   if(!moves.length)return null;
+@@ -104,7 +104,7 @@
+     case 'start':return host?{k:'start',rnd:secureRnd}:null;
+     case 'next':case 'rematch':return {k:raw.k,rnd:secureRnd};
+     case 'timer':return host&&[30,60,90].includes(raw.sec)?{k:'timer',sec:raw.sec}:null;
+-    case 'addBot':return host&&g.status==='lobby'?{k:'addBot',level:'hard'}:null;
++    case 'addBot':return host&&g.status==='lobby'?{k:'addBot',level:'pro'}:null;
+     case 'kick':return host&&g.status==='lobby'&&Number.isInteger(raw.seat)&&raw.seat>=0&&raw.seat<4&&g.seats[raw.seat]?.bot?{k:'kick',seat:raw.seat}:null;
+     case 'sit':return Number.isInteger(raw.seat)&&raw.seat>=0&&raw.seat<4?{k:'sit',seat:raw.seat,id:me.id,name:me.name}:null;
+     case 'choosePacket':return [0,1].includes(raw.packet)?{k:'choosePacket',packet:raw.packet}:null;
+@@ -206,7 +206,7 @@
+     }
+     if(v.rev!==row.rev)return stale();
+     let next;
+-    const botTurn=g.status==='playing'&&g.seats[g.r.turn]?.bot==='hard';
++    const botTurn=g.status==='playing'&&['hard','pro'].includes(g.seats[g.r.turn]?.bot);
+     const age=g.status==='playing' ? Date.now()-(g.r.tAt||Date.now()) : -1;
+     const timed=!botTurn&&g.status==='playing'&&age>=(g.timer||60)*1000;
+     if(v.a?.k==='botTurn'){

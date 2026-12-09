@@ -1,5 +1,5 @@
 /* Biriba offline cache: the game itself works without internet; online tables need it. */
-const V = 'biriba-v3';
+const V = 'biriba-v4';
 const SHELL = ['index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

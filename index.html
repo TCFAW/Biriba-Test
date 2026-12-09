@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بريبا</title>
 <script>window.addEventListener('error', function (e) { var a = document.getElementById('app'); if (a && /بتحمّل/.test(a.textContent)) { var p = document.createElement('p'); p.style.color = '#ffb3a1'; p.textContent = 'حصل خطأ: ' + (e.message || e); a.appendChild(p); } });</script>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <meta name="theme-color" content="#030b09">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="بريبا">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 /* VOICE: a warm card night at the café table — friendly, a little festive
    IDEA: the screen is the felt card table itself
@@ -37,7 +35,132 @@ input{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border-radius
 .wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,12px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>
+.opening-bar{grid-area:us;align-self:end;z-index:5;position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:5px;border:1px solid var(--gold);border-radius:10px;background:#0a3428;color:var(--ink);box-shadow:0 2px 12px #0007}
+.bot-note{display:block;color:var(--gold);font-size:11px}.opening-bar .btn{min-height:36px;padding:4px 8px;font-size:12px}.opening-bar small{font-size:12px;margin-inline-end:4px}.g:has(.opening-bar) .zone.zus .melds{padding-bottom:52px}
+</style><style>:root[data-table="table-midnight"],.cos-preview[data-table="table-midnight"]{--felt:#24316b;--felt2:#11142f}
+:root[data-table="table-midnight"] .zl{background:#1a234f}
+:root[data-back="back-royal"] .cd.back,.cos-preview[data-back="back-royal"] .cd.back{background:repeating-linear-gradient(45deg,#232659 0 5px,#664d94 5px 9px,#d6b36b 9px 11px);border-color:#fff3cf}
+.cos-preview[data-back="back-default"] .cd.back{background:repeating-linear-gradient(45deg,#7a1d2b 0 6px,#8f2737 6px 12px);border-color:var(--card)}
+.cos-avatar{display:inline-grid;place-items:center;flex:none;width:42px;height:42px;border:2px solid var(--line);border-radius:50%;background:#162b26;color:#fff3d2;font-size:22px;font-family:system-ui,sans-serif}
+:root[data-frame="frame-gold"] .cos-home .cos-avatar,.cos-preview[data-frame="frame-gold"] .cos-avatar{border:3px double #ffe199;box-shadow:0 0 0 2px #b98a2f,0 0 12px #b98a2f80}
+.cos-home,.cos-nav{display:flex;align-items:center;gap:8px}.cos-home{max-width:440px;margin:12px auto 0}.cos-nav .btn,.cos-home .btn{flex:1;padding-inline:8px}.cos-nav [aria-current],.cos-avatars [aria-pressed="true"],.cos-actions [aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.cos-page{max-width:560px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom));display:grid;gap:12px}.cos-page h2,.cos-page h3,.cos-page p,.cos-page dl{margin:0}.cos-back{justify-self:start}
+.cos-wallet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;text-align:center}.cos-wallet div{background:var(--panel);border-radius:8px;padding:5px 1px}.cos-wallet dt{font-size:12px;color:var(--dim)}.cos-wallet dd{margin:0;font-weight:800;overflow-wrap:anywhere}
+.cos-preview{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:14px;min-height:92px;padding:12px;background:radial-gradient(var(--felt),var(--felt2));border:1px solid var(--gold)}.cos-preview>div:first-child{display:flex;align-items:center;gap:9px;min-width:0}.cos-preview b{overflow-wrap:anywhere}.cos-preview .cd{--w:35px;flex:none}.cos-preview small{color:var(--dim)}
+.cos-item{display:grid;grid-template-columns:1fr auto;align-items:center;margin:5px 0 0;padding:8px;border-radius:10px;background:var(--panel);gap:6px}.cos-item small{display:block;color:var(--dim)}.cos-actions,.cos-avatars{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.cos-avatars{border:1px solid var(--line);border-radius:10px;margin:0}.cos-actions .btn{font-size:13px;padding:8px;min-height:44px}.cos-status:empty{display:none}
+@media(max-width:360px){.cos-item{grid-template-columns:1fr}.cos-actions .btn{flex:1}.cos-wallet dt{font-size:11px}}
+.progress-card,.beta-settings{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid;gap:8px}
+.progress-card summary,.beta-settings summary{cursor:pointer;color:var(--gold);padding:3px 0;font-weight:700}
+.progress-card label{display:grid;gap:5px}.progress-card progress{width:100%;accent-color:#e9bc4f}
+.progress-card ol{list-style:none;margin:6px 0;padding:0;display:grid;gap:5px}
+.progress-card li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:center}
+.progress-card li b,.progress-title,.beta-tag{color:var(--gold);font-weight:800}
+.beta-settings:not([open]):is(details){display:block}.beta-settings p{margin:5px 0}
+.beta-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.beta-actions input{flex:1;min-width:140px}
+.beta-actions select{background:#123b2b;color:#fff;border:1px solid var(--line);border-radius:9px;padding:8px;min-height:44px}
+:is(:root,.cos-preview)[data-back="back-starter"] .cd.back{background:repeating-linear-gradient(48deg,#084b35 0 6px,#125c40 6px 10px,#cdab54 10px 11px);border-color:#e7ce8a}
+:is(:root,.cos-preview)[data-back="back-champion"] .cd.back{background:repeating-linear-gradient(135deg,#241708 0 5px,#664216 5px 9px,#e5bc58 9px 11px);border-color:#ffe2a1}
+:is(:root,.cos-preview)[data-table="table-royal"]{--felt:#146748;--felt2:#07372b}
+:is(:root,.cos-preview)[data-table="table-emerald"]{--felt:#1c8264;--felt2:#055145}
+:is(:root,.cos-preview)[data-frame="frame-rookie"] .cos-avatar{border-color:#84d0ab;box-shadow:0 0 0 2px #326f52}
+:is(:root,.cos-preview)[data-frame="frame-king"] .cos-avatar{border:3px double #f8d15c;box-shadow:0 0 0 2px #ecc46555,0 0 10px #ecc46580}
+:is(:root,.cos-preview)[data-frame="frame-elite"] .cos-avatar{border:3px ridge #9cd6cc;box-shadow:0 0 0 2px #3aa98f,0 0 11px #51ccba80}
+:is(:root,.cos-preview)[data-frame="frame-legend"] .cos-avatar{border:4px double #fff2b0;box-shadow:0 0 0 2px #e7ab39,0 0 12px #edc34e; background-image:radial-gradient(#4a593c,#1e3026)}
+.biriba-gold-entry .g{animation:biribaGoldEntry .65s ease-out}
+@keyframes biribaGoldEntry{from{box-shadow:inset 0 0 0 8px #e9b73a,inset 0 0 42px #ffdd82;opacity:.94}}
+@media(prefers-reduced-motion:reduce){.biriba-gold-entry .g{animation:none}}
+</style><style>.cos-home .nav-tile,.cos-nav .nav-tile{display:grid;place-items:center;align-content:center;gap:4px;min-height:66px;line-height:1.15;font-size:13px;font-weight:750;padding:6px 4px;text-align:center}
+.nav-icon{width:24px;height:24px;color:var(--gold)}.cos-home .cos-avatar{width:34px;height:34px;font-size:18px}
+html[lang=en] body{font-family:system-ui,-apple-system,sans-serif}
+html[lang=en] .help{text-align:left}html[lang=en] .help ul{padding-inline-start:1.35em}
+html[lang=en] .opening-bar small{white-space:nowrap}html[lang=en] .opening-bar .btn{padding-inline:5px}
+html[lang=en] .ml .bd.pure{direction:ltr}
+</style><style>.main-menu,.flow-screen{max-width:540px;margin-inline:auto}
+.main-menu .start{margin-top:14px}
+.main-menu .start>.btn{width:100%;min-height:52px;text-align:start;font-size:16px}
+.flow-screen{padding:0 16px max(20px,env(safe-area-inset-bottom));min-height:100dvh}
+.flow-head{position:sticky;top:0;z-index:8;padding:max(env(safe-area-inset-top),10px) 0 10px;background:var(--felt2);border-bottom:1px solid var(--line)}
+.flow-head h2{margin-top:10px}
+.nav-back{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.nav-back span{font-size:24px;line-height:.75}
+html[dir=rtl] .nav-back span{transform:scaleX(-1)}
+.home-rules>.nav-back,.cos-page>.nav-back{position:sticky;top:max(5px,env(safe-area-inset-top));z-index:8;background:var(--felt2);justify-self:start}
+.room-danger{border-color:#f2a1a1!important;color:#ffe2df!important;background:#622e35!important}
+.end-room .row{justify-content:center}
+.end-room p{margin:10px 0 16px;text-align:center}
+
+/* Stable top and tab controls, inspired by the motion in the reference, not its artwork. */
+.app-shell{height:100vh;height:100dvh;min-height:0;width:100%;display:grid;grid-template-areas:"top" "stage" "dock";grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(110% 80% at 50% 0,var(--felt),var(--felt2));overflow:hidden}
+.shell-top{grid-area:top;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(5px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 5px max(14px,env(safe-area-inset-left));background:#122922;border-bottom:1px solid #e0b97537;z-index:12}
+.shell-brand,.shell-user{display:flex;align-items:center;gap:8px}.shell-brand{color:var(--gold);font-size:19px;font-weight:800}.shell-brand>span{font-size:22px}.shell-user .cos-avatar{width:30px;height:30px;font-size:15px}.shell-user .nav-tile{flex-direction:row;min-height:40px;padding:4px 8px;gap:6px;font-size:12px}.shell-user .nav-icon{width:18px;height:18px}
+.shell-dock{grid-area:dock;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));place-items:stretch;gap:4px;padding:5px max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));border-top:1px solid #e0b97537;background:#122922;z-index:12}
+.dock-key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:0;padding:3px 2px;color:var(--dim);background:transparent;border:1px solid transparent;border-radius:10px;font:inherit;font-size:clamp(9px,2.55vw,12px);line-height:1.1;text-align:center;cursor:pointer}
+.dock-key svg{width:20px;height:20px;display:block;flex:none}
+.dock-key[aria-current=page]{color:var(--gold);background:#dab86e20;border-color:#dab86e55}
+.dock-key:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.shell-stage{grid-area:stage;position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate}
+.shell-page{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;padding:0 max(3px,env(safe-area-inset-right)) 0 max(3px,env(safe-area-inset-left))}
+.shell-page:not(.leaving){z-index:2}.shell-page.leaving{z-index:1;pointer-events:none}
+.shell-page .flow-screen{min-height:0}
+.shell-page .flow-head{padding-top:6px}.shell-page .flow-head h2{margin-top:6px}
+.shell-page .home-rules>.nav-back,.shell-page .cos-page>.nav-back{top:4px}
+.shell-page .main-menu{padding-bottom:14px}.shell-page .main-menu .hero{padding-top:13px}.shell-page .main-menu .start{margin-top:10px}
+.shell-context{display:none}
+.shell-panel{position:relative}
+@media(orientation:landscape) and (min-width:620px){
+  .app-shell{grid-template-areas:"top top" "stage dock";grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(67px,auto)}
+  .shell-dock{grid-template-columns:1fr;grid-auto-rows:minmax(41px,1fr);gap:3px;padding:4px 6px max(4px,env(safe-area-inset-bottom));border-top:none;border-inline-start:1px solid #e0b97537}
+  html[dir=rtl] .app-shell{grid-template-areas:"dock top" "dock stage";grid-template-columns:minmax(67px,auto) minmax(0,1fr)}
+  html[dir=rtl] .shell-dock{border-inline-start:none;border-inline-end:1px solid #e0b97537}
+  .dock-key{min-height:41px;font-size:10px;padding-inline:5px}
+  .dock-key svg{width:17px;height:17px}
+  .shell-page .main-menu{display:grid;grid-template-columns:minmax(225px,1fr) minmax(242px,1.2fr);align-items:center;gap:16px;min-height:100%;max-width:950px;padding:12px}
+  .shell-page .main-menu .start{margin:0;min-width:0}
+  .shell-page .main-menu .start>.btn{min-height:40px;padding-block:5px}
+  .shell-page .main-menu .hero{padding:6px 0}
+  .shell-page .flow-screen,.shell-page .cos-page{max-width:780px}
+  .shell-page[data-screen=settings]{display:grid;justify-items:center;align-items:start;background:#0009;padding:9px 15px}
+  .shell-page[data-screen=settings] .shell-context{display:block;position:absolute;inset:0;overflow:hidden;opacity:.38;pointer-events:none}
+  .shell-page[data-screen=settings] .shell-panel{width:min(640px,100%);max-height:100%;overflow:auto;background:#142c26;border:1px solid #e0b97550;border-radius:14px;box-shadow:0 18px 46px #0008}
+}
+@media(orientation:landscape) and (min-width:620px) and (max-height:370px){.shell-top{padding-block:1px}.shell-user .nav-tile{min-height:33px}.shell-dock{grid-auto-rows:minmax(34px,1fr)}.dock-key{min-height:34px}.dock-key svg{width:14px;height:14px}}
+
+/* Dimensional, glazed icon tiles with a neutral label underneath. */
+.dock-key svg,.shell-user .nav-icon,.cos-avatar{box-sizing:content-box;width:18px;height:18px;padding:5px;flex:none;border-radius:10px;border:1px solid #b7dec84d;color:#fbdf98;background:radial-gradient(125% 90% at 23% 0%,#95cbaf 0%,#3d7a63 34%,#20483d 64%,#162a26 100%);box-shadow:inset 0 1px 0 #fff7,inset 0 -3px 4px #0006,0 2px 0 #081a16,0 4px 8px #0007;filter:drop-shadow(0 1px 0 #000a)}
+.dock-key[aria-current=page] svg{color:#213126;border-color:#f3d588;background:radial-gradient(120% 110% at 22% 0%,#fff2bd 0%,#f3d184 30%,#bb873e 74%,#8e5d28 100%);box-shadow:inset 0 1px 0 #fff9,inset 0 -3px 4px #793e2466,0 2px 0 #654218,0 3px 9px #dcab5655}
+.dock-key:active svg,.shell-user .nav-tile:active svg{transform:translateY(1px);box-shadow:inset 0 2px 4px #0006}
+.shell-user .cos-avatar{width:20px;height:20px;padding:3px;border-radius:50%}
+@media(orientation:landscape) and (min-width:620px){.dock-key svg{width:16px;height:16px;padding:4px}}
+@media(orientation:landscape) and (min-width:620px) and (max-height:370px){.dock-key svg{width:13px;height:13px;padding:3px}}
+.packet-tray{display:inline-flex;gap:3px;align-items:center;margin-inline-end:4px;flex:none}
+.packet-slot{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:27px;min-height:32px;padding:2px 3px;color:#ffe3a2;border:1px solid #bfc6aa45;background:#142f27;border-radius:6px;font:800 10px system-ui,sans-serif}
+.packet-slot:not([disabled]){color:#fff4c5;border-color:#edc777;background:#365747;box-shadow:0 0 9px #eec06488;cursor:pointer}
+.packet-slot:disabled{opacity:1}.packet-slot.taken{opacity:.45}.packet-back{display:grid;place-items:center;min-width:13px;height:21px;border:1px solid #e2c98a;border-radius:3px;background:repeating-linear-gradient(45deg,#7a2637 0 3px,#983e4c 3px 5px);color:#ffe3a2;font-size:11px}.packet-slot.taken .packet-back{background:#16372b}
+@media(max-width:375px){.packet-slot{min-width:24px;padding-inline:2px}.packet-tray{margin-inline-end:0}}
+.offline-shell .shell-dock{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(orientation:landscape) and (min-width:620px){.offline-shell .shell-dock{grid-template-columns:1fr}}
+.pills .packet-tray{align-self:center}
+</style><style>/* Compact quick reactions, with beveled jewelled emoji badges. */
+.quick-comments{flex:none;position:relative;z-index:9;min-width:0}
+.qc-trigger.ib{display:grid;place-items:center;cursor:pointer;list-style:none;width:32px;min-width:32px;min-height:34px;padding:0;font-size:17px;background:linear-gradient(150deg,#244e3d,#102c22);box-shadow:inset 0 1px #ffffff20,0 2px 4px #0005}
+.qc-trigger::-webkit-details-marker{display:none}.qc-trigger::marker{content:""}
+.qc-trigger span{filter:drop-shadow(0 2px 1px #0008)}
+.qc-picker{position:absolute;z-index:14;inset-inline-end:-43px;top:calc(100% + 8px);width:min(19rem,calc(100vw - 28px));max-height:min(55dvh,26rem);overflow:auto;overscroll-behavior:contain;padding:9px;border:1px solid #dcb779;border-radius:16px;background:linear-gradient(155deg,#193f32,#0f251e);color:#fff7e5;box-shadow:inset 0 1px #fff4,0 8px 22px #0008}
+.qc-picker>b{display:block;margin:1px 5px 6px;font-size:14px;color:#f5d492}
+.qc-picker button{width:100%;display:flex;gap:9px;align-items:center;text-align:start;padding:5px 8px;border:1px solid #ffffff23;border-radius:10px;background:linear-gradient(#ffffff12,#0002);color:inherit;font:inherit;font-size:14px;cursor:pointer;min-height:41px}
+.qc-picker button+button{margin-top:4px}
+.qc-picker button:hover,.qc-picker button:focus-visible{border-color:#f5cd81;outline:none;background:#ffffff1c}
+.qc-badge{--stone:#c88c2f;--deep:#7c391c;display:grid;place-items:center;flex:none;position:relative;width:27px;height:27px;border-radius:9px;border:1px solid #fff5;background:radial-gradient(circle at 28% 18%,#fff9 2%,#fff0 34%),linear-gradient(140deg,var(--stone),var(--deep));box-shadow:inset 0 1px #fffa,inset 0 -3px #0005,0 3px 5px #0006;text-shadow:0 2px 2px #0009;font-size:17px;line-height:1;isolation:isolate}
+.qc-celebrate{--stone:#e985bd;--deep:#87367d}.qc-sertina{--stone:#f8cf58;--deep:#a65a04}.qc-focus{--stone:#ee8062;--deep:#a12932}.qc-discard{--stone:#6bb2da;--deep:#235b86}
+.qc-feed{position:absolute;z-index:8;inset-inline-start:50%;top:max(83px,calc(env(safe-area-inset-top) + 76px));transform:translateX(-50%);display:grid;justify-items:center;gap:4px;width:min(18rem,calc(100% - 22px));pointer-events:none}
+html[dir=rtl] .qc-feed{transform:translateX(50%)}
+.qc-bubble{display:flex;align-items:center;gap:7px;max-width:100%;padding:4px 9px;color:#fff5df;background:linear-gradient(135deg,#2d5142,#152e26);border:1px solid #e1b771;border-radius:13px;box-shadow:inset 0 1px #fff4,0 4px 14px #0008;animation:qc-pop .25s ease-out both}
+.qc-copy{min-width:0;display:grid;font-size:12px;line-height:1.25}.qc-copy bdi{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f8d792;font-size:10px}.qc-copy>span{overflow-wrap:anywhere}
+@keyframes qc-pop{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){.qc-bubble{animation:none}}
+@media(max-height:480px){.qc-picker{max-height:60dvh}.qc-feed{top:65px}}
+</style></head>
 <body>
 <div id="app"><div class="wrap" style="padding-top:40px"><h1 style="font-size:44px;color:var(--gold)">بريبا</h1><p>بنجهّز الترابيزة…</p></div></div>
 <style>
@@ -79,7 +202,7 @@ input{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border-radius
 </style><style>
 /* lobby */
 .lob{text-align:center;padding-top:22px;padding-bottom:40px}
-.code{font:800 clamp(44px,13vw,64px)/1 Cairo,sans-serif;letter-spacing:.12em;color:var(--gold);direction:ltr;margin:6px 0 10px}
+.code{font:800 clamp(16px,4.85vw,36px)/1.15 monospace;letter-spacing:.032em;overflow-wrap:anywhere;color:var(--gold);direction:ltr;margin:6px 0 10px}
 .tbl{position:relative;width:min(340px,88vw);aspect-ratio:1;margin:48px auto 36px}
 .tbl .oval{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(var(--felt),var(--felt2));border:6px solid #b98a2f;box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.4);display:grid;place-items:center;font-family:"El Messiri";color:var(--gold);font-size:22px}
 .seat{position:absolute;width:112px;min-height:62px;transform:translate(-50%,-50%);border-radius:14px;border:2px solid var(--line);background:var(--felt2);display:grid;place-items:center;padding:6px;font-weight:700;line-height:1.2;font-size:15px}
@@ -273,6 +396,60 @@ body.dragging .zone.mine{border:2px dashed var(--gold);background:rgba(234,185,7
 }
 /* RTL page, but card rows keep left-to-right overlap */
 .hand2,.hrow,.pile2,.ml .subs,.drag-ghost{direction:ltr}
+/* Royal green / pure gold. Card suit colours stay distinct for readability. */
+:root{--felt:#126046;--felt2:#063426;--panel:#105039;--line:#c39d4d72;--gold:#ffda75;--dim:#dde9bb;--ink:#fff7db;--rose:#cfebbd;--pk:#f1cd70}
+.app-shell{background:radial-gradient(ellipse at 50% -18%,#247157 0%,#0b4b36 50%,#032a20 100%)}
+.shell-top,.shell-dock{background:linear-gradient(170deg,#154e39,#073428 65%,#052b20);border-color:#d6ae5b58}
+.shell-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:58px;gap:0}
+.shell-brand{grid-column:1;min-width:0;font-size:17px;margin-inline-end:5px}.shell-brand>span{font-size:20px}
+.shell-controls{grid-column:2;display:grid;justify-items:center;position:relative}
+.shell-lang .nav-tile{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-width:128px;min-height:42px;padding:4px 31px;gap:0;border-radius:999px;font-weight:740;font-size:15px;text-align:center;color:#fff2c7;background:linear-gradient(155deg,#f6d48c38,#e6c4721c 40%,#ad8f4b12 66%,#eac16b28);border:1px solid #fcd38594;box-shadow:inset 0 1px 1px #fff0b3a1,inset 0 -1px 1px #fbcf6680,0 3px 9px #001a1580;backdrop-filter:blur(10px)}
+.shell-lang .nav-icon{position:absolute;inset-inline-start:11px;width:17px;height:17px;opacity:.92;filter:drop-shadow(0 1px 1px #001c16)}
+.shell-lang .nav-tile span{text-align:center;white-space:nowrap}
+.profile-button{position:absolute;inset-inline-start:calc(100% + 12px);align-self:center;display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:none;cursor:pointer}
+.profile-button:focus-visible,.avatar-add:focus-within{outline:2px solid #ffe996;outline-offset:3px}
+.avatar-glyph{display:block;font-family:system-ui,'Apple Color Emoji','Noto Color Emoji',sans-serif;line-height:1;text-shadow:0 2px 3px #001b17a3}
+.cos-avatar,.avatar-choice{position:relative;display:inline-grid;place-items:center;flex:none;box-sizing:border-box;width:52px;height:52px;overflow:hidden;border-radius:50%;border:2px solid #f5cf6b;color:#ffea98;background:radial-gradient(circle at 32% 16%,#44885e,#17513b 55%,#052e24);box-shadow:inset 0 1px 2px #fff7,inset 0 -4px 6px #001d177a,0 2px 7px #001c1880}
+.cos-avatar .avatar-glyph,.avatar-choice .avatar-glyph{font-size:29px}
+.shell-avatar{width:48px;height:48px}.shell-avatar .avatar-glyph{font-size:28px}
+.avatar-photo{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+:root[data-frame=frame-gold] :is(.shell-avatar,.game-avatar),.cos-preview[data-frame=frame-gold] .profile-preview{border:3px double #ffe8a8;box-shadow:0 0 0 2px #b98a2f,0 0 12px #b98a2f80}
+.game-avatar{width:40px;height:40px}.game-avatar .avatar-glyph{font-size:23px}
+.pc .av,.players.four .av{display:grid;width:38px;height:38px;min-width:38px;font-size:17px;background:radial-gradient(circle at 28% 14%,#70a979,#214f3a 50%,#102f26);border-color:#ecd18c;color:#fff2b4}
+.players.four .av{width:27px;height:27px;min-width:27px;font-size:13px}
+.bot-av{display:grid;place-items:center;flex:none;overflow:hidden;border-radius:50%}
+.bot-av .bot-art{display:block;width:100%;height:100%}
+.bot-seat{padding:6px 4px;gap:3px}
+.bot-seat-info{display:flex;align-items:center;gap:4px;text-align:start;justify-content:center;width:100%;min-width:0}
+.bot-lobby-av{width:31px;height:31px;border:1px solid #e7c26a}
+.bot-seat-copy{min-width:0}
+.bot-seat-copy b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bot-seat-copy small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bot-seat .kick{margin:0;font-size:11px;padding:0 5px}
+.sp.t1,.pc.t1,.zone.t1{border-color:#b5ce826d}
+.main-menu .hero h1{color:#ffe386;text-shadow:0 3px 0 #92651d,0 6px 15px #001e1680}
+.shell-page .main-menu .start>.btn,.shell-page .start>.btn,.shell-page .start .row>.btn,.flow-head h2,.cos-page h2,.cos-page h3,.cos-page .note,.cos-item,.cos-item strong,.cos-actions,.avatar-grid,.avatar-choice,.avatar-choice span,.cos-avatars legend{text-align:center;justify-content:center}
+.shell-page .start input{text-align:center}
+.shell-page .start label,.shell-page .team-setup legend{text-align:center;width:100%}
+.shell-page .start>.btn,.shell-page .start .row>.btn{color:#ffe7a3;background:linear-gradient(168deg,#226249,#0c4131 70%);border-color:#deb76393;box-shadow:inset 0 1px #f2cc7960,0 3px 6px #002821a3}
+.shell-page .start>.btn.pri,.shell-page .start .row>.btn.pri,.cos-page .btn.pri{color:#193622;background:linear-gradient(158deg,#fff0a5,#e0b342 61%,#c8912f);border-color:#f3cb65}
+.cos-avatars{display:block;padding:9px 7px 11px;border-color:#d9b56680}
+.avatar-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;justify-items:center}
+.avatar-choice.btn,.avatar-choice.avatar-add{width:clamp(38px,11.5vw,49px);height:clamp(38px,11.5vw,49px);min-height:0;padding:0;cursor:pointer}
+.avatar-choice[aria-pressed=true]{border-color:#fff4b8;box-shadow:0 0 0 2px #edc7588e}
+.avatar-choice.avatar-add{font-size:28px;font-weight:750;border-style:dashed;background:radial-gradient(circle at 30% 20%,#568e62,#1a533b 70%)}
+.avatar-input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.avatar-remove{display:block;margin:10px auto 0}
+.avatar-store{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.avatar-store .cos-item{grid-template-columns:1fr;min-width:0;padding:8px 5px;background:radial-gradient(110% 90% at 50% 0%,#226447,#0b3d2e);border:1px solid #dcb25960}
+.avatar-store .cos-item .cos-actions{display:grid;gap:4px}
+.avatar-store .cos-item .btn{font-size:11px;min-height:36px;padding:4px;line-height:1.12;white-space:normal}
+.avatar-store .cos-item strong{display:block;font-size:13px}
+.avatar-store .cos-item small{font-size:10px}
+.avatar-store .item-avatar{height:47px;width:47px;margin-bottom:4px}
+.cos-item-avatar .item-avatar .avatar-glyph{font-size:27px}
+@media(max-width:420px){.gbar{gap:4px}.gbar .sp{padding-inline:5px}.gbar .game-avatar{width:36px;height:36px}.gbar .game-avatar .avatar-glyph{font-size:21px}.pc .av{width:33px;height:33px;min-width:33px}.players.four .av{width:27px;height:27px;min-width:27px}}
+@media (orientation:landscape) and (max-height:420px){.shell-top{min-height:50px;padding-block:2px}.shell-avatar{width:42px;height:42px}.shell-avatar .avatar-glyph{font-size:24px}.shell-lang .nav-tile{min-height:36px}.pc .av{width:34px;height:34px;min-width:34px}}
 </style>
 <style>
 /* ===== 2026 look: a modern night-table card game =====
@@ -473,15 +650,45 @@ input::placeholder{color:var(--mute)}
 .pc b{font-size:12px}
 .pc .n{min-width:22px;padding:0 5px}
 @media (orientation:landscape){.sp{max-width:none;padding-inline-end:12px}.sp .team-caption{display:none}}
+
+/* v10 look over the app shell (top bar, tab dock, flow screens, packets) */
+.app-shell{background:transparent}
+.shell-top{background:rgba(3,11,9,.72);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.shell-brand{color:var(--gold);font-weight:800}
+.shell-dock{background:rgba(3,11,9,.78);border-top:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.dock-key{border-radius:14px;color:var(--mute);transition:color .2s,background .2s}
+.dock-key[aria-current=page]{color:var(--gold);background:rgba(247,198,74,.1);border-color:rgba(247,198,74,.3)}
+.dock-key svg,.shell-user .nav-icon,.cos-avatar{border-radius:12px;border-color:var(--line2);color:var(--ink);background:rgba(255,255,255,.07);box-shadow:none}
+.dock-key[aria-current=page] svg{color:#241600;border-color:transparent;background:linear-gradient(135deg,#ffd768,#f0a91e);box-shadow:0 4px 14px rgba(240,169,30,.35)}
+.home-rules>.nav-back,.cos-page>.nav-back{background:rgba(3,11,9,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.flow-head{background:none!important}
+.shell-page[data-screen=settings] .shell-panel{background:rgba(14,36,29,.96);border-color:var(--line2);border-radius:24px}
+.room-danger{border-color:rgba(255,107,94,.6)!important;color:#ffd9d4!important;background:rgba(255,107,94,.16)!important}
+/* the score pills share the bar with avatar and chat: the colour stripe names the team, the number stays readable */
+.gbar .sp .team-caption{display:none}
+.gbar .sp{padding-inline-end:12px}
+/* packets look like the new card back */
+.packet-back,.g .mid2 .packet-back{border:2px solid #fff;border-radius:6px;color:var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 4px 10px rgba(0,0,0,.35);
+  background:repeating-conic-gradient(from 45deg at 50% 50%,#1f3a8a 0 25%,#16296a 0 50%) 0 0/10px 10px}
+.g .mid2 .packet-slot{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px}
+.packet-slot:not([disabled]){border-color:var(--gold);background:rgba(247,198,74,.12);box-shadow:0 0 16px rgba(247,198,74,.4)}
+.bot-note{color:var(--gold)}
+/* bought tables tint the spotlight (they set --felt/--felt2); the default back matches the new look */
+body{background:
+    radial-gradient(120% 60% at 50% 38%,color-mix(in srgb,var(--felt) 75%,transparent),transparent 64%),
+    radial-gradient(90% 50% at 50% 100%,rgba(247,198,74,.06),transparent 70%),
+    linear-gradient(180deg,color-mix(in srgb,var(--felt2) 70%,#000),#030b09) fixed}
+.cos-preview[data-back="back-default"] .cd.back{background:
+    radial-gradient(circle at 50% 50%,rgba(247,198,74,.9) 0 9%,transparent 10%),
+    repeating-conic-gradient(from 45deg at 50% 50%,#1f3a8a 0 25%,#16296a 0 50%) 0 0/12px 12px;border-color:#fff}
+.cos-preview{background:radial-gradient(circle at 50% 30%,var(--felt),var(--felt2));border-radius:20px}
 </style>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="config.js"></script>
-<script>if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 <script>
 /* Biriba rules engine — house rules (Alexandria). Pure functions over a JSON game state. */
 const B = (() => {
-  const SY = ['♠', '♥', '♦', '♣'];
+  const SY = ['♠︎', '♥︎', '♦︎', '♣︎'];
   const RN = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   const isJ = c => c >= 104;
   const suit = c => (isJ(c) ? -1 : Math.floor((c % 52) / 13));
@@ -1208,12 +1415,13 @@ if (typeof module !== 'undefined') module.exports = AI;
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const AR = n => language==='en' ? String(n) : String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const toWest = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
 const clone = o => JSON.parse(JSON.stringify(o));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
-const RELEASE = 'v10';
+const RELEASE = 'بريبا أوفلاين';
+const ROOM_API = false;
 const LOCAL_SAVE = 'biriba.local.v9';
 const TAB = Math.random().toString(36).slice(2, 8);
 const SUITORD = [0, 1, 3, 2];
@@ -1222,7 +1430,7 @@ const LVN = { easy: 'سهل', medium: 'متوسط', hard: 'صعب', pro: 'محت
 const S = {
   mode: 'home', ready: false, db: null, user: null, room: null, nroom: null, ref: null, unsub: null,
   me: { id: ls.get('biriba.id') || ('p' + Math.random().toString(36).slice(2, 12)), name: ls.get('biriba.name') || '' },
-  G: null, code: '', codeIn: '', seat: -1, sel: new Set(), sortBy: ls.get('biriba.sort') || 'suit',
+  G: null, code: '', codeIn: (new URLSearchParams(location.search).get('room') || '').replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,16), seat: -1, sel: new Set(), sortBy: ls.get('biriba.sort') || 'suit',
   busy: false, note: '', loading: false, missing: false, cover: false, shown: -1, online: new Set(), canWrite: null,
   sheet: null, ai: false, level: ls.get('biriba.level') || 'medium', botMoving: false, botFor: -1, botFails: 0,
   teamDraft: ['', ''], playerDraft: ['', '', '', ''],
@@ -1234,7 +1442,7 @@ ls.set('biriba.id', S.me.id);
 /* ---------- helpers ---------- */
 let toastT;
 function toast(m, ok) {
-  const t = $('#toast'); t.textContent = m; t.className = 'toast' + (ok ? ' ok' : ''); t.hidden = false;
+  const t = $('#toast'); t.textContent = tr(m); t.className = 'toast' + (ok ? ' ok' : ''); t.hidden = false;
   clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ok ? 2200 : 4200);
 }
 // a move the rules do not allow simply does not happen: the hand gives a little shake
@@ -1250,7 +1458,7 @@ function viewSeat() {
   return S.seat;
 }
 const nameOf = s => (S.G && S.G.seats[s] ? S.G.seats[s].name : 'لاعب ' + AR(s + 1));
-const defaultTeamName = t => 'فريق ' + AR(t + 1);
+const defaultTeamName = t => tr('فريق ' + AR(t + 1));
 const cleanTeamName = v => typeof v === 'string' ? Array.from(v.trim()).slice(0, 24).join('').trim() : '';
 const tName = t => cleanTeamName(S.G?.teamNames?.[t]) || defaultTeamName(t);
 function card(c, cls = '') {
@@ -1278,7 +1486,7 @@ function timeLeft() {
   if (!G || !G.timer || G.status !== 'playing' || !r || !r.tAt) return null;
   const x = G.seats[r.turn];
   if (!x || x.bot || (S.mode === 'local' && !S.ai && S.cover)) return null;
-  return Math.max(0, Math.ceil(G.timer - (Date.now() - r.tAt) / 1000));
+  return Math.max(0, Math.ceil(G.timer - (Date.now() + (roomLink?.clock || 0) - r.tAt) / 1000));
 }
 // where the selected cards may go: our melds, our ground (a new meld) or the pile (a discard)
 function targets(sel = [...S.sel]) {
@@ -1286,7 +1494,7 @@ function targets(sel = [...S.sel]) {
   if (!r || S.busy || !sel.length || seat < 0 || G.status !== 'playing' || r.turn !== seat || r.phase !== 'play') return out;
   for (const m of r.melds[seat % 2]) if (!B.apply(G, seat, { k: 'meld', cards: sel, to: m.id }).err) out.melds.add(m.id);
   if (sel.length >= 3 && !B.apply(G, seat, { k: 'meld', cards: sel }).err) out.zone = true;
-  if (sel.length === 1 && !r.last && !B.apply(G, seat, { k: 'discard', card: sel[0] }).err) out.pile = true;
+  if (sel.length === 1 && !r.opening && !r.last && !B.apply(G, seat, { k: 'discard', card: sel[0] }).err) out.pile = true;
   return out;
 }
 // melds laid out in a steady order: trump runs first, then the other suits, sets last
@@ -1319,71 +1527,74 @@ const handW = () => Math.round(Math.max(44, Math.min(70, innerHeight * 0.2, inne
 function homeView() {
   const fan = [['H', 7], ['H', 8], ['H', 9], ['J'], ['H', 11], ['H', 12], ['H', 13]];
   const fanHTML = fan.map((f, i) => card(f[0] === 'J' ? 104 : 13 + f[1] - 1).replace('class="cd', `style="transform:translateX(-50%) rotate(${(i - 3) * 11}deg)" class="cd`)).join('');
-  const online = S.ready && S.db, hasNet = !!(window.claude && window.claude.use) || !!window.FB_CONFIG;
-  const last = ls.get('biriba.last');
-  let st = '';
-  if (!S.ready && hasNet) st = '<p class="note">بيتصل بالسيرفر…</p>';
-  else if (hasNet && !S.db) st = S.net === 'fbfail' ? '<p class="note">مش قادر أوصل لسيرفر اللعب — اتأكد من النت وافتح اللعبة تاني. اللعب ضد الكمبيوتر شغال من غير نت.</p>' : '<p class="note">اللعب أونلاين مع صحابك محتاج تسجيل دخول في Claude. اللعب ضد الكمبيوتر شغال من غير حساب.</p>';
-  else if (S.canWrite === false) st = '<p class="note">صلاحيتك هنا مشاهدة بس — اطلب من صاحب اللينك صلاحية تعديل عشان تلعب.</p>';
-  return `<div class="wrap">
+  return `<main class="wrap main-menu">
   <header class="hero"><div class="fan" aria-hidden="true">${fanHTML}</div>
-    <h1>بريبا</h1><small aria-label="الإصدار">${RELEASE}</small><p>${hasNet ? 'الكوتشينة بقواعدنا — أونلاين مع صحابك، كل واحد من موبايله' : 'الكوتشينة بقواعدنا — ضد الكمبيوتر أو مع صحابك على نفس الموبايل'}</p></header>
+    <h1>بريبا</h1><small aria-label="الإصدار">${RELEASE}</small></header>
   <section class="start" aria-label="ابدأ">
-    <label for="nm">اسمك على الترابيزة</label>
-    <input id="nm" maxlength="16" placeholder="مثلاً: منصور" value="${esc(S.me.name)}" autocomplete="nickname">
+    ${ROOM_API ? '<button class="btn pri" data-act="onlineSetup">العب أونلاين</button>' : ''}
+    <button class="btn" data-act="aiSetup">العب ضد الكمبيوتر</button>
+    <button class="btn" data-act="local">العب على موبايل واحد</button>
+    ${localSave() ? '<button class="btn" data-act="resumeLocal">كمّل الماتش المحفوظ</button>' : ''}
+    <button class="btn" data-act="help">طريقة اللعب</button>
+  </section></main>`;
+}
+function setupControls(includeName=true) {
+  return `${includeName ? `    <label for="nm">اسمك على الترابيزة</label>
+    <input id="nm" dir="auto" maxlength="16" placeholder="مثلاً: منصور" value="${esc(S.me.name)}" autocomplete="nickname">
+` : ''}
     <label>وقت كل دور</label>
     ${timerPicker(S.timer)}
     <fieldset class="team-setup">
       <legend>أسامي الفريقين (اختياري)</legend>
       ${[0,1].map(t => `<div><label for="team${t}">اسم ${defaultTeamName(t)}</label><input id="team${t}" maxlength="24" dir="auto" autocomplete="off" placeholder="${defaultTeamName(t)}" value="${esc(S.teamDraft[t])}"></div>`).join('')}
-    </fieldset>
-    ${hasNet ? `<button class="btn pri" data-act="create" ${online ? '' : 'disabled'}>ترابيزة جديدة</button>
+    </fieldset>`;
+}
+function setupView() {
+  if (S.sheet === 'aiSetup') return sideScreen('العب ضد الكمبيوتر', `<section class="start">${setupControls()}${levelPicker()}
+    <button class="btn pri" data-act="ai">ابدأ ضد الكمبيوتر</button><p class="note">إنت وزميلك كمبيوتر، قصاد فريق كمبيوتر.</p></section>`);
+  const online=S.ready && !S.busy, last=ls.get('biriba.online.last');
+  const st=S.ready ? '' : '<p class="note">بيتصل بالسيرفر…</p>';
+  return sideScreen('العب أونلاين', `<section class="start">${setupControls()}
+    <button class="btn pri" data-act="create" ${online ? '' : 'disabled'}>اعمل ترابيزة لأصحابك</button>
     <div class="or">أو ادخل ترابيزة صاحبك</div>
-    <div class="row"><input id="cin" inputmode="numeric" maxlength="5" placeholder="رقم الترابيزة" dir="ltr" value="${esc(S.codeIn)}">
+    <div class="row"><input id="cin" inputmode="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="كود الترابيزة" placeholder="كود الترابيزة" dir="ltr" value="${esc(S.codeIn)}">
       <button class="btn" data-act="join" ${online ? '' : 'disabled'}>ادخل</button></div>
     ${last && online ? `<button class="btn" data-act="rejoin">ارجع لترابيزة ${esc(last)}</button>` : ''}
     ${st}
-    <div class="or">أو العب ضد الكمبيوتر</div>` : '<div class="or">العب ضد الكمبيوتر</div>'}
-    ${levelPicker()}
-    ${localSave() ? '<button class="btn pri" data-act="resumeLocal">كمّل الماتش المحفوظ</button>' : ''}
-    <button class="btn pri" data-act="ai">ابدأ ضد الكمبيوتر</button>
-    <p class="note">إنت وزميلك كمبيوتر، قصاد فريق كمبيوتر.</p>
-    <div class="or">أو</div>
-    <button class="btn" data-act="local">٤ لاعيبة على موبايل واحد بالدور</button>
-    <button class="btn ghost" data-act="help">طريقة اللعب</button>
-  </section></div>`;
+</section>`);
 }
 
 function lobbyView() {
   const G = S.G, me = S.seat, full = G.seats.every(Boolean), host = G.host === S.me.id;
   const seat = i => {
     const x = G.seats[i], t = i % 2;
-    if (!x) return `<button class="seat s${i} t${t} empty" data-act="sit" data-s="${i}" ${S.busy ? 'disabled' : ''}>اقعد هنا<small>${esc(tName(t))}</small></button>`;
-    if (x.bot) return `<div class="seat s${i} t${t}"><span>${esc(x.name)}<small>${LVN[x.bot]} · ${esc(tName(t))}</small>${host ? `<button class="kick" data-act="kick" data-s="${i}" ${S.busy ? 'disabled' : ''}>شيله</button>` : ''}</span></div>`;
-    return `<div class="seat s${i} t${t} ${i === me ? 'me' : ''}"><span>${S.online.has(x.id) ? '<i class="dot"></i>' : ''}${esc(x.name)}${i === me ? ' (إنت)' : ''}<small>${esc(tName(t))}</small></span></div>`;
+    if (!x) return `<button class="seat s${i} t${t} empty" data-act="sit" data-s="${i}" ${S.busy ? 'disabled' : ''}>اقعد هنا<small data-usertext dir="auto">${esc(tName(t))}</small></button>`;
+    if (x.bot) return `<div class="seat bot-seat s${i} t${t}"><div class="bot-seat-info"><span class="bot-av bot-lobby-av">${botPortrait(i)}</span><span class="bot-seat-copy"><b>${esc(x.name)}</b><small>محترف · <bdi data-usertext>${esc(tName(t))}</bdi></small></span></div>${host ? `<button class="kick" data-act="kick" data-s="${i}" ${S.busy ? 'disabled' : ''}>شيل الكمبيوتر</button>` : ''}</div>`;
+    return `<div class="seat s${i} t${t} ${i === me ? 'me' : ''}"><span>${S.online.has(x.id) ? '<i class="dot"></i>' : ''}${esc(x.name)}${i === me ? ' (إنت)' : ''}<small data-usertext dir="auto">${esc(tName(t))}</small></span></div>`;
   };
-  return `<div class="top"><div class="wrap"><h2 style="font-size:22px;color:var(--gold);flex:1">بريبا</h2><button class="x" data-act="exit">خروج</button></div></div>
+  return `<div class="top"><div class="wrap"><h2 style="font-size:22px;color:var(--gold);flex:1">بريبا</h2><button class="btn nav-back" data-act="exit">الرجوع للقائمة الرئيسية</button></div></div>
   <div class="wrap lob">
     <h2 style="font-size:24px">ترابيزة رقم</h2>
-    <div class="code">${esc(G.code)}</div>
-    <div class="row" style="justify-content:center"><button class="btn" data-act="copy">انسخ الرقم</button>${S.net === 'fb' && navigator.share ? '<button class="btn pri" data-act="share">ابعته لصحابك</button>' : ''}</div>
-    <p class="note" style="margin-top:10px">ابعت الرقم لصحابك: يفتحوا اللعبة ويكتبوه في «ادخل ترابيزة صاحبك».</p>
+    ${host ? '<button class="btn room-danger" data-act="closeRoom">إنهاء الترابيزة</button>' : ''}
+    <div class="code" dir="ltr">${esc(G.code)}</div>
+    <div class="row" style="justify-content:center"><button class="btn" data-act="copy">انسخ الكود</button><button class="btn pri" data-act="shareRoom">شارك لينك الترابيزة</button>${!ROOM_API && S.net === 'fb' && navigator.share ? '<button class="btn pri" data-act="share">ابعته لصحابك</button>' : ''}</div>
+    <p class="note" style="margin-top:10px">ابعت اللينك لأصحابك بس. يفتحوه، يكتبوا أساميهم ويدخلوا.</p>
     <div class="tbl"><div class="oval">بريبا</div>${[0, 1, 2, 3].map(seat).join('')}</div>
     <p class="note">اللي قاعدين قصاد بعض فريق واحد.</p>
     ${host ? `<div class="hostbots"><p class="note">وقت كل دور:</p>${timerPicker(G.timer || 60, 'gtmr')}</div>` : `<p class="note">وقت كل دور: ${AR(G.timer || 60)} ثانية</p>`}
-    ${host && !full ? `<div class="hostbots"><p class="note">ناقصكم لاعيبة؟ حط كمبيوتر في مكان فاضي:</p>${levelPicker()}<button class="btn" data-act="addBot" ${S.busy ? 'disabled' : ''}>حط كمبيوتر ${LVN[S.level]}</button></div>` : ''}
+    ${host && !full ? `<div class="hostbots"><button class="btn" data-act="addBot" ${S.busy ? 'disabled' : ''}>ضيف كمبيوتر محترف</button><p class="note">الكمبيوتر هيملا مكان فاضي. لو صاحبك وصل قبل البداية، شيله وسيب له المكان.</p></div>` : ''}
     ${me >= 0 ? `<div class="acts">${host ? `<button class="btn pri" data-act="start" ${full && !S.busy ? '' : 'disabled'}>${full ? 'يلا نبدأ' : 'مستنيين ' + AR(4 - G.seats.filter(Boolean).length) + ' كمان'}</button>` : `<p class="note">${full ? 'مستنيين صاحب الترابيزة يبدأ' : 'مستنيين الباقيين يقعدوا'}</p>`}
-      <button class="btn" data-act="stand" ${S.busy ? 'disabled' : ''}>قوم من مكانك</button></div>` : '<p class="note">اختار مكان فاضي عشان تقعد.</p>'}
-  </div>`;
+      ${ROOM_API ? '' : `<button class="btn" data-act="stand" ${S.busy ? 'disabled' : ''}>قوم من مكانك</button>`}</div>` : '<p class="note">اختار مكان فاضي عشان تقعد.</p>'}
+  </div>${S.sheet === 'closeRoom' ? closeRoomDialog() : ''}`;
 }
 
 function chip(s, showEveryCount = false) {
   const G = S.G, r = G.r, x = G.seats[s] || {}, t = s % 2;
   const turn = G.status === 'playing' && r.turn === s, pk = r.pkHolder[t] === s;
-  const online = S.mode === 'online' && !x.bot;
+  const online = !ROOM_API && S.mode === 'online' && !x.bot;
   return `<div class="pc t${t} ${turn ? 'turn' : ''} ${pk ? 'pk' : ''}" title="${pk ? 'معاه الباكييه' : ''}">
-    <div class="av">${esc(x.bot ? String(nameOf(s)).trim().slice(-1) : String(nameOf(s)).trim().charAt(0).toUpperCase() || '?')}${online ? `<i class="dot ${S.online.has(x.id) ? '' : 'off'}"></i>` : ''}</div>
-    <div class="pn"><bdi title="${esc(nameOf(s))}"><b>${esc(x.bot ? 'كمبيوتر' : nameOf(s))}</b></bdi>${x.bot ? (turn ? '<span class="think">بيفكر<i>.</i><i>.</i><i>.</i></span>' : `<span>${LVN[x.bot]}</span>`) : ''}</div>
+    <div class="av${x.bot ? ' bot-av' : ''}">${x.bot ? botPortrait(s) : esc(String(nameOf(s)).trim().charAt(0).toUpperCase() || '?')}${online ? `<i class="dot ${S.online.has(x.id) ? '' : 'off'}"></i>` : ''}</div>
+    <div class="pn"><bdi title="${esc(nameOf(s))}"><b>${esc(x.bot ? 'كمبيوتر' : nameOf(s))}</b></bdi>${x.bot ? (turn ? '<span class="think">بيفكر<i>.</i><i>.</i><i>.</i></span>' : `<span>${ROOM_API && S.mode === 'online' ? 'محترف' : LVN[x.bot]}</span>`) : ''}</div>
     ${!showEveryCount && turn && !x.bot && timeLeft() != null ? `<i class="tmr cl">${AR(timeLeft())}</i>` : `<i class="n" title="عدد الكروت في الإيد" aria-label="${AR(r.hands[s].length)} كارت في الإيد">${AR(r.hands[s].length)}</i>`}</div>`;
 }
 
@@ -1412,32 +1623,40 @@ function gameView() {
   let h = `<div class="g ${showHand ? '' : 'nohand'}">
   <header class="gbar">
     <button class="ib" data-act="menu" aria-label="القايمة">☰</button>
-    ${[0,1].map(t => `<span class="sp t${t}"><bdi class="team-caption" title="${esc(tName(t))}">${esc(tName(t))}</bdi><b>${AR(G.scores[t])}</b></span>`).join('')}
+    ${[0,1].map(t => `<span class="sp t${t}"><bdi class="team-caption" title="${esc(tName(t))}" data-usertext>${esc(tName(t))}</bdi><b>${AR(G.scores[t])}</b></span>`).join('')}
     <span class="trc ${tr === 1 || tr === 2 ? 'rd' : ''}" title="${tr < 0 ? 'من غير قاطوع الجولة دي' : 'القاطوع'}" aria-label="${tr < 0 ? 'من غير قاطوع' : 'القاطوع'}">${B.trumpSym(tr)}</span>
-    <span class="flex"></span>
+    <span class="flex"></span>${vs >= 0 && (!local || S.ai || vs === 0) ? avatarBadge("game-avatar") : String()}${quickCommentButton()}
     ${S.hideOv && G.status !== 'playing' ? '<button class="ib gold" data-act="undismiss">النتيجة</button>' : ''}
     ${showHand ? '<button class="ib" data-act="sort" aria-label="رتّب الورق">⇅</button>' : ''}
   </header>
-  <div class="players${local && !S.ai ? ' four' : ''}" aria-label="اللاعبين">${local && !S.ai ? [0,1,2,3].map(s => chip(s, true)).join('') : chip(right) + chip(partner) + chip(left)}</div>`;
+  ${quickCommentView()}<div class="players${local && !S.ai ? ' four' : ''}" aria-label="اللاعبين">${local && !S.ai ? [0,1,2,3].map(s => chip(s, true)).join('') : chip(right) + chip(partner) + chip(left)}</div>`;
   const zone = t => {
     const ms = r.melds[t], mine = vs >= 0 && t === myT;
     const need = r.need[t] && !ms.length ? `<em class="bg">الفتح ${AR(r.need[t])}</em>` : '';
     const nb = (G.noBir || [0, 0])[t], warn = nb && !ms.some(B.isBiriba) ? `<em class="bg warn" title="جولات من غير بيريبا">⚠ ${AR(nb)}/٣</em>` : '';
     const zt = mine && tg && tg.zone;
     return `<section class="zone t${t} ${mine ? 'mine' : ''} ${zt ? 'tgt' : ''} ${t === myT ? 'zus' : 'zthem'}" aria-label="أرض ${esc(tName(t))}" ${zt ? 'data-act="newMeld"' : ''}>
-      <div class="zl"><bdi class="team-caption" title="${esc(tName(t))}"><b>${esc(tName(t))}</b></bdi><span class="pts">${AR(B.liveScore(r, t))}</span>${need}${warn}</div>
+      <div class="zl"><bdi class="team-caption" title="${esc(tName(t))}" data-usertext><b>${esc(tName(t))}</b></bdi><span class="pts">${AR(B.liveScore(r, t))}</span>${need}${warn}</div>
       ${zt ? '<span class="zhint">دوس هنا عشان تنزّل الفتحة</span>' : ''}
       <div class="melds">${ms.length ? meldOrder(ms, r.trump).map(m => meldHTML(m, mine, canPlay, tg)).join('') : '<p class="empty">لسه مفيش فتحات</p>'}</div></section>`;
   };
   h += zone(1 - myT) + zone(myT);
+  if (myTurn && r.opening) {
+    const open = r.opening;
+    h += `<div class="opening-bar" aria-label="فتحة خاصة"><small>فتحة مخفية: <b>${AR(open.points)} / ${AR(open.needed)}</b></small>
+      <button class="btn" data-act="cancelOpening" ${S.busy ? 'disabled' : ''}>رجّع ورق الفتحة</button>
+      <button class="btn pri" data-act="confirmOpening" ${S.busy || !open.complete ? 'disabled' : ''}>ثبّت الفتحة</button></div>`;
+  }
   let pills = '';
+  if (ROOM_API && r.botNote) pills += `<span class="bot-note" aria-label="آخر حركة للكمبيوتر" title="${esc(nameOf(r.botNote.seat))}">${esc(r.botNote.label)}</span>`;
+  if (myTurn && r.phase === 'packet') pills += '<span class="bot-note">اختار واحد من الباكيهين</span>';
   if (myTurn) pills += `<em class="yt ${tl != null && tl <= 10 ? 'low' : ''}">دورك${tl != null ? ` <b class="tmr">${AR(tl)}</b>` : ''}</em>`;
   if (canPlay && tg && tg.zone) pills += '<button class="pill pri" data-act="newMeld">نزّل</button>';
-  if (myTurn && r.last) pills += '<button class="pill" data-act="endLast">اقفل الجولة</button>';
+  if (myTurn && r.last && !r.opening) pills += '<button class="pill" data-act="endLast">اقفل الجولة</button>';
   h += `<div class="mid2">
     <button class="stk2 ${canDraw && !r.last && r.stock.length ? 'can' : ''} ${S.mark === 'stock' && canDraw ? 'mk' : ''}" data-act="stock" aria-label="الكومة: ${AR(r.stock.length)} — دوسة تعلّم ودوسة تسحب">${r.stock.length ? back() : '<div class="cd ghost"></div>'}<span>${S.mark === 'stock' && canDraw ? 'دوس تاني' : AR(r.stock.length)}</span></button>
     <button class="pile2 ${canDraw && r.pile.length ? 'can' : ''} ${tg && tg.pile ? 'tgt' : ''}" data-act="pile" aria-label="الأرض: ${AR(r.pile.length)} — دوسة تفتحها ودوسة تاخدها">${tg && tg.pile ? '<span class="phint">ارمي هنا</span>' : ''}${r.pile.length ? r.pile.map(c => card(c, 'p')).join('') : '<span class="empty">الأرض</span>'}</button>
-    <div class="pills">${pills}</div></div>`;
+    <div class="pills">${packetTray(r,myTurn)}${pills}</div></div>`;
   if (showHand) {
     const rows = splitHandRows(sortHand(r.hands[vs]));
     const cardH = c => card(c, 'h' + (S.sel.has(c) ? ' sel' : '') + (S.fresh.has(c) ? ' new' : '')).replace('<div ', `<div role="button" tabindex="0" aria-pressed="${S.sel.has(c)}" aria-label="${B.label(c)}" `);
@@ -1452,6 +1671,7 @@ function gameView() {
 }
 
 function sheetView() {
+  if (S.sheet === 'closeRoom') return closeRoomDialog();
   const G = S.G;
   if (S.sheet === 'pile') {
     const r = G.r, seat = actSeat(), can = G.status === 'playing' && r.turn === seat && r.phase === 'draw' && !S.busy && r.pile.length > 0;
@@ -1463,7 +1683,7 @@ function sheetView() {
   if (S.sheet === 'help') return `<div class="ov" data-act="closeSheet"><div class="sheet">${helpHTML()}<button class="btn" style="width:100%;margin-top:14px" data-act="closeSheet">اقفل</button></div></div>`;
   if (S.sheet === 'score') {
     const live = G.r && G.status === 'playing' ? `<tr class="live"><td>دلوقتي (على الترابيزة)</td><td class="num">${AR(B.liveScore(G.r, 0))}</td><td class="num">${AR(B.liveScore(G.r, 1))}</td></tr>` : '';
-    return `<div class="ov" data-act="closeSheet"><div class="sheet"><h2>ورقة النتايج</h2><table class="htab"><tr><th>الجولة</th><th class="t0"><bdi>${esc(tName(0))}</bdi></th><th class="t1"><bdi>${esc(tName(1))}</bdi></th></tr>
+    return `<div class="ov" data-act="closeSheet"><div class="sheet"><h2>ورقة النتايج</h2><table class="htab"><tr><th>الجولة</th><th class="t0"><bdi data-usertext>${esc(tName(0))}</bdi></th><th class="t1"><bdi data-usertext>${esc(tName(1))}</bdi></th></tr>
       ${G.hist.map(x => `<tr><td>${AR(x.n)}</td><td class="num ${x.d[0] < 0 ? 'neg' : ''}">${AR(x.d[0])}</td><td class="num ${x.d[1] < 0 ? 'neg' : ''}">${AR(x.d[1])}</td></tr>`).join('')}${live}
       <tr><th>المجموع</th><th class="num t0">${AR(G.scores[0])}</th><th class="num t1">${AR(G.scores[1])}</th></tr></table>
       <p class="note" style="margin-top:8px">«دلوقتي» هي نقط كل فريق على الترابيزة في الجولة دي، من غير خصم الورق اللي في الإيد.</p>
@@ -1473,6 +1693,7 @@ function sheetView() {
     <button class="btn" data-act="score">ورقة النتايج</button>
     <button class="btn" data-act="help">طريقة اللعب</button>
     ${S.hideOv && G.status !== 'playing' ? '<button class="btn" data-act="undismiss">نتيجة الجولة</button>' : ''}
+    ${isRoomHost() ? '<button class="btn room-danger" data-act="closeRoom">إنهاء الترابيزة</button>' : ''}
     <button class="btn" data-act="exit">${S.mode === 'local' ? 'إنهاء اللعبة' : 'اخرج من الترابيزة'}</button>
     <button class="btn pri" data-act="closeSheet">ارجع للترابيزة</button></div></div></div>`;
 }
@@ -1483,19 +1704,17 @@ function localSetupView() {
     const draft = S.playerDraft[i];
     return `<div><label for="player${i}">${label}</label><input id="player${i}" data-player="${i}" maxlength="16" dir="auto" autocomplete="off" placeholder="${i === 0 && S.me.name ? esc(S.me.name) : 'لاعب ' + AR(i + 1)}" value="${esc(draft)}"></div>`;
   }).join('');
-  return `<div class="ov" data-act="closeSheet"><div class="sheet player-setup"><h2 tabindex="-1">أسامي اللاعيبة</h2>
+  return sideScreen('العب على موبايل واحد', `<section class="start player-setup">${setupControls(false)}<h3>أسامي اللاعيبة</h3>
     <p class="note">اللي قاعدين قصاد بعض في نفس الفريق. ممكن تسيب أي اسم فاضي.</p>
     ${[0,1].map(t => `<fieldset class="team-setup"><legend>${esc(cleanTeamName(S.teamDraft[t]) || defaultTeamName(t))}</legend>${fields(t)}</fieldset>`).join('')}
-    <div class="row"><button class="btn pri" data-act="startHotseat">وزّع الورق</button><button class="btn" data-act="closeSheet">رجوع</button></div>
-    </div></div>`;
+    <button class="btn pri" data-act="startHotseat">وزّع الورق</button></section>`);
 }
 function homeRulesView() {
-  return `<main class="home-rules"><button class="btn back-rules" data-act="closeSheet">رجوع للشاشة الرئيسية</button>
-    ${helpHTML()}
-    <button class="btn back-rules" data-act="closeSheet">رجوع للشاشة الرئيسية</button></main>`;
+  return `<main class="home-rules">${mainBack('back-rules')}${helpHTML()}</main>`;
 }
 
 function helpHTML() {
+  if(language==='en')return EN_RULES;
   return `<div class="help"><h2>طريقة اللعب</h2>
   <h3>التوزيع</h3><ul>
     <li>كوتشينتين و٤ جواكر، يعني ١٠٨ كارت. ٤ لاعيبة في فريقين، وكل اتنين قصاد بعض فريق واحد.</li>
@@ -1510,7 +1729,7 @@ function helpHTML() {
   <h3>الباكييه والكُنكان</h3><ul>
     <li>لو خلّصت ورقك من غير رمي، بتاخد باكييه فريقك وتكمّل علطول. ولو خلّصته بالرمي، بتلعب بيه الدور الجاي.</li>
     <li>الكُنكان مسموح بعد ما فريقك يلعب بالباكييه.</li>
-    <li>اللي بيسحب آخر كارت بيكمّل دوره. بعدها الجولة بتخلص، إلا لو فريق اللاعب اللي عليه الدور بعده كان لعب بالباكييه فعلاً: ساعتها له فرصة ياخد الأرض ويقفل من غير رمي. مجرد أخد الباكييه مش كفاية.</li>
+    <li>اللي بيسحب آخر كارت بيكمّل دوره. بعدها الجولة بتخلص، إلا لو فريق اللاعب اللي عليه الدور بعده كان لعب بالباكييه فعلًا: ساعتها له فرصة ياخد الأرض ويقفل من غير رمي. مجرد أخد الباكييه مش كفاية.</li>
     <li>الفريق اللي عنده من ١٥٠٠ لـ١٩٩٥ أول فتحاته في الجولة لازم مجموعها ٥٠ نقطة، ومن ٢٠٠٠ لـ٢٤٩٥ لازم ٧٠، ومن ٢٥٠٠ لـ٢٩٩٥ لازم ٩٠.</li></ul>
   <h3>الحساب</h3><ul>
     <li>من ٣ لـ٧: ٥ نقط · من ٨ للشايب والـ٢: ١٠ · الآس: ١٥ · الجوكر: ٢٥.</li>
@@ -1618,8 +1837,9 @@ function fitAll() {
 
 function resultView() {
   const G = S.G, res = G.r.res, over = G.status === 'over';
+  if (over) betaMatchResult(G);
   const out = res.out >= 0 ? `${tName(res.out)} قفلوا كُنكان` : 'الكومة خلصت';
-  const col = t => `<div class="tm t${t}"><h3><bdi>${esc(tName(t))}</bdi></h3><ul>${res.teams[t].items.map(i => `<li><span>${esc(i[0])}</span><span class="num ${i[1] < 0 ? 'neg' : ''}">${i[1] > 0 ? '+' : ''}${AR(i[1])}</span></li>`).join('')}</ul>
+  const col = t => `<div class="tm t${t}"><h3><bdi data-usertext>${esc(tName(t))}</bdi></h3><ul>${res.teams[t].items.map(i => `<li><span>${esc(i[0])}</span><span class="num ${i[1] < 0 ? 'neg' : ''}">${i[1] > 0 ? '+' : ''}${AR(i[1])}</span></li>`).join('')}</ul>
     <div class="tot"><span>الجولة</span><span class="num">${AR(res.teams[t].total)}</span></div><div class="tot" style="font-size:15px;color:var(--dim)"><span>المجموع</span><span class="num">${AR(G.scores[t])}</span></div></div>`;
   let title = `جولة ${AR(G.r.n)} — ${out}`, sub = '';
   if (over) {
@@ -1631,7 +1851,8 @@ function resultView() {
   return `<div class="ov"><div class="sheet"><h2>${esc(title)}</h2>${sub ? `<p style="text-align:center">${esc(sub)}</p>` : ''}
     <div class="res">${col(0)}${col(1)}</div>
     ${canGo ? `<button class="btn pri" style="width:100%" data-act="${over ? 'rematch' : 'next'}" ${S.busy ? 'disabled' : ''}>${over ? 'ماتش جديد' : G.extra ? 'ابدأ الراوند الفاصل' : 'الجولة الجاية'}</button>` : ''}
-    <button class="btn" style="width:100%;margin-top:8px" data-act="dismiss">بص على الترابيزة</button></div></div>`;
+    <button class="btn" style="width:100%;margin-top:8px" data-act="dismiss">بص على الترابيزة</button>
+    ${isRoomHost() ? '<button class="btn room-danger" style="width:100%;margin-top:8px" data-act="closeRoom">إنهاء الترابيزة</button>' : ''}</div></div>`;
 }
 
 function render() {
@@ -1645,13 +1866,15 @@ function render() {
     return [pane?.scrollLeft || 0, pane?.scrollTop || 0];
   }) : null;
   let h;
-  if (S.mode === 'home') h = S.sheet === 'help' ? homeRulesView() : homeView() + (S.sheet === 'localSetup' ? localSetupView() : '');
+  if (S.mode === 'home') h = onCosPage() ? cosmeticsView() : S.sheet === 'help' ? homeRulesView() : S.sheet === 'localSetup' ? localSetupView() : ['onlineSetup','aiSetup'].includes(S.sheet) ? setupView() : homeView();
   else if (!S.G) h = `<div class="top"><div class="wrap"><h2 style="font-size:22px;color:var(--gold);flex:1">بريبا</h2><button class="x" data-act="exit">رجوع</button></div></div>
     <div class="wrap lob"><p>${S.missing ? 'مفيش ترابيزة بالرقم ده — اتأكد من الرقم.' : esc(S.note) || 'بيفتح الترابيزة…'}</p></div>`;
   else if (S.G.status === 'lobby') h = lobbyView();
   else h = gameView();
   if (S.hideOv && S.G && S.G.status !== 'playing' && S.G.status !== 'lobby' && !S.sheet) h = h.replace(/<div class="ov">[\s\S]*$/, '');
-  $('#app').innerHTML = h;
+  mountView(h);
+  paintQuickComments();
+  paintProgressEntry();
   document.body.classList.toggle('ingame', !!document.querySelector('.g'));
   fitAll();
   if (gameViewKey && portrait() && $('.g')) {
@@ -1672,7 +1895,7 @@ function render() {
     focus?.focus({preventScroll:true});
   }
   const my = S.G && S.G.status === 'playing' && viewSeat() >= 0 && S.G.r.turn === viewSeat() && (S.mode === 'online' || S.ai);
-  document.title = my ? '● دورك — بريبا' : 'بريبا';
+  document.title = tr(my ? '● دورك — بريبا' : 'بريبا');
 }
 
 /* ---------- state + sync ---------- */
@@ -1701,7 +1924,7 @@ function onState() {
 function stampTurn(prev, next) {
   if (!next || next.status !== 'playing' || !next.r) return next;
   const p = prev && prev.status === 'playing' ? prev.r : null;
-  if (!p || p.n !== next.r.n || p.turn !== next.r.turn || String(p.pk) !== String(next.r.pk) || !next.r.tAt) next.r.tAt = Date.now();
+  if (!p || p.n !== next.r.n || p.turn !== next.r.turn || (p.phase !== 'packet' && next.r.phase === 'packet') || String(p.pk) !== String(next.r.pk) || !next.r.tAt) next.r.tAt = Date.now();
   return next;
 }
 // what happens when a player's time is up: draw from the stock and throw the least useful card
@@ -1710,7 +1933,8 @@ function autoMoves(G0, seat) {
   const tryA = a => { const x = B.apply(G, seat, a); if (x.err) return false; G = x.G; return true; };
   const live = () => G.status === 'playing' && G.r.turn === seat;
   const endLast = () => { if (!tryA({ k: 'endLast' })) { tryA({ k: 'undo' }); tryA({ k: 'endLast' }); } };
-  if (G.r.last) endLast();
+  if (G.r.phase === 'packet') tryA({k:'choosePacket',packet:B.availablePackets(G.r)[0]});
+  else if (G.r.last) endLast();
   else {
     if (G.r.phase === 'draw' && !tryA({ k: 'draw', src: 'stock' })) tryA({ k: 'draw', src: 'pile' });
     if (live() && G.r.last) endLast();
@@ -1732,6 +1956,10 @@ let upBusy = null;
 async function timeUp() {
   const G = S.G;
   if (!G || upBusy || S.busy || S.botMoving || G.status !== 'playing') return;
+  if (ROOM_API && S.mode === 'online') {
+    if (roomLink && !document.hidden && Date.now() >= roomLink.tryAfter) { roomLink.tryAfter = Date.now() + 2500; return sendRoomAction({k:'expire'}, true); }
+    return;
+  }
   const {turn: seat, tAt} = G.r, x = G.seats[seat];
   if (!x || x.bot || !tAt || !G.timer) return;
   const mine = S.mode === 'local' ? (S.ai ? seat === 0 : !S.cover) : seat === S.seat;
@@ -1739,8 +1967,9 @@ async function timeUp() {
   if (late < 0 || (!mine && (S.mode !== 'online' || S.seat < 0 || late < 8 || !firstOnline()))) return;
   const ref = S.ref, op = {}; upBusy = op;
   try {
-    const fin = autoMoves(G, seat);
+    const fin = autoMoves(S.mode === 'local' ? durableLocalGame(G) : G, seat);
     if (!fin) return;
+    if (S.mode === 'local') localOpeningBase=null;
     if (ref) {
       S.busy = true;
       await commit(ref, G.v, fin);
@@ -1757,6 +1986,7 @@ async function timeUp() {
   }
 }
 function clockTick() {
+  if (ROOM_API && S.mode === 'online') maybePlayRoomBot();
   const tl = timeLeft();
   document.querySelectorAll('.tmr').forEach(e => { const t = tl == null ? '' : AR(tl); if (e.textContent !== t) e.textContent = t; e.classList.toggle('low', tl != null && tl <= 10); });
   document.querySelectorAll('.yt').forEach(e => e.classList.toggle('low', tl != null && tl <= 10));
@@ -1774,6 +2004,7 @@ function stepDelay(prev, next, last) {
 }
 let botTimer = null, botToken = 0;
 function scheduleBots() {
+  if (ROOM_API && S.mode === 'online') return;
   const G = S.G;
   if (!G || G.status !== 'playing' || S.botMoving) return;
   const s = G.r.turn, x = G.seats[s];
@@ -1870,8 +2101,10 @@ async function driveBot(v0) {
 function tick() { if (S.nroom && S.G) S.nroom.emit('tick', { v: S.G.v }).catch(() => {}); }
 
 async function act(a) {
+  if (S.mode === 'online') return sendRoomAction(a);
+  if (S.mode === 'local' && a.k==='rematch' && betaActive && S.G) S.G.betaMatchId=makeBetaMatchId();
   if (S.busy || !S.G) return false;
-  const G = S.G, seat = actSeat(), res = B.apply(G, seat, a);
+  const G = S.G, seat = actSeat(), res = S.mode === 'local' ? moveLocalWithOpening(G,seat,a) : B.apply(G, seat, a);
   if (res.err) { nope(res.err); return false; }
   stampTurn(G, res.G);
   if (S.mode === 'local') { S.sel.clear(); S.mark = null; S.G = res.G; onState(); return true; }
@@ -1891,6 +2124,7 @@ async function act(a) {
 async function lockedAct(a) {
   if (S.busy) return false;
   if (S.mode === 'local') return act(a);
+  if (S.mode === 'online') return sendRoomAction(a);
   const ref = S.ref;
   S.busy = true; render();
   try {
@@ -1912,7 +2146,8 @@ async function lockedAct(a) {
 }
 
 function closeTable() {
-  S.busy = false; upBusy = null;
+  S.busy = false; upBusy = null; localOpeningBase=null; resetLocalQuick();
+  if (roomLink) { clearTimeout(roomLink.timer); roomLink = null; }
   botToken++; clearTimeout(botTimer); S.botMoving = false; S.botFor = -1; S.ai = false;
   if (S.unsub) { try { S.unsub(); } catch {} S.unsub = null; }
   if (S.nroom) { S.nroom.leave().catch(() => {}); S.nroom = null; }
@@ -1920,6 +2155,7 @@ function closeTable() {
 }
 
 async function openTable(code) {
+  if (ROOM_API) return connectRoom('join', code);
   closeTable();
   S.mode = 'online'; S.code = code; S.loading = true; render();
   ls.set('biriba.last', code);
@@ -1948,6 +2184,7 @@ async function openTable(code) {
 }
 
 async function createTable() {
+  if (ROOM_API) return connectRoom('create', '');
   if (S.busy || !saveName()) return;
   S.busy = true; render();
   try {
@@ -1979,12 +2216,12 @@ function localSave() {
     return payload;
   } catch { return null; }
 }
-function saveLocal() { ls.set(LOCAL_SAVE, JSON.stringify({game:S.G, ai:S.ai})); }
+function saveLocal() { ls.set(LOCAL_SAVE, JSON.stringify({game:durableLocalGame(S.G), ai:S.ai})); }
 function resumeLocal() {
   const saved = localSave();
   if (!saved) return;
   closeTable();
-  S.mode = 'local'; S.ai = !!saved.ai; S.G = saved.game; S.shown = -1; S.cover = !S.ai;
+  S.mode = 'local'; S.ai = !!saved.ai; S.G = recoverLegacyOpening(saved.game); S.G.packetChoiceEnabled = true; S.shown = -1; S.cover = !S.ai;
   if (S.G.status === 'playing') S.G.r.tAt = Date.now();
   onState();
 }
@@ -1999,7 +2236,7 @@ function startLocal(ai) {
   const nm = ($('#nm') && $('#nm').value.trim()) || (ai ? 'إنت' : 'لاعب ١');
   if ($('#nm') && $('#nm').value.trim()) { S.me.name = nm; ls.set('biriba.name', nm); }
   closeTable(); S.mode = 'local'; S.ai = !!ai;
-  let G = B.newGame('local', 'local');
+  let G = B.newGame('local', 'local'); G.packetChoiceEnabled=true; if(betaActive)G.betaMatchId=makeBetaMatchId();
   G.teamNames = S.teamDraft.map((v, t) => cleanTeamName($(`#team${t}`)?.value ?? v));
   G.seats = ai
     ? [{ id: 'L0', name: nm }, { id: 'bot1', name: 'كمبيوتر ١', bot: S.level }, { id: 'bot2', name: 'كمبيوتر ٢', bot: S.level }, { id: 'bot3', name: 'كمبيوتر ٣', bot: S.level }]
@@ -2088,13 +2325,13 @@ document.addEventListener('input', e => {
   if (e.target.id === 'nm') S.me.name = e.target.value.slice(0, 16);
   if (e.target.matches('input[data-player]')) S.playerDraft[+e.target.dataset.player] = e.target.value;
   if (e.target.id === 'team0' || e.target.id === 'team1') S.teamDraft[+e.target.id.slice(-1)] = e.target.value;
-  if (e.target.id === 'cin') { S.codeIn = toWest(e.target.value).slice(0, 5); if (e.target.value !== S.codeIn) e.target.value = S.codeIn; }
+  if (e.target.id === 'cin') { S.codeIn = normalizeRoom(e.target.value); if (e.target.value !== S.codeIn) e.target.value = S.codeIn; }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'cin') { const b = $('[data-act="join"]'); if (b) b.click(); }
   if (!e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.matches('.hand2 .cd')) { e.preventDefault(); tapCard(+e.target.dataset.c); }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ml[data-act]')) { e.preventDefault(); e.target.click(); }
-  if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); }
+  if (e.key === 'Escape' && S.sheet) { S.sheet = S.sheet === 'closeRoom' ? S.roomCloseFrom || null : null; render(); }
 });
 function canTakePile() {
   const G = S.G, r = G && G.r, seat = actSeat();
@@ -2107,13 +2344,37 @@ document.addEventListener('click', e => {
   const G = S.G, sel = [...S.sel];
   switch (a) {
     case 'create': createTable(); break;
-    case 'join': { const c = toWest(($('#cin') || {}).value || ''); if (c.length !== 5) { toast('رقم الترابيزة ٥ أرقام'); break; } if (saveName()) openTable(c); break; }
-    case 'rejoin': if (saveName()) openTable(ls.get('biriba.last')); break;
+    case 'join': { const c = normalizeRoom($('#cin')?.value || ''); if (!c || c.length !== 16) { toast('اكتب كود الترابيزة اللي صاحبك بعته'); break; } if (saveName()) openTable(c); break; }
+    case 'rejoin': connectRoom('resume', ls.get('biriba.online.last')); break;
+    case 'shareRoom': shareRoomLink(); break;
     case 'resumeLocal': resumeLocal(); break;
-    case 'local': S.sheet = 'localSetup'; render(); break;
+    case 'homeScreen': openStartScreen(null); break;
+    case 'onlineSetup': if(betaActive){toast('اقفل وضع التجربة من الإعدادات علشان تلعب أونلاين');break;} void refreshMatchLevel(); openStartScreen(a); break;
+    case 'aiSetup': openStartScreen(a); break;
+    case 'local': openStartScreen('localSetup'); break;
+    case 'closeRoom':
+      if (isRoomHost() && !S.busy) { S.roomCloseFrom = S.sheet; S.sheet = 'closeRoom'; render(); }
+      break;
+    case 'cancelRoomClose':
+      S.sheet = S.roomCloseFrom || null; render(); break;
+    case 'confirmRoomClose': confirmRoomClose(); break;
     case 'startHotseat': if (S.mode === 'home' && S.sheet === 'localSetup') startLocal(false); break;
     case 'ai': startLocal(true); break;
     case 'lvl': S.level = el.dataset.l; ls.set('biriba.level', S.level); render(); break;
+    case 'language': switchLanguage(); break;
+    case 'cosSettings': openCosmetics('settings'); break;
+    case 'cosStore': openCosmetics('store'); break;
+    case 'cosRetry': refreshCosmetics(); break;
+    case 'cosAvatar': if (onCosPage()) setAvatarSymbol(COS_AVATARS[+el.dataset.n]); break;
+    case 'cosPhotoRemove': if (onCosPage()) removeAvatarPhoto(); break;
+    case 'cosPreview': { const item=COS.find(x=>x.id===el.dataset.id); if(onCosPage()&&item){cosPreview[item.group]=item.id;render();} break; }
+    case 'cosEquip': changeCosmetic('equip',el.dataset.id); break;
+    case 'cosBuy': changeCosmetic('buy',el.dataset.id); break;
+    case 'enterBeta': enterBeta(); break;
+    case 'exitBeta': toggleBeta(false); break;
+    case 'betaLevel': setBetaLevel(Number($('#beta-level')?.value)); break;
+    case 'betaWin': showBetaResult(true); break;
+    case 'betaLoss': showBetaResult(false); break;
     case 'help': S.sheet = 'help'; render(); if (S.mode === 'home') { window.scrollTo(0,0); $('.back-rules')?.focus({preventScroll:true}); } break;
     case 'menu': S.sheet = 'menu'; render(); break;
     case 'score': S.sheet = 'score'; render(); break;
@@ -2121,11 +2382,13 @@ document.addEventListener('click', e => {
       // a quick second tap right after the pile opened still takes it (double-tap habit)
       if (S.sheet === 'pile' && el.tagName !== 'BUTTON' && Date.now() - S.sheetAt < 450) { if (canTakePile()) { S.sheet = null; act({ k: 'draw', src: 'pile' }); } break; }
       if (e.target === el || el.tagName === 'BUTTON') {
-        const homeReturn = S.mode === 'home' && (S.sheet === 'help' ? 'help' : S.sheet === 'localSetup' ? 'local' : '');
-        S.sheet = null; render(); if (homeReturn) $(`[data-act="${homeReturn}"]`)?.focus();
+        const homeReturn = S.mode === 'home' && (S.sheet === 'help' ? 'help' : S.sheet === 'localSetup' ? 'local' : S.sheet === 'settings' ? 'cosSettings' : S.sheet === 'store' ? 'cosStore' : S.sheet === 'onlineSetup' ? 'onlineSetup' : S.sheet === 'aiSetup' ? 'aiSetup' : '');
+        S.sheet = S.sheet === 'closeRoom' ? S.roomCloseFrom || null : null;
+        if (homeReturn) window.scrollTo(0,0);
+        render(); if (homeReturn) $(`[data-act="${homeReturn}"]`)?.focus();
       } break;
     case 'exit':
-      if (G && G.status === 'playing' && !el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'دوس تاني عشان تخرج'; break; }
+      if (G && G.status === 'playing' && !el.dataset.sure) { el.dataset.sure = 1; el.textContent = tr('دوس تاني عشان تخرج'); break; }
       closeTable(); S.mode = 'home'; S.sheet = null; render(); break;
     case 'copy': navigator.clipboard?.writeText(S.code).then(() => toast('اتنسخ: ' + S.code, true), () => toast('انسخه بإيدك: ' + S.code, true)); break;
     case 'share': navigator.share({ title: 'بريبا', text: 'تعالى نلعب بريبا! رقم الترابيزة: ' + S.code, url: location.href.split('#')[0] }).catch(() => {}); break;
@@ -2154,6 +2417,8 @@ document.addEventListener('click', e => {
       S.mark = null; S.sheet = 'pile'; S.sheetAt = Date.now(); render();
       break;
     }
+    case 'choosePacket': act({k:'choosePacket',packet:+el.dataset.packet}); break;
+    case 'confirmOpening': case 'cancelOpening': act({k:a}); break;
     case 'takePile': if (canTakePile()) { S.sheet = null; act({ k: 'draw', src: 'pile' }); } else nope(); break;
     case 'nope': nope('الكروت اللي اخترتها مش بتركب هنا'); break;
     case 'tmr': S.timer = +el.dataset.n; ls.set('biriba.timer', S.timer); render(); break;
@@ -2231,12 +2496,810 @@ async function fbInit(cfg) {
   return { db, room, uid };
 }
 
+/* Private room transport: actions only, server calculates visible state. */
+let roomLink = null;
+const normalizeRoom = v => String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^a-z0-9]/gi,'').toUpperCase().slice(0,16);
+const newRoomKey = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,'0')).join('');
+function profileToken(){
+  const k='biriba.profile-key.v1', saved=ls.get(k);
+  if(saved)return saved;
+  if(!profileToken.ephemeral)profileToken.ephemeral=newRoomKey();
+  ls.set(k,profileToken.ephemeral);return profileToken.ephemeral;
+}
+const roomKey = code => 'biriba.room.key.' + code;
+const terminalRoom = e => ['closed','unauthorized','not_found','forbidden','expired'].includes(e.code);
+const isRoomHost = () => S.mode === 'online' && !!roomLink && S.G?.host === S.me.id;
+function forgetRoom(code) {
+  ls.set(roomKey(code),'');
+  if (ls.get('biriba.online.last') === code) ls.set('biriba.online.last','');
+  if (S.codeIn === code) S.codeIn = '';
+  const url = new URL(location.href);
+  if (normalizeRoom(url.searchParams.get('room')) === code) {
+    url.searchParams.delete('room');
+    try { history.replaceState(history.state,'',url.href); } catch (_) {}
+  }
+}
+function returnFromRoom(link, msg) {
+  if (roomLink !== link) return;
+  forgetRoom(link.code);
+  closeTable(); S.mode = 'home'; render(); toast(msg,true);
+}
+function closeRoomDialog() {
+  if (!isRoomHost()) return '';
+  return `<div class="ov" data-act="closeSheet"><div class="sheet end-room"><h2>إنهاء الترابيزة؟</h2>
+  <p>الترابيزة هتتقفل لكل اللاعيبة والماتش مش هيكمّل. التقدم اللي اتحسب قبل كده هيفضل محفوظ.</p>
+  <div class="row"><button class="btn" data-act="cancelRoomClose">كمّل اللعب</button><button class="btn room-danger" data-act="confirmRoomClose" ${S.busy ? 'disabled' : ''}>إنهاء الترابيزة</button></div></div></div>`;
+}
+async function confirmRoomClose() {
+  if (!isRoomHost() || S.sheet !== 'closeRoom' || S.busy) return;
+  const link = roomLink;
+  const ok = await sendRoomAction({k:'closeRoom'});
+  if (!ok && roomLink === link) armPoll(link,0);
+}
+const roomErr = e => e.detail || ({stale:'الترابيزة اتحدّثت. جرّب الحركة تاني.',not_found:'الترابيزة مش موجودة أو انتهت.',unauthorized:'المكان ده مش مربوط بالمتصفح ده.',full:'الترابيزة كملت أربع لاعيبة.'}[e.code]) || 'الاتصال وقف لحظة. جرّب تاني.';
+async function roomFetch(path, body, token) {
+  const ctrl = new AbortController();
+  const timeout = setTimeout(() => ctrl.abort(), 7000);
+  try {
+    const result = await fetch(path, {
+      method: body ? 'POST' : 'GET', credentials:'same-origin', cache:'no-store', signal:ctrl.signal,
+      headers:{...(body ? {'Content-Type':'application/json'} : {}), ...(token ? {Authorization:'Bearer '+token} : {})},
+      ...(body ? {body:JSON.stringify(body)} : {})
+    });
+    const j = await result.json();
+    if (!result.ok || j.ok === false) {
+      const e = new Error('room request failed');
+      e.code = j.closed ? 'closed' : j.error || j.code || (result.status === 409 ? 'stale' : result.status === 401 || result.status === 403 ? 'unauthorized' : result.status === 404 ? 'not_found' : 'network');
+      e.detail = typeof j.message === 'string' ? j.message : '';
+      throw e;
+    }
+    return j;
+  } finally { clearTimeout(timeout); }
+}
+function acceptRoom(link, dto) {
+  if (roomLink !== link || !dto?.game) return;
+  if (Number.isFinite(dto.serverNow)) link.clock = dto.serverNow - Date.now();
+  if (S.G && S.G.v > dto.game.v) return;
+  const changed = !S.G || dto.game.v !== S.G.v;
+  S.G = dto.game;
+  if (dto.game.seats[dto.seat]) S.me.id = dto.game.seats[dto.seat].id;
+  S.online = new Set(dto.presence || []);
+  S.loading = false;
+  S.missing = false;
+  if (changed) {
+    S.mark = null;
+    if (S.sheet === 'pile') S.sheet = null;
+    onState();
+  }
+  acceptQuickComments(link,dto.comments,dto.serverNow);
+}
+function armPoll(link, after = 1450) {
+  if (roomLink !== link) return;
+  clearTimeout(link.timer);
+  link.timer = setTimeout(async () => {
+    if (roomLink !== link) return;
+    let delay = document.hidden ? 5500 : (S.G?.status === 'playing' && S.G.seats[S.G.r.turn]?.bot) ? 600 : 1450;
+    if (!S.busy) {
+      try { acceptRoom(link, await roomFetch('/api/state?code='+encodeURIComponent(link.code)+'&comments=1', null, link.token)); link.fail = 0; }
+      catch (e) {
+        if (roomLink !== link) return;
+        link.fail++;
+        if (terminalRoom(e)) { returnFromRoom(link,roomErr(e)); return; }
+        if (link.fail === 2) toast('الاتصال قطع. اللعبة بتحاول ترجع.');
+        delay = 3000;
+      }
+    }
+    armPoll(link, delay);
+  }, after);
+}
+async function connectRoom(kind, rawCode) {
+  if (S.busy || S.mode !== 'home') return;
+  if(betaActive){toast('اقفل وضع التجربة من الإعدادات علشان تلعب أونلاين');return;}
+  void refreshMatchLevel();
+  const code = normalizeRoom(rawCode);
+  if (kind !== 'resume' && !saveName()) return;
+  const saved = code && ls.get(roomKey(code));
+  if (kind === 'resume' && !saved) { ls.set('biriba.online.last',''); render(); toast('مفيش ترابيزة محفوظة هنا.'); return; }
+  const token = saved || newRoomKey();
+  if (kind === 'join' && !saved) ls.set(roomKey(code), token);
+  S.busy = true;
+  render();
+  try {
+    let j;
+    if (kind === 'create') j = await roomFetch('/api/create', {name:S.me.name, timer:S.timer, teamNames:S.teamDraft.map(cleanTeamName), profileToken:profileToken(), choosePackets:true, token});
+    else if (kind === 'resume') j = await roomFetch('/api/state?code='+encodeURIComponent(code)+'&comments=1', null, token);
+    else j = await roomFetch('/api/join', {code, name:S.me.name, profileToken:profileToken(), token});
+    const c = normalizeRoom(j.code || j.game?.code || code);
+    if (!c || !j.game) throw Error('room not available');
+    closeTable();
+    S.mode = 'online'; S.code = c;
+    const link = roomLink = {code:c, token:j.token || token, clock:0, fail:0, timer:null, tryAfter:0};
+    ls.set(roomKey(c),link.token); ls.set('biriba.online.last',c);
+    acceptRoom(link,j);
+    armPoll(link);
+  } catch (e) {
+    if (e.code === 'closed' || (kind === 'resume' && terminalRoom(e))) forgetRoom(code);
+    toast(roomErr(e));
+  } finally { S.busy = false; render(); }
+}
+async function sendRoomAction(a, quiet = false) {
+  const link = roomLink;
+  if (!link || !S.G || S.busy) return false;
+  const rev = S.G.v;
+  S.busy = true;
+  try {
+    const j = await roomFetch('/api/action',{code:link.code,rev,a},link.token);
+    if (roomLink !== link) return false;
+    if (j.closed) { returnFromRoom(link,'انتهت الترابيزة لكل اللاعيبة.'); return true; }
+    S.sel.clear(); S.mark = null; acceptRoom(link,j);
+    return true;
+  } catch (e) {
+    if (roomLink === link && terminalRoom(e)) returnFromRoom(link,roomErr(e));
+    else if (roomLink === link && !quiet) toast(roomErr(e));
+    return false;
+  } finally { if (roomLink === link) { S.busy = false; render(); armPoll(link,100); } }
+}
+function maybePlayRoomBot() {
+  const link = roomLink, g = S.G;
+  if (!link || document.hidden || S.busy || g?.status !== 'playing' || !g.seats[g.r.turn]?.bot) return;
+  const now = Date.now();
+  if (now < (link.botTryAfter || 0) || now + link.clock < (g.r.botAt || g.r.tAt + 2000) + 100) return;
+  link.botTryAfter = now + 600;
+  void sendRoomAction({k:'botTurn'}, true);
+}
+async function shareRoomLink() {
+  if (!roomLink) return;
+  const url = new URL('/',location.origin);
+  url.searchParams.set('room',roomLink.code);
+  try {
+    if (navigator.share) await navigator.share({title:tr('بريبا أونلاين'),text:tr('تعالى على ترابيزة بريبا'),url:url.href});
+    else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url.href); toast('لينك الترابيزة اتنسخ',true); }
+    else window.prompt(tr('انسخ لينك الترابيزة'),url.href);
+  } catch (e) { if (e.name !== 'AbortError') window.prompt(tr('انسخ لينك الترابيزة'),url.href); }
+}
+
+const AVATAR_SHOP=[
+ ['avatar-king','الملك','🤴🏼'],['avatar-wizard','الساحر','🧙🏼'],['avatar-pig','الخنزير','🐷'],
+ ['avatar-eagle','النسر','🦅'],['avatar-owl','البومة','🦉'],['avatar-fire','النار','🔥'],
+ ['avatar-bio','الخطر البيولوجي','☣️'],['avatar-radiation','الإشعاع','☢️'],['avatar-joker','الجوكر','🃏']
+];
+const COS=[
+ ['back-default','back','ضهر كلاسيك',0],['back-royal','back','ضهر ملكي',100],
+ ['table-default','table','الترابيزة الخضرا',0],['table-midnight','table','ترابيزة نص الليل',150],
+ ['frame-default','frame','إطار بسيط',0],['frame-gold','frame','إطار دهبي',75],
+ ['avatar-default','avatar','الرمز المجاني',0,'☀️'],
+ ...AVATAR_SHOP.map(([id,name,emoji])=>[id,'avatar',name,75,emoji]),
+ ['back-starter','back','ضهر كوتشينة أخضر',0,null,3],
+ ['frame-rookie','frame','فريم البداية',0,null,5],
+ ['table-royal','table','أرض رويال جرين',0,null,10],
+ ['frame-king','frame','فريم ملك البريبا',0,null,30],
+ ['table-emerald','table','أرض زمردية',0,null,40],
+ ['back-champion','back','ضهر كوتشينة الأبطال',0,null,50],
+ ['frame-elite','frame','فريم المحترفين',0,null,75],
+ ['frame-legend','frame','فريم أسطورة البريبا',0,null,100],
+].map(([id,group,name,price,emoji,unlock])=>({id,group,name,price,emoji,unlock}));
+const COS_DEFAULT={back:'back-default',table:'table-default',frame:'frame-default',avatar:'avatar-default'};
+const COS_AVATARS=['♠︎','♥︎','♦︎','♣︎','☀️'];
+let cosProfile=null,cosPreview={...COS_DEFAULT},cosBusy=false,cosNotice='';
+let cosAvatar=ls.get('biriba.cos.avatar')||'♠︎';
+if(!COS_AVATARS.includes(cosAvatar))cosAvatar='♠︎';
+const PHOTO_KEY='biriba.cos.photo.v1', AVATAR_MODE='biriba.cos.avatar.mode';
+const isPhotoData = data => typeof data==='string' && data.length<95000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(data);
+let cosPhoto=ls.get(PHOTO_KEY), cosAvatarMode=ls.get(AVATAR_MODE)||'symbol', avatarRevision=0;
+if(!isPhotoData(cosPhoto))cosPhoto='';
+function setAvatarMode(mode){cosAvatarMode=mode;ls.set(AVATAR_MODE,mode);avatarRevision++;}
+function setAvatarSymbol(symbol){
+ if(!COS_AVATARS.includes(symbol))return;
+ cosAvatar=symbol;ls.set('biriba.cos.avatar',symbol);setAvatarMode('symbol');
+ cosPreview.avatar='avatar-default';render();
+}
+function avatarBody(preview=null) {
+ const chosen=(preview&&preview!=='avatar-default')?preview:
+   (betaActive||cosAvatarMode==='store')?(cosProfile?.equipped.avatar||(betaActive?betaWallet?.equipped?.avatar:readCosmetics()?.avatar)):null;
+ const premium=AVATAR_SHOP.find(([id])=>id===chosen);
+ if(premium)return '<span class="avatar-glyph">'+premium[2]+'</span>';
+ if(cosAvatarMode==='photo'&&cosPhoto)return '<img class="avatar-photo" src="'+cosPhoto+'" alt="">';
+ return '<span class="avatar-glyph">'+cosAvatar+'</span>';
+}
+function avatarBadge(extra='',preview=null){return '<span class="cos-avatar '+extra+'" aria-hidden="true">'+avatarBody(preview)+'</span>';}
+async function setAvatarPhoto(file){
+ if(!file||!onCosPage())return;
+ if(file.size>24*1024*1024||/svg/i.test(file.type||file.name)){
+   cosNotice='اختار صورة JPG أو PNG حجمها أقل من ٢٤ ميجا.';repaintCosmetics();return;
+ }
+ const url=URL.createObjectURL(file);
+ try{
+   const img=new Image();
+   await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});
+   const canvas=document.createElement('canvas');canvas.width=canvas.height=192;
+   const side=Math.min(img.naturalWidth,img.naturalHeight);if(side<1)throw Error('empty image');
+   const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#073b28';ctx.fillRect(0,0,192,192);
+   ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,192,192);
+   const data=canvas.toDataURL('image/jpeg',.82);if(!isPhotoData(data))throw Error('image too large');
+   ls.set(PHOTO_KEY,data);if(ls.get(PHOTO_KEY)!==data)throw Error('cannot save');
+   cosPhoto=data;cosPreview.avatar='avatar-default';setAvatarMode('photo');cosNotice='الصورة اتحفظت على الجهاز ده بس.';
+ }catch{cosNotice='معرفناش نحفظ الصورة. جرّب صورة JPG أو PNG تانية.';}
+ finally{URL.revokeObjectURL(url);if(S.mode==='home')render();}
+}
+function removeAvatarPhoto(){cosPhoto='';ls.set(PHOTO_KEY,'');if(cosAvatarMode==='photo')setAvatarMode('symbol');avatarRevision++;repaintCosmetics();}
+document.addEventListener('change',e=>{if(e.target.matches?.('.avatar-input'))void setAvatarPhoto(e.target.files?.[0]);});
+
+function validEquipped(obj){return Object.fromEntries(Object.entries(COS_DEFAULT).map(([group,fallback])=>[group,COS.some(x=>x.id===obj?.[group]&&x.group===group)?obj[group]:fallback]));}
+function applyCosmetics(eq){for(const [key,id] of Object.entries(validEquipped(eq)))document.documentElement.dataset[key]=id;}
+function readCosmetics(){try{return JSON.parse(ls.get('biriba.cos.equipped'));}catch{return null;}}
+applyCosmetics(readCosmetics());
+const onCosPage=()=>S.mode==='home'&&['settings','store'].includes(S.sheet);
+const cosOwns=item=>(!item.price&&!item.unlock)||!!cosProfile?.owned?.includes(item.id);
+function repaintCosmetics(){if(onCosPage())render();}
+function acceptCosmetics(p){
+ if(!p||!Array.isArray(p.owned)||!p.equipped||![p.xp,p.level,p.gold,p.gems].every(n=>Number.isFinite(n)&&n>=0))throw Error('invalid profile');
+ const equipped=validEquipped(p.equipped);if(cosProfile?.equipped.avatar!==equipped.avatar)avatarRevision++;
+ cosProfile={...p,equipped};
+ if(!betaActive)ls.set('biriba.cos.equipped',JSON.stringify(cosProfile.equipped));
+ applyCosmetics(cosProfile.equipped);
+}
+async function refreshCosmetics(){
+ if(cosBusy)return;
+ if(betaActive){acceptCosmetics(betaProfile());cosPreview={...cosProfile.equipped};cosNotice='';repaintCosmetics();return;}
+ if(!ROOM_API){acceptCosmetics({owned:[],equipped:validEquipped(readCosmetics()),xp:0,level:1,gold:0,gems:0});cosPreview={...cosProfile.equipped,avatar:cosAvatarMode==='store'?cosProfile.equipped.avatar:'avatar-default'};repaintCosmetics();return;}
+ cosBusy=true;cosNotice='';repaintCosmetics();
+ try{acceptCosmetics(await roomFetch('/api/profile',null,profileToken()));cosPreview={...cosProfile.equipped,avatar:cosAvatarMode==='store'?cosProfile.equipped.avatar:'avatar-default'};}
+ catch{cosNotice='مقدرناش نحمّل رصيدك دلوقتي. جرّب تاني.';}
+ finally{cosBusy=false;repaintCosmetics();}
+}
+async function changeCosmetic(action,id){
+ const item=COS.find(x=>x.id===id);
+ if(!item||!cosProfile||cosBusy||!onCosPage())return;
+ if(action==='buy'&&(item.unlock||cosOwns(item)||cosProfile.gold<item.price))return;
+ if(action==='equip'&&!cosOwns(item))return;
+ if(betaActive){
+  if(action==='buy'){betaWallet.owned.push(id);betaWallet.gold-=item.price;}
+  else{betaWallet.equipped[item.group]=id;}
+  saveBeta();acceptCosmetics(betaProfile());cosPreview={...cosProfile.equipped};
+  cosNotice=action==='buy'?'اتضافت لمقتنياتك. دوس «استخدم» عشان تظهر في اللعب.':'اتحفظ اختيارك.';
+  repaintCosmetics();return;
+ }
+ if(!ROOM_API){cosProfile.equipped[item.group]=id;acceptCosmetics(cosProfile);cosNotice='اتحفظ اختيارك.';repaintCosmetics();return;}
+ cosBusy=true;cosNotice='';repaintCosmetics();
+ try{acceptCosmetics(await roomFetch('/api/cosmetics',{action,id},profileToken()));if(action==='equip'&&item.group==='avatar'){setAvatarMode(id==='avatar-default'?'symbol':'store');cosPreview.avatar=id;}cosNotice=action==='buy'?'اتضافت لمقتنياتك. دوس «استخدم» عشان تظهر في اللعب.':'اتحفظ اختيارك.';}
+ catch(e){cosNotice=e?.code==='insufficient_gold'?'الدهب مش كفاية.':'معرفناش نكمّل الطلب. جرّب تاني.';}
+ finally{cosBusy=false;repaintCosmetics();}
+}
+function openCosmetics(page){
+ if(S.mode!=='home')return;
+ const wasOn=onCosPage();S.sheet=page;cosNotice='';
+ if(!wasOn){cosPreview={...validEquipped(cosProfile?.equipped||readCosmetics())};if(cosAvatarMode!=='store')cosPreview.avatar='avatar-default';}
+ render();$('.shell-dock [aria-current="page"]')?.focus({preventScroll:true});
+ if(!wasOn)refreshCosmetics();
+}
+function cosButton(item){
+ const owned=cosOwns(item),eq=cosProfile?.equipped[item.group]===item.id&&(item.group!=='avatar'||betaActive||cosAvatarMode==='store');
+ const locked=item.unlock&&!owned;
+ const text=locked?(language==='en'?'Unlocks at level ':'بيتفتح عند ليفل ')+AR(item.unlock):eq?'مُستخدَم':owned?'استخدم':`اشتري بـ ${AR(item.price)} دهب`;
+ const disabled=locked||eq||cosBusy||!cosProfile||(!owned&&cosProfile.gold<item.price);
+ return `<article class="cos-item ${item.group==='avatar'?'cos-item-avatar':''}"><div>${item.emoji?`<span class="cos-avatar item-avatar" aria-hidden="true"><span class="avatar-glyph">${item.emoji}</span></span>`:''}<strong>${item.name}</strong>${!owned&&cosProfile&&cosProfile.gold<item.price?'<small>رصيد الدهب مش كفاية</small>':''}</div><div class="cos-actions"><button class="btn" data-act="cosPreview" data-id="${item.id}" aria-pressed="${cosPreview[item.group]===item.id}">عاين</button><button class="btn pri" data-act="${owned?'cosEquip':'cosBuy'}" data-id="${item.id}" ${disabled?'disabled':''}>${text}</button></div></article>`;
+}
+function cosmeticsView(){
+ const store=S.sheet==='store',name=esc(S.me.name||'لاعب بريبا');
+ const labels={back:'ضهر الكوتشينة',table:'شكل الترابيزة',frame:'إطار البروفايل'};
+ return `<main class="cos-page" aria-label="${store?'متجر بريبا':'إعدادات بريبا'}">
+ ${mainBack("cos-back")}
+ <h2>${store?'متجر بريبا':'إعدادات المظهر'}</h2>
+ ${cosProfile?`<dl class="cos-wallet"><div><dt>المستوى</dt><dd>${AR(cosProfile.level)}</dd></div><div><dt>الخبرة</dt><dd>${AR(cosProfile.xp)}</dd></div><div><dt>الدهب</dt><dd>${AR(cosProfile.gold)}</dd></div><div><dt>الجواهر</dt><dd>${AR(cosProfile.gems)}</dd></div></dl>`:''}
+ ${progressionView()}
+ ${betaActive?'<p class="beta-tag">رصيد تجريبي</p>':''}
+ <p class="note">${!ROOM_API&&!betaActive?'نسخة الأوفلاين: جرّب المعاينات هنا، والشراء بالدهب من نسخة الأونلاين.':store&&!betaActive?'في الماتش الأونلاين المكتمل: ٥٠ دهب للفوز، ١٥ للخسارة، و٢٥ زيادة لأول فوز النهارده. لازم لاعبين حقيقيين على الأقل.':!store?'الصورة بتتحفظ على الجهاز ده بس ومش بتتشاف عند باقي اللاعيبة.':''}</p>
+ ${!store?betaView():''}
+ <div class="cos-preview" data-table="${cosPreview.table}" data-back="${cosPreview.back}" data-frame="${cosPreview.frame}" aria-label="معاينة الشكل"><div>${avatarBadge("profile-preview",cosPreview.avatar)}<b>${name}</b></div><div class="cd back" aria-hidden="true"></div><small>معاينة</small></div>
+ <p class="note cos-status" role="status">${cosBusy?'ثواني…':cosNotice}</p>
+ ${!cosBusy&&!cosProfile?'<button class="btn" data-act="cosRetry">حاول تاني</button>':''}
+ ${store?`<section><h3>أفاتارات المتجر</h3><div class="avatar-store">${COS.filter(x=>x.group==='avatar'&&x.price).map(cosButton).join('')}</div></section>${COS.filter(x=>x.group!=='avatar'&&(x.price||x.unlock)).map(cosButton).join('')}`:`
+ <fieldset class="cos-avatars"><legend>صورة ورمز البروفايل</legend><div class="avatar-grid">
+ ${COS_AVATARS.map((v,i)=>`<button class="btn avatar-choice" data-act="cosAvatar" data-n="${i}" aria-label="رمز ${['البستوني','القلب','الديناري','السباتي','الشمس'][i]}" aria-pressed="${cosAvatarMode==='symbol'&&v===cosAvatar}"><span class="avatar-glyph">${v}</span></button>`).join('')}
+ <label class="avatar-choice avatar-add" title="ضيف صورة من موبايلك"><span aria-hidden="true">+</span><input class="avatar-input" type="file" accept="image/*" aria-label="ضيف صورة من موبايلك"></label></div>
+ ${cosPhoto?'<button class="btn avatar-remove" data-act="cosPhotoRemove">امسح الصورة</button>':''}</fieldset>
+ ${COS.some(x=>x.group==='avatar'&&x.price&&cosOwns(x))?`<section><h3>أفاتاراتك</h3><div class="avatar-store">${COS.filter(x=>x.group==='avatar'&&x.price&&cosOwns(x)).map(cosButton).join('')}</div></section>`:''}
+ ${Object.entries(labels).map(([k,label])=>`<section><h3>${label}</h3>${COS.filter(x=>x.group===k&&cosOwns(x)).map(cosButton).join('')}</section>`).join('')}`}
+ </main>`;
+}
+
+/* Permanent chrome; only the viewport swaps. The game itself keeps the full screen. */
+const mainBack = (extra='') => `<button class="btn nav-back ${extra}" data-act="closeSheet"><span aria-hidden="true">‹</span> الرجوع للقائمة الرئيسية</button>`;
+const sideScreen = (label, contents) => `<main class="flow-screen"><div class="flow-head">${mainBack()}<h2 tabindex="-1">${label}</h2></div>${contents}</main>`;
+const SHELL_TABS = [
+  ['main', 'homeScreen', 'الرئيسية', '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>'],
+  ['onlineSetup', 'onlineSetup', 'أونلاين', '<circle cx="8" cy="8" r="3"/><path d="M2 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5a3 3 0 0 1 0 6m1 3a4 4 0 0 1 5 4v2"/>'],
+  ['aiSetup', 'aiSetup', 'ضد الكمبيوتر', '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 4v3M2 13h2m16 0h2m-12 2h4"/><circle cx="9" cy="11" r=".5"/><circle cx="15" cy="11" r=".5"/>'],
+  ['store', 'cosStore', 'المتجر', ''],
+  ['settings', 'cosSettings', 'الإعدادات', ''],
+];
+const stageAnimation = {duration:240,easing:'cubic-bezier(.2,.75,.25,1)'};
+function htmlFragment(h) {
+  const t=document.createElement('template'); t.innerHTML=h; localize(t.content); return t.content;
+}
+function openStartScreen(which) {
+  if (S.mode !== 'home' || S.busy) return;
+  S.sheet=which; render();
+  $('.flow-head h2')?.focus({preventScroll:true});
+}
+function shellHeader(){
+  return `<div class="shell-brand"><span aria-hidden="true">♠</span><b>بريبا</b></div><div class="shell-controls"><div class="shell-lang">${navButton('language')}</div><button class="profile-button" data-act="cosSettings" aria-label="البروفايل">${avatarBadge("shell-avatar")}</button></div>`;
+}
+function shellDock(key){
+  return SHELL_TABS.filter(([page])=>ROOM_API||page!=='onlineSetup').map(([page,act,label,path])=>{
+    const icon=path ? `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${path}</svg>` : navIcon(page);
+    return `<button class="dock-key" data-act="${act}" ${key===page?'aria-current="page"':''}>${icon}<span>${label}</span></button>`;
+  }).join('');
+}
+function decorateInactive(node){
+  node.inert=true; node.setAttribute('aria-hidden','true');
+  node.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  return node;
+}
+function makePage(key,h){
+  const pane=document.createElement('section');
+  pane.className='shell-page';
+  pane.dataset.screen=key;
+  if(key==='settings'){
+    // Settings appears as a focus panel over a dimmed, inert hall in landscape.
+    const context=decorateInactive(document.createElement('div'));
+    context.className='shell-context'; context.append(htmlFragment(homeView())); decorateInactive(context);
+    const panel=document.createElement('div'); panel.className='shell-panel'; panel.append(htmlFragment(h));
+    pane.append(context,panel);
+  }else pane.append(htmlFragment(h));
+  return pane;
+}
+function mountView(h){
+  const app=$('#app');
+  if(S.mode!=='home'){app.replaceChildren(htmlFragment(h));return;}
+  const key=S.sheet||'main';
+  let shell=app.firstElementChild;
+  if(!shell?.classList.contains('app-shell')){
+    app.innerHTML='<div class="app-shell"><header class="shell-top"></header><div class="shell-stage"></div><nav class="shell-dock"></nav></div>';
+    shell=app.firstElementChild;
+    if(!ROOM_API)shell.classList.add('offline-shell');
+  }
+  const head=shell.querySelector('.shell-top'), dock=shell.querySelector('.shell-dock'), stage=shell.querySelector('.shell-stage');
+  const chromeKey=language+'|'+cosAvatar+'|'+avatarRevision+'|'+key;
+  if(shell.dataset.chrome!==chromeKey){
+    head.replaceChildren(htmlFragment(shellHeader()));
+    dock.setAttribute('aria-label',tr('أقسام بريبا'));
+    dock.replaceChildren(htmlFragment(shellDock(key)));
+    shell.dataset.chrome=chromeKey;
+  }
+  const active=stage.querySelector('.shell-page:not(.leaving)');
+  const next=makePage(key,h);
+  if(active?.dataset.screen===key){
+    // Fetch/poll rerenders must not reset the scroll position or restart a transition.
+    active.replaceChildren(...next.childNodes);return;
+  }
+  stage.querySelectorAll('.leaving').forEach(el=>el.remove());
+  stage.append(next);
+  if(!active)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !next.animate){active.remove();return;}
+  decorateInactive(active);active.classList.add('leaving');
+  const index=k=>Math.max(0,SHELL_TABS.findIndex(x=>x[0]===k));
+  const offset=(document.documentElement.dir==='rtl'?-1:1)*(index(key)<index(active.dataset.screen)||key==='main'?-1:1);
+  if(key==='settings'){
+    next.querySelector('.shell-panel')?.animate([{opacity:0,transform:'translateY(10px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],stageAnimation);
+    next.querySelector('.shell-context')?.animate([{opacity:0},{opacity:.38}],stageAnimation);
+  }else next.animate([{opacity:.15,transform:`translate3d(${offset*28}px,0,0)`},{opacity:1,transform:'translate3d(0,0,0)'}],stageAnimation);
+  active.animate([{opacity:1},{opacity:0,transform:`translate3d(${-offset*13}px,0,0)`}],{duration:190,easing:'ease-out'}).finished.then(()=>active.remove(),()=>active.remove());
+}
+
+// Opening drafts are server private. Replay only checked, bounded meld/flip actions on the public base.
+function playDraft(g,seat,actions){
+  const {opening,botPlan,...base}=g;
+  let sim=base;
+  for(const a of actions){
+    const out=B.apply(sim,seat,a);
+    if(out.err)return {err:out.err};
+    sim=out.G;
+  }
+  const needed=g.r.need[seat%2];
+  const points=sim.r.melds[seat%2].reduce((n,m)=>n+B.sum(m.c),0);
+  return {sim,needed,points,advanced:sim.status!=='playing'||sim.r.phase==='packet'||sim.r.turn!==seat||sim.r.pk.join()!==g.r.pk.join()};
+}
+function applyRoomMove(g,seat,a,automated=false){
+  const draft=g.opening;
+  const own=draft?.seat===seat;
+  const openingTurn=g.status==='playing'&&g.r.turn===seat&&g.r.phase==='play'&&
+    g.r.need[seat%2]>0&&!g.r.startMelds&&(!g.r.melds[seat%2].length||own);
+  if(a.k==='cancelOpening'||(a.k==='undo'&&own)){
+    if(!own)return {err:'مفيش فتحة مستنية ترجع.'};
+    const next={...g,v:g.v+1};delete next.opening;return {G:next};
+  }
+  if(a.k==='confirmOpening'){
+    if(!own)return {err:'اختار ورق الفتحة الأول.'};
+    const d=playDraft(g,seat,draft.actions);
+    if(d.err)return d;
+    if(d.points<d.needed)return {err:'كمّل الحد الأدنى قبل ما تثبّت الفتحة.'};
+    d.sim.v=g.v+1;d.sim.r.undo=null;return {G:d.sim};
+  }
+  if(openingTurn&&(a.k==='meld'||(own&&a.k==='flip'))){
+    const actions=[...(own?draft.actions:[]),a];
+    if(actions.length>24)return {err:'الفتحة كبيرة. ثبّتها أو رجّع الورق.'};
+    const d=playDraft(g,seat,actions);
+    if(d.err)return d;
+    if(d.advanced&&d.points<d.needed)return {err:'لازم تكمّل الحد الأدنى قبل ما تخلص الورق في إيدك.'};
+    if(automated&&d.points>=d.needed){d.sim.v=g.v+1;d.sim.r.undo=null;return {G:d.sim};}
+    return {G:{...g,v:g.v+1,opening:{seat,actions}}};
+  }
+  if(own)return {err:'ثبّت الفتحة لو جمّعت المطلوب، أو رجّع ورق الفتحة الأول.'};
+  return B.apply(g,seat,a);
+}
+
+/* Match-engine state is kept separately from the human player's private preview. */
+let localOpeningBase = null;
+function moveLocalWithOpening(view,seat,a) {
+  const base=localOpeningBase||view;
+  const out=applyRoomMove(base,seat,a);
+  if(out.err)return out;
+  if(!out.G.opening){localOpeningBase=null;return out;}
+  const safe=out.G,d=playDraft(safe,seat,safe.opening.actions);
+  if(d.err)return {err:d.err};
+  localOpeningBase=safe;
+  const r={...safe.r,mid:d.sim.r.mid,melds:d.sim.r.melds,
+    hands:safe.r.hands.map((h,i)=>i===seat?(d.advanced?[]:d.sim.r.hands[seat]):h),
+    opening:{points:d.points,needed:d.needed,complete:d.points>=d.needed}};
+  return {G:{...safe,r}};
+}
+function durableLocalGame(view) {
+  if(!localOpeningBase)return view;
+  const {opening,...base}=localOpeningBase;
+  return base;
+}
+function recoverLegacyOpening(game) {
+  if(game.status!=='playing')return game;
+  const r=game.r,t=r.turn%2;
+  if(r.phase!=='play'||r.startMelds||!r.need[t]||!r.melds[t].length||!r.undo||
+     r.melds[t].reduce((n,m)=>n+B.sum(m.c),0)>=r.need[t])return game;
+  return B.apply(game,r.turn,{k:'undo'}).G||game;
+}
+function packetTray(r,mine) {
+ const choices=B.availablePackets(r);
+ const pick=mine&&r.phase==='packet';
+ return `<div class="packet-tray" role="group" aria-label="الباكيهين">${[0,1].map(i=>`<button class="packet-slot ${choices.includes(i)?'':'taken'}" data-act="choosePacket" data-packet="${i}" ${!pick||!choices.includes(i)||S.busy?'disabled':''} aria-label="${(choices.includes(i)?'باكيه ':'اتاخد باكيه ')+AR(i+1)}"><span class="packet-back" aria-hidden="true">${choices.includes(i)?'♠':'✓'}</span></button>`).join('')}</div>`;
+}
+
+// No free text. Send over a separate authenticated endpoint without touching S.busy or game state.
+const QUICK_TEXT = {
+  rookie: ['أهو ابتدى الجد','Now it gets serious!','⚡'],
+  pure: ['بريبا بيور!','Pure Biriba!','✨'],
+  triples: ['يلا كولكشن تلاتات','Let’s make a set of threes!','🎲'],
+  celebrate: ['خد يا عم هيص','Take it and celebrate!','🎉'],
+  sertina: ['حبيع السرتينة','I’ll give up the Sertina!','👑'],
+  focus: ['ركز يا عم بدل ما اعلقك','Focus, or I’ll get you stuck!','🎯'],
+  discard: ['يلا ببيع واضيع','Here goes the discard!','🃏'],
+};
+let localQuick={};
+const quickContext=()=>S.mode==='online'?roomLink:S.mode==='local'?localQuick:null;
+function resetLocalQuick(){clearTimeout(localQuick.quickTimer);localQuick={};}
+const quickEnglish = () => document.documentElement.lang === 'en';
+function quickPhrase(id){return QUICK_TEXT[id]?.[quickEnglish()?1:0] || '';}
+function quickBadge(id){return '<span class="qc-badge qc-'+id+'" aria-hidden="true">'+QUICK_TEXT[id][2]+'</span>';}
+function quickLevelAllows(id){return visibleProgressLevel()>=(id==='rookie'?2:id==='pure'?15:1);}
+function quickCommentButton(){
+  const link=quickContext();
+  if(!link||S.G?.status!=='playing')return '';
+  const title=quickEnglish()?'Quick comments':'تعليقات سريعة';
+  return `<details class="quick-comments" ${link.quickOpen?'open':''}>
+    <summary class="ib qc-trigger" aria-label="${title}" title="${title}"><span aria-hidden="true">💬</span></summary>
+    <div class="qc-picker" aria-label="${title}"><b>${title}</b>
+    ${Object.keys(QUICK_TEXT).filter(quickLevelAllows).map(id=>`<button type="button" data-quick-comment="${id}">${quickBadge(id)}<span>${quickPhrase(id)}</span></button>`).join('')}
+    </div></details>`;
+}
+function quickCommentView(){
+  const link=quickContext();
+  if(!link||S.G?.status!=='playing')return '';
+  return '<div class="qc-feed" aria-live="polite" aria-atomic="false"></div>';
+}
+function paintQuickComments(){
+  const el=document.querySelector('.qc-feed'), link=quickContext();
+  if(!el||!link)return;
+  const now=Date.now(), entries=(link.quickLive||[]).filter(c=>c.until>now).slice(-2);
+  const signature=entries.map(c=>c.key).join(',')+':'+quickEnglish();
+  if(el.dataset.signature===signature)return;
+  el.dataset.signature=signature;
+  el.innerHTML=entries.map(c=>{
+    const name=S.G?.seats?.find(p=>p?.id===c.sender)?.name || (quickEnglish()?'Player':'لاعب');
+    return `<div class="qc-bubble">${quickBadge(c.id)}<span class="qc-copy"><bdi>${esc(name)}</bdi><span>${quickPhrase(c.id)}</span></span></div>`;
+  }).join('');
+}
+function acceptQuickComments(link,list,serverNow){
+  if(quickContext()!==link||!Array.isArray(list))return;
+  const now=Date.now(), ref=Number.isFinite(serverNow)?serverNow:now+(link.clock||0);
+  link.quickSeen??=new Map();
+  for(const [key,expires] of link.quickSeen)if(expires<=now)link.quickSeen.delete(key);
+  const active=(link.quickLive||[]).filter(c=>c.until>now);
+  for(const c of list){
+    if(!c||!Object.hasOwn(QUICK_TEXT,c.id)||typeof c.sender!=='string'||!Number.isFinite(c.at)||!S.G?.seats?.some(p=>p?.id===c.sender))continue;
+    const key=c.sender+':'+c.at,age=Math.max(0,ref-c.at);
+    if(age>=5400||link.quickSeen.has(key))continue;
+    link.quickSeen.set(key,now+15000);
+    active.push({...c,key,until:now+Math.min(3900,5400-age)});
+  }
+  active.sort((a,b)=>a.at-b.at);
+  link.quickLive=active.slice(-4);
+  paintQuickComments();
+  clearTimeout(link.quickTimer);
+  if(link.quickLive.length){
+    const hide=()=>{
+      if(quickContext()!==link)return;
+      paintQuickComments();
+      const pending=(link.quickLive||[]).filter(c=>c.until>Date.now());
+      if(pending.length)link.quickTimer=setTimeout(hide, Math.max(25, Math.min(...pending.map(c=>c.until))-Date.now()+10));
+    };
+    link.quickTimer=setTimeout(hide, Math.max(25, Math.min(...link.quickLive.map(c=>c.until))-now+10));
+  }
+}
+async function sendQuickComment(id){
+  const link=quickContext();
+  if(!link||S.G?.status!=='playing'||!Object.hasOwn(QUICK_TEXT,id)||!quickLevelAllows(id)||link.quickSending)return;
+  if(Date.now()<(link.quickAfter||0)){
+    toast(quickEnglish()?'Give it a second before sending another comment.':'استنى شوية قبل ما تبعت تعليق تاني.');
+    return;
+  }
+  link.quickSending=true;
+  try{
+    if(S.mode==='local'){
+      const now=Date.now(), seat=viewSeat();
+      if(seat<0)return;
+      link.quickAfter=now+4000;
+      acceptQuickComments(link,[{id,sender:S.G.seats[seat].id,at:now}],now);
+      return;
+    }
+    const j=await roomFetch('/api/comment',{code:link.code,id},link.token);
+    if(quickContext()!==link)return;
+    link.quickAfter=Date.now()+4000;
+    acceptQuickComments(link,[j.comment],j.serverNow);
+  }catch(e){if(quickContext()===link&&!terminalRoom(e))toast(roomErr(e));}
+  finally{link.quickSending=false;}
+}
+document.addEventListener('click',e=>{
+  const pick=e.target.closest?.('[data-quick-comment]');
+  if(!pick)return;
+  const details=pick.closest('.quick-comments');
+  if(details)details.open=false;
+  const link=quickContext(); if(link)link.quickOpen=false;
+  void sendQuickComment(pick.dataset.quickComment);
+});
+document.addEventListener('toggle',e=>{
+  const link=quickContext(); if(link&&e.target.matches?.('.quick-comments')&&e.target.isConnected)link.quickOpen=e.target.open;
+},true);
+
+const BETA_KEY='biriba.beta.wallet.v1';
+const BETA_HASH='7067f81723b054351fd712275a59a7d9ca073620eb8f0c500cb571eb825b7c81';
+const MAJOR_LEVELS={
+ 2:'تعليق «أهو ابتدى الجد»',3:'ضهر كوتشينة أخضر',5:'فريم البداية',10:'أرض رويال جرين',
+ 15:'تعليق «بريبا بيور!»',20:'لقب «معلم البريبا»',25:'دخلة دهبية للترابيزة',30:'لقب وفريم «ملك البريبا»',
+ 40:'أرض زمردية',50:'ضهر كوتشينة الأبطال',75:'فريم المحترفين',100:'لقب وفريم «أسطورة البريبا»'
+};
+function displayXPFor(level){
+ let total=0;
+ for(let l=2;l<=level;l++)total+=l<=5?100:l<=10?150:l<=20?200:l<=30?300:l<=50?350:l<=75?400:500;
+ return total;
+}
+const XP_FLOORS=Array.from({length:101},(_,i)=>displayXPFor(i));
+function displayLevel(xp){
+ let l=100;
+ while(l>1&&xp<XP_FLOORS[l])l--;
+ return l;
+}
+function cairoRewardDay(now=new Date()){
+ const parts=new Intl.DateTimeFormat('en',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+ return ['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
+}
+function readBeta(){
+ try{const saved=JSON.parse(ls.get(BETA_KEY));return saved&&Number.isSafeInteger(saved.xp)&&Number.isSafeInteger(saved.gold)?saved:null;}catch{return null;}
+}
+let betaWallet=readBeta(), betaActive=!!betaWallet&&ls.get('biriba.beta.active.v1')==='1';
+function saveBeta(){ls.set(BETA_KEY,JSON.stringify(betaWallet));}
+function betaProfile(){
+ const {xp,gold,equipped,owned,winDay}=betaWallet,level=displayLevel(xp);
+ return {xp,gold,equipped,owned:[...new Set([...owned,...COS.filter(x=>x.unlock&&level>=x.unlock).map(x=>x.id)])],level,gems:0,dailyWinClaimed:winDay===cairoRewardDay()};
+}
+async function enterBeta(){
+ if(S.mode!=='home'||!onCosPage()||cosBusy)return;
+ const input=$('#beta-code');if(!input)return;
+ const code=input.value.trim().toUpperCase().replace(/^BRB[- ]?/,'').replace(/[-\s]/g,''); input.value='';
+ try{
+  if(!/^[A-F0-9]{24}$/.test(code)||!globalThis.crypto?.subtle)throw Error();
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
+  if(Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')!==BETA_HASH)throw Error();
+  if(!onCosPage())return;
+  betaWallet??={xp:0,gold:2000,owned:[],equipped:{...COS_DEFAULT},winDay:'',lastMatch:''};
+  saveBeta();toggleBeta(true);
+ }catch{cosNotice='الكود مش صحيح أو المتصفح مش بيدعم تفعيله.';repaintCosmetics();}
+}
+function toggleBeta(active){
+ if(cosBusy||!betaWallet)return;
+ betaActive=active;ls.set('biriba.beta.active.v1',active?'1':'0');
+ if(!active)applyCosmetics(readCosmetics());
+ void refreshCosmetics();
+}
+function setBetaLevel(n){
+ if(!betaActive||!Number.isSafeInteger(n)||n<1||n>100)return;
+ betaWallet.xp=XP_FLOORS[n];
+ if(n===99)betaWallet.xp=XP_FLOORS[100]-100;
+ const owned=betaProfile().owned;
+ for(const [k,id] of Object.entries(betaWallet.equipped)){
+  if(id!==COS_DEFAULT[k]&&!owned.includes(id))betaWallet.equipped[k]=COS_DEFAULT[k];
+ }
+ saveBeta();void refreshCosmetics();
+}
+function betaReward(win,match=''){
+ if(!betaActive||!betaWallet||(match&&betaWallet.lastMatch===match))return null;
+ const old=displayLevel(betaWallet.xp), now=cairoRewardDay();
+ const first=win&&betaWallet.winDay!==now;
+ const xp=win?100:40;let gold=(win?50:15)+(first?25:0);
+ betaWallet.xp+=xp;
+ const level=displayLevel(betaWallet.xp);
+ for(let l=old+1;l<=level;l++)if(!MAJOR_LEVELS[l])gold+=25;
+ betaWallet.gold+=gold;
+ if(first)betaWallet.winDay=now;
+ if(match)betaWallet.lastMatch=match;
+ saveBeta();
+ if(cosProfile)cosProfile=betaProfile();
+ return {xp,gold,level};
+}
+function showBetaResult(win){
+ const j=betaReward(win);
+ if(!j)return;
+ void refreshCosmetics();
+ toast(language==='en'?'+ '+j.xp+' XP · + '+j.gold+' test gold':'+ '+AR(j.xp)+' XP · + '+AR(j.gold)+' دهب تجريبي',true);
+}
+function betaMatchResult(g){
+ if(!betaActive||S.mode!=='local'||!S.ai||g?.status!=='over'||!g.betaMatchId||g.winner<0)return;
+ return betaReward(g.winner===0,g.betaMatchId);
+}
+function progressionFrameTitle(l){
+ return l>=100?'أسطورة البريبا':l>=30?'ملك البريبا':l>=20?'معلم البريبا':'';
+}
+function progressionView(){
+ if(!cosProfile)return '';
+ const {xp,level}=cosProfile;
+ const title=progressionFrameTitle(level),cap=level>=100;
+ const target=cap?1:cosProfile.nextLevelXP??(XP_FLOORS[level+1]-XP_FLOORS[level]);
+ const progress=cap?1:cosProfile.levelXP??Math.max(0,xp-XP_FLOORS[level]);
+ const label=cap?'وصلت لأعلى مستوى':(language==='en'?'XP to next level':'الخبرة للمستوى الجاي')+' · '+AR(Math.min(target,progress))+' / '+AR(target);
+ return `<section class="progress-card" aria-label="التقدم والجوائز">
+ ${title?`<strong class="progress-title">${title}</strong>`:''}
+ <label>${label}<progress max="${target}" value="${Math.min(target,progress)}"></progress></label>
+ <details><summary>جوائز المستويات</summary><ol>${Object.entries(MAJOR_LEVELS).map(([l,x])=>`<li><b>${AR(l)}</b><span>${x}</span>${level>=+l?'<span aria-label="اتفتحت">✓</span>':''}</li>`).join('')}</ol><p class="note">باقي المستويات بتديك ٢٥ دهب.</p></details>
+ </section>`;
+}
+function betaView(){
+ if(!betaActive)return `<details class="beta-settings" ${cosNotice==='الكود مش صحيح أو المتصفح مش بيدعم تفعيله.'?'open':''}><summary>وضع التجربة</summary><p class="note">الكود بيفتح رصيد منفصل عشان تجرب المتجر والجوائز على الجهاز ده.</p><div class="beta-actions"><input id="beta-code" type="password" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="38" placeholder="كود التيم" aria-label="كود التيم"><button class="btn" data-act="enterBeta">فعّل الكود</button></div></details>`;
+ if(!cosProfile)return '';
+ const opts=Array.from({length:100},(_,i)=>`<option value="${i+1}" ${cosProfile.level===i+1?'selected':''}>${AR(i+1)}</option>`).join('');
+ return `<section class="beta-settings"><h3>وضع التجربة</h3><p class="note">ده رصيد تجريبي على الجهاز ده بس. الماتشات الأونلاين العادية مش جزء من وضع التجربة.</p>
+ <div class="beta-actions"><label for="beta-level">اختار ليفل</label><select id="beta-level">${opts}</select><button class="btn" data-act="betaLevel">طبّق</button></div>
+ <p class="note">اختار ٩٩ وجرّب فوز علشان تشوف جايزة ١٠٠.</p>
+ <div class="beta-actions"><button class="btn" data-act="betaWin">محاكاة فوز</button><button class="btn" data-act="betaLoss">محاكاة خسارة</button><button class="btn" data-act="exitBeta">الرجوع للرصيد العادي</button></div></section>`;
+}
+function makeBetaMatchId(){return globalThis.crypto?.randomUUID?.()||Date.now()+':'+Math.random();}
+if(betaActive)applyCosmetics(betaWallet.equipped);
+let lastGameEntry=false,matchLevel=1,matchLevelFetch=0;
+async function refreshMatchLevel(){
+ if(!ROOM_API||betaActive||Date.now()-matchLevelFetch<15000)return;
+ matchLevelFetch=Date.now();
+ try{
+  const p=await roomFetch('/api/profile',null,profileToken());
+  if(Number.isInteger(p?.level))matchLevel=p.level;
+ }catch{}
+}
+function visibleProgressLevel(){return betaActive?displayLevel(betaWallet.xp):Math.max(matchLevel,cosProfile?.level||1);}
+function paintProgressEntry(){
+ const ingame=!!document.querySelector('.g');
+ if(ingame&&!lastGameEntry&&visibleProgressLevel()>=25)document.body.classList.add('biriba-gold-entry');
+ if(!ingame)document.body.classList.remove('biriba-gold-entry');
+ lastGameEntry=ingame;
+}
+
+/* Seat-stable Biriba computer portraits. Inline vectors also work offline. */
+const BOT_PALETTES = [
+  // Table green and gold, royal ruby, lapis, and amethyst.
+  {bg:'#103c32', halo:'#24594a', metal:'#e9bb5e', light:'#ffe9a2', trim:'#996128', eye:'#9ff0cc', motif:'M32 4C30 8 25 10 25 14c0 4 5 5 7 2 2 3 7 2 7-2 0-4-5-6-7-10ZM31 14h2l2 7h-6Z'},
+  {bg:'#481f2c', halo:'#783544', metal:'#d48078', light:'#ffe1a9', trim:'#944b52', eye:'#ffd79c', motif:'M32 8c-4-6-11-3-11 2 0 5 6 8 11 12 5-4 11-7 11-12 0-5-7-8-11-2Z'},
+  {bg:'#152e4d', halo:'#265879', metal:'#77bed1', light:'#d1f5ef', trim:'#37738f', eye:'#a1f4fb', motif:'M32 3l9 9-9 11-9-11Z'},
+  {bg:'#392852', halo:'#5e4482', metal:'#b19ad4', light:'#ffefd2', trim:'#725995', eye:'#dfc8ff', motif:'M32 4a5 5 0 0 0-5 6c-4-2-8 1-8 5 0 4 5 6 9 3l-2 5h12l-2-5c4 3 9 1 9-3 0-4-4-7-8-5a5 5 0 0 0-5-6Z'}
+];
+
+function botPortrait(seat) {
+  const p = BOT_PALETTES[seat] || BOT_PALETTES[0];
+  return `<svg class="bot-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <circle cx="32" cy="32" r="32" fill="${p.bg}"/>
+    <circle cx="32" cy="29" r="25" fill="${p.halo}"/>
+    <circle cx="32" cy="32" r="29" fill="none" stroke="${p.metal}" stroke-opacity=".40"/>
+    <path d="M6 32h5m42 0h5M9 25l4 2m38 0 4-2" fill="none" stroke="${p.light}" stroke-opacity=".55" stroke-linecap="round"/>
+    <path d="M9 64v-4c0-7 8-13 16-14h14c8 1 16 7 16 14v4Z" fill="${p.trim}" stroke="${p.light}" stroke-width="1.8"/>
+    <path d="m23 48 9 12 9-12" fill="none" stroke="${p.metal}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M13 25h6v17h-6c-2 0-3-2-3-4v-9c0-2 1-4 3-4Zm38 0h-6v17h6c2 0 3-2 3-4v-9c0-2-1-4-3-4Z" fill="${p.trim}" stroke="${p.light}" stroke-width="1.5"/>
+    <path d="M16 27c0-5 4-9 9-9h14c5 0 9 4 9 9v15c0 5-5 9-10 9H26c-5 0-10-4-10-9Z" fill="${p.metal}" stroke="${p.light}" stroke-width="1.6"/>
+    <path d="M19 40v3c0 3 4 5 8 5h10c4 0 8-2 8-5v-3" fill="${p.trim}" opacity=".72"/>
+    <rect x="19" y="25" width="26" height="15" rx="5" fill="#102322"/>
+    <path d="M25 33h3m8 0h3" fill="none" stroke="${p.eye}" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M29 44q3 2 6 0" fill="none" stroke="#302020" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="${p.motif}" fill="${p.light}" stroke="${p.trim}" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+const EN_TEXT = {"بريبا": "Biriba", "بريبا أونلاين": "Biriba Online", "بريبا أونلاين · تجريبية": "Biriba Online · Beta", "الإصدار": "Version", "الإعدادات": "Settings", "المتجر": "Store", "البروفايل والمتجر": "Profile and store", "المظهر والمقتنيات": "Appearance and collection", "الكوتشينة بقواعدنا — أونلاين مع صحابك، كل واحد من موبايله": "Our house rules. Play online with friends, each on their own phone.", "الكوتشينة بقواعدنا — ضد الكمبيوتر أو مع صحابك على نفس الموبايل": "Our house rules. Play against the computer or share one phone with friends.", "ابدأ": "Get started", "اسمك على الترابيزة": "Your name at the table", "مثلاً: منصور": "e.g. Mansour", "وقت كل دور": "Turn timer", "وقت كل دور:": "Turn timer:", "أسامي الفريقين (اختياري)": "Team names (optional)", "اعمل ترابيزة لأصحابك": "Create a room for friends", "أو ادخل ترابيزة صاحبك": "Or join a friend's room", "كود الترابيزة": "Room code", "ادخل": "Join", "أو العب ضد الكمبيوتر": "Or play against the computer", "العب ضد الكمبيوتر": "Play against the computer", "درجة الصعوبة": "Difficulty", "سهل": "Easy", "متوسط": "Medium", "صعب": "Hard", "كمّل الماتش المحفوظ": "Resume saved match", "ابدأ ضد الكمبيوتر": "Play against the computer", "إنت وزميلك كمبيوتر، قصاد فريق كمبيوتر.": "Team up with a computer partner against two computer opponents.", "أو": "Or", "4 لاعيبة على موبايل واحد بالدور": "4 players on one phone", "طريقة اللعب": "How to play", "اقعد هنا": "Sit here", "محترف ·": "Expert ·", "شيل الكمبيوتر": "Remove computer", "(إنت)": "(you)", "إنت": "You", "خروج": "Exit", "ترابيزة رقم": "Room code", "انسخ الكود": "Copy code", "شارك لينك الترابيزة": "Share room link", "ابعته لصحابك": "Share with friends", "ابعت اللينك لأصحابك بس. يفتحوه، يكتبوا أساميهم ويدخلوا.": "Send the link only to friends. They can open it, enter a name, and join.", "اللي قاعدين قصاد بعض فريق واحد.": "Players sitting opposite each other are teammates.", "ضيف كمبيوتر محترف": "Add expert computer", "الكمبيوتر هيملا مكان فاضي. لو صاحبك وصل قبل البداية، شيله وسيب له المكان.": "A computer fills an empty seat. Remove it if a friend arrives before the match starts.", "يلا نبدأ": "Start match", "مستنيين صاحب الترابيزة يبدأ": "Waiting for the host to start", "مستنيين الباقيين يقعدوا": "Waiting for more players", "قوم من مكانك": "Leave seat", "اختار مكان فاضي عشان تقعد.": "Choose an empty seat.", "معاه الباكييه": "Has the packet", "كمبيوتر": "Computer", "بيفكر": "Thinking", "محترف": "Expert", "عدد الكروت في الإيد": "Cards in hand", "نقّل الجوكر للطرف التاني": "Move the joker to the other end", "بريبا بيور": "Pure Biriba", "بيريبا": "Biriba", "سيرتينا": "Sertina", "زوّد الكروت اللي اخترتها هنا": "Add selected cards here", "القايمة": "Menu", "من غير قاطوع الجولة دي": "No trump suit this round", "القاطوع": "Trump suit", "من غير قاطوع": "No trump suit", "النتيجة": "Result", "رتّب الورق": "Sort cards", "اللاعبين": "Players", "جولات من غير بيريبا": "Rounds without a Biriba", "دوس هنا عشان تنزّل الفتحة": "Tap to play the meld", "لسه مفيش فتحات": "No melds yet", "فتحة خاصة": "Private opening", "فتحة مخفية:": "Private opening:", "رجّع ورق الفتحة": "Return opening cards", "ثبّت الفتحة": "Confirm opening", "آخر حركة للكمبيوتر": "Last computer move", "دورك": "Your turn", "نزّل": "Meld", "اقفل الجولة": "End round", "دوس تاني": "Tap again", "ارمي هنا": "Discard here", "الأرض": "Discard pile", "ورقك": "Your hand", "إنت بتتفرج — الأماكن كلها محجوزة": "You're spectating. All seats are taken.", "أنا جاهز — ورّيني ورقي": "I'm ready — show my cards", "خد الأرض كلها": "Take the whole pile", "الأرض فاضية": "The discard pile is empty", "دوس على الورق أو على الزرار عشان تاخد الأرض كلها.": "Tap the cards or the button to take the entire pile.", "اقفل": "Close", "دلوقتي (على الترابيزة)": "Current table points", "ورقة النتايج": "Score sheet", "الجولة": "Round", "المجموع": "Total", "«دلوقتي» هي نقط كل فريق على الترابيزة في الجولة دي، من غير خصم الورق اللي في الإيد.": "Current points are the cards on the table this round, before deducting cards still in hand.", "ارجع للترابيزة": "Back to table", "نتيجة الجولة": "Round result", "إنهاء اللعبة": "End game", "اخرج من الترابيزة": "Leave room", "أسامي اللاعيبة": "Player names", "اللي قاعدين قصاد بعض في نفس الفريق. ممكن تسيب أي اسم فاضي.": "Players across from each other are teammates. Names are optional.", "وزّع الورق": "Deal cards", "رجوع": "Back", "رجوع للشاشة الرئيسية": "Back to home", "ماتش جديد": "New match", "ابدأ الراوند الفاصل": "Start tiebreaker", "الجولة الجاية": "Next round", "بص على الترابيزة": "View table", "مفيش ترابيزة بالرقم ده — اتأكد من الرقم.": "Room not found. Check the code.", "بيفتح الترابيزة…": "Opening room…", "خيارات بريبا": "Biriba options", "● دورك — بريبا": "● Your turn — Biriba", "دوس تاني عشان تخرج": "Tap again to leave", "جوكر": "Joker", "سحب من الكومة": "Drew from the stock", "خد الأرض": "Took the discard pile", "زوّد على فتحة": "Added to a meld", "نزّل فتحة": "Played a meld", "قفل الجولة": "Ended the round", "لعب حركة": "Made a move", "انسخ لينك الترابيزة": "Copy the room link", "تعالى على ترابيزة بريبا": "Join my Biriba table", "ضهر كلاسيك": "Classic card back", "ضهر ملكي": "Royal card back", "الترابيزة الخضرا": "Green table", "ترابيزة نص الليل": "Midnight table", "إطار بسيط": "Simple frame", "إطار دهبي": "Gold frame", "مقدرناش نحمّل رصيدك دلوقتي. جرّب تاني.": "Couldn't load your balance. Try again.", "اتضافت لمقتنياتك. دوس «استخدم» عشان تظهر في اللعب.": "Added to your collection. Tap Use to equip it.", "اتحفظ اختيارك.": "Your choice was saved.", "الدهب مش كفاية.": "Not enough gold.", "معرفناش نكمّل الطلب. جرّب تاني.": "We couldn't complete the request. Try again.", "مُستخدَم": "Equipped", "استخدم": "Use", "رصيد الدهب مش كفاية": "Not enough gold", "عاين": "Preview", "لاعب بريبا": "Biriba player", "ضهر الكوتشينة": "Card backs", "شكل الترابيزة": "Table themes", "إطار البروفايل": "Profile frames", "متجر بريبا": "Biriba Store", "إعدادات بريبا": "Biriba Settings", "رجوع للعبة": "Back to game", "إعدادات المظهر": "Appearance settings", "المستوى": "Level", "الخبرة": "XP", "الدهب": "Gold", "الجواهر": "Gems", "الدهب من الفوز بماتش أونلاين فيه لاعبين حقيقيين على الأقل. الجواهر لسه مش متاحة.": "Earn gold by winning an online match with at least two human players. Gems aren't available yet.", "البروفايل والرصيد مربوطين بالمتصفح ده. الحسابات وصور البروفايل لسه مش متاحة.": "Your profile and balance are linked to this browser. Accounts and profile photos aren't available yet.", "معاينة الشكل": "Appearance preview", "معاينة": "Preview", "ثواني…": "Loading…", "حاول تاني": "Try again", "رمز البروفايل": "Profile symbol", "رمز البستوني": "Spade symbol", "رمز القلب": "Heart symbol", "رمز الديناري": "Diamond symbol", "رمز السباتي": "Club symbol", "راجع البيانات وحاول تاني.": "Check your details and try again.", "الترابيزة مش موجودة أو انتهت صلاحيتها.": "This room doesn’t exist or has expired.", "الدخول للترابيزة محتاج دعوة ومكان فاضي.": "You need an invitation and an open seat to join.", "الترابيزة اتحدّثت. جرّب الحركة تاني.": "The room has changed. Try your move again.", "الصفحة مش موجودة.": "Page not found.", "الطلب ده غير متاح.": "This request isn’t supported.", "استنى دقيقة قبل ما تعمل ترابيزة تانية.": "Wait a minute before creating another room.", "مقدرناش نعمل ترابيزة دلوقتي. جرّب تاني.": "Couldn’t create the room. Try again.", "الماتش بدأ. مفيش دخول بعد توزيع الورق.": "The match has started. You can’t join after the deal.", "الترابيزة كاملة.": "The room is full.", "استنى دور الكمبيوتر.": "Wait for the computer to play.", "دور الكمبيوتر لسه مخلصش.": "The computer hasn’t finished its turn.", "وقت الدور لسه مخلصش.": "There’s still time left on this turn.", "الدور محتاج حركة من اللاعب.": "The player needs to make a move to finish this turn.", "وقت الدور خلص.": "Time’s up for this turn.", "الاتصال بالترابيزة وقف لحظة. جرّب تاني.": "Connection to the room was interrupted. Try again.", "الترابيزة مش موجودة أو انتهت.": "This room doesn’t exist or has expired.", "المكان ده مش مربوط بالمتصفح ده.": "This seat isn’t linked to this browser.", "الترابيزة كملت أربع لاعيبة.": "All four seats are taken.", "الاتصال وقف لحظة. جرّب تاني.": "Connection was interrupted. Try again.", "الاتصال قطع. اللعبة بتحاول ترجع.": "Connection lost. Reconnecting…", "مفيش ترابيزة محفوظة هنا.": "There’s no saved room in this browser.", "لينك الترابيزة اتنسخ": "Room link copied", "اشتري الشكل الأول.": "Buy this style first.", "مفيش فتحة مستنية ترجع.": "There’s no opening meld to undo.", "اختار ورق الفتحة الأول.": "Select the cards for your opening meld first.", "كمّل الحد الأدنى قبل ما تثبّت الفتحة.": "Reach the minimum score before confirming the opening.", "الفتحة كبيرة. ثبّتها أو رجّع الورق.": "This opening is too large. Confirm it or take your cards back.", "لازم تكمّل الحد الأدنى قبل ما تخلص الورق في إيدك.": "Reach the minimum score before playing your last card.", "ثبّت الفتحة لو جمّعت المطلوب، أو رجّع ورق الفتحة الأول.": "Confirm your opening if you’ve reached the minimum, or take the cards back first.", "خد الباكييه": "Took the packet", "الجولة مش شغالة": "The round isn’t in progress.", "مش دورك": "It isn’t your turn.", "انت سحبت خلاص": "You’ve already drawn.", "اسحب الأول": "Draw first.", "كُنكان!": "Went out!", "لازم يفضل معاك كارت ترميه — فريقكم لسه ملعبش بالباكييه": "Keep a card to discard. Your team hasn’t played from the packet yet.", "الكومة خلصت": "The draw pile is empty.", "الكومة خلصت — آخر فرصة: ياخد الأرض ويقفل من غير رمي": "The draw pile is empty. Last chance: take the discard pile and finish without discarding.", "من غير بيريبا": "No Biriba", "ملعبش بالباكييه": "Didn’t play from the packet", "الورق المتنزل": "Melded cards", "كُنكان": "Going out", "ورق فاضل في الإيد": "Cards left in hand", "اللعب بدأ خلاص": "The match has already started.", "مكان غلط": "Invalid seat.", "المكان ده محجوز": "That seat is taken.", "لاعب": "Player", "مفيش مكان فاضي": "There are no open seats.", "ده مش كمبيوتر": "That seat isn’t occupied by a computer.", "وقت الدور لازم يكون 30 أو 60 أو 90 ثانية": "Turn time must be 30, 60, or 90 seconds.", "لازم 4 لاعيبة يقعدوا الأول": "All four seats must be filled first.", "الكومة خلصت — اقفل الجولة": "The draw pile is empty. End the round.", "الكومة خلصت — خد الأرض أو اقفل الجولة": "The draw pile is empty. Take the discard pile or end the round.", "الكومة فاضية": "The draw pile is empty.", "سحب": "Drew a card", "اختار كروت الأول": "Select your cards first.", "الكروت دي مش معاك": "You don’t have those cards.", "تقدر تزوّد على فتحات فريقك بس": "You can only add to your team’s melds.", "السيرتينا اتقفلت": "The Sertina is complete and can’t be changed.", "الكروت دي مش بتركب على الفتحة دي": "These cards don’t fit this meld.", "الفتحة من نفس الرقم بعد ما اللي معاه الباكييه يلعب بيه": "You can play same-rank sets only after the packet holder has played from it.", "الفتحة لازم 3 كروت على الأقل": "A meld needs at least three cards.", "الكروت دي مش فتحة صح": "These cards don’t make a valid meld.", "مفيش جوكر يتنقل": "There’s no wild card to move.", "الجوكر في النص": "The wild card is in the middle of the run.", "الجوكر مينفعش يتنقل": "The wild card can’t be moved.", "الكارت ده مش معاك": "You don’t have that card.", "فريقكم لسه ملعبش بالباكييه": "Your team hasn’t played from the packet yet.", "مفيش حاجة ترجع": "There’s nothing to undo.", "الجولة لسه شغالة": "The round isn’t over yet.", "الماتش لسه شغال": "The match isn’t over yet.", "حركة مش معروفة": "Unknown move.", "اكتب كود الترابيزة اللي صاحبك بعته": "Enter the room code your friend sent.", "الوقت خلص — الدور اتلعب أوتوماتيك": "Time ran out. The game played your turn for you.", "الترابيزة دي اتمسحت": "This room was deleted.", "اكتب اسمك الأول": "Enter your name first.", "الحركة دي مش متاحة دلوقتي": "You can’t make this move right now.", "الكروت اللي اخترتها مش بتركب هنا": "Your selected cards don’t fit here.", "بيتصل بالسيرفر…": "Connecting…", "الحركة موصلتش، جرّب تاني": "The move didn’t go through. Try again.", "مقدرناش نحجز رقم ترابيزة جديد. جرّب تاني.": "Couldn’t reserve a new room code. Try again.", "ارجع واكتب اسمك الأول": "Go back and enter your name.", "تعادل!": "Tie!", "راوند فاصل — أول فتحات الفريقين لازم مجموعها 90": "Tiebreaker round: both teams need 90 points to open.", "الفريقين عدّوا 3 جولات من غير بيريبا — كسب صاحب المجموع الأكبر": "Both teams went three rounds without a Biriba. The higher total wins.", "بتحمّل…": "Loading…", "الرجوع للقائمة الرئيسية": "Back to main menu", "العب أونلاين": "Play online", "العب على موبايل واحد": "Play on one phone", "إنهاء الترابيزة؟": "End this table?", "الترابيزة هتتقفل لكل اللاعيبة والماتش مش هيكمّل. التقدم اللي اتحسب قبل كده هيفضل محفوظ.": "This ends the table for everyone. Any progress you already earned is kept.", "كمّل اللعب": "Keep playing", "إنهاء الترابيزة": "End table", "انتهت الترابيزة لكل اللاعيبة.": "The table was closed for everyone.", "صاحب الترابيزة أنهى اللعب.": "The host closed this table.", "صاحب الترابيزة بس هو اللي يقدر يقفلها.": "Only the host can end the table.", "أقسام بريبا": "Biriba sections", "الرئيسية": "Home", "أونلاين": "Online", "ضد الكمبيوتر": "Computer", "الباكيهين": "The two packets", "اختار واحد من الباكيهين": "Pick either packet", "اختار باكييه متاح": "Choose an available packet", "بريبا أوفلاين": "Biriba Offline", "الكوتشينة من غير نت: ضد الكمبيوتر أو على نفس الموبايل": "Play offline against the computer or on one phone", "نسخة الأوفلاين: جرّب المعاينات هنا، والشراء بالدهب من نسخة الأونلاين.": "Preview cosmetics offline; spend gold in the online edition.", "التعليقات أثناء اللعب بس.": "Quick comments are available during play only.", "استنى شوية قبل ما تبعت تعليق تاني.": "Wait a moment before sending another comment.", "أفاتارات المتجر": "Store avatars", "صورة ورمز البروفايل": "Profile picture and symbol", "رمز الشمس": "Sun symbol", "ضيف صورة من موبايلك": "Add a photo from your phone", "امسح الصورة": "Remove photo", "الصورة بتتحفظ على الجهاز ده بس ومش بتتشاف عند باقي اللاعيبة.": "Your photo stays on this device and is not visible to other players.", "الصورة اتحفظت على الجهاز ده بس.": "Photo saved on this device only.", "اختار صورة JPG أو PNG حجمها أقل من 24 ميجا.": "Choose a JPG or PNG under 24 MB.", "معرفناش نحفظ الصورة. جرّب صورة JPG أو PNG تانية.": "Could not save this photo. Try another JPG or PNG.", "أفاتاراتك": "Your avatars", "الرمز المجاني": "Free symbol", "الملك": "King", "الساحر": "Wizard", "الخنزير": "Pig", "النسر": "Eagle", "البومة": "Owl", "النار": "Fire", "الخطر البيولوجي": "Biohazard", "الإشعاع": "Radiation", "الجوكر": "Joker", "التقدم والجوائز": "Progress and rewards", "وصلت لأعلى مستوى": "You reached the maximum level", "جوائز المستويات": "Level rewards", "باقي المستويات بتديك 25 دهب.": "Other levels award 25 gold.", "أسطورة البريبا": "Biriba Legend", "ملك البريبا": "Biriba King", "معلم البريبا": "Biriba Master", "تعليق «أهو ابتدى الجد»": "“Now it gets serious!” comment", "ضهر كوتشينة أخضر": "Green card back", "فريم البداية": "Starter frame", "أرض رويال جرين": "Royal Green table", "تعليق «بريبا بيور!»": "“Pure Biriba!” comment", "لقب «معلم البريبا»": "Biriba Master title", "دخلة دهبية للترابيزة": "Golden table entrance", "لقب وفريم «ملك البريبا»": "Biriba King title and frame", "أرض زمردية": "Emerald table", "ضهر كوتشينة الأبطال": "Champion card back", "فريم ملك البريبا": "Biriba King frame", "فريم المحترفين": "Expert frame", "فريم أسطورة البريبا": "Biriba Legend frame", "لقب وفريم «أسطورة البريبا»": "Biriba Legend title and frame", "اتفتحت": "Unlocked", "وضع التجربة": "Test mode", "الكود بيفتح رصيد منفصل عشان تجرب المتجر والجوائز على الجهاز ده.": "Use your code to unlock a separate wallet and try the shop and rewards on this device.", "كود التيم": "Team test code", "فعّل الكود": "Activate code", "الكود مش صحيح أو المتصفح مش بيدعم تفعيله.": "Code not valid or unavailable in this browser.", "ده رصيد تجريبي على الجهاز ده بس. الماتشات الأونلاين العادية مش جزء من وضع التجربة.": "This test wallet stays on this device. Regular online matches are not part of test mode.", "اختار ليفل": "Choose a level", "طبّق": "Apply", "اختار 99 وجرّب فوز علشان تشوف جايزة 100.": "Choose level 99 then simulate a win to unlock the level 100 reward.", "محاكاة فوز": "Simulate a win", "محاكاة خسارة": "Simulate a loss", "الرجوع للرصيد العادي": "Return to the regular wallet", "رصيد تجريبي": "Test balance", "اقفل وضع التجربة من الإعدادات علشان تلعب أونلاين": "Turn off test mode in Settings to play online", "في الماتش الأونلاين المكتمل: 50 دهب للفوز، 15 للخسارة، و25 زيادة لأول فوز النهارده. لازم لاعبين حقيقيين على الأقل.": "Complete an online match: 50 gold for a win, 15 for a loss, and 25 extra for your first win of the day. Two human players required.", "الشكل ده لسه مقفول على مستواك.": "This cosmetic is still locked at your level.", "التعليق ده لسه مقفول على مستواك.": "This quick comment is still locked at your level."};
+const EN_RULES = "<div class=\"help\"><h2>How to play</h2>\n<h3>The deal</h3><ul>\n<li>Use two decks and four jokers, for 108 cards in all. Four players form two teams, with partners sitting opposite each other.</li>\n<li>Deal 11 cards to each player. Set aside a separate 11-card packet for each team. The rest form the draw pile.</li>\n<li>The suit of the first face-up discard is the <b>trump suit</b>. If that card is a joker, the round has no trump suit (☀).</li></ul>\n<h3>Your turn</h3><ul>\n<li>Draw one card from the draw pile or take the entire discard pile. Then you can lay down a meld or add to your team’s melds. Discard one card to end your turn.</li>\n<li>A run is three or more consecutive cards of the same suit. You can use one wild card per meld: a joker or a 2 used in place of another card.</li>\n<li>Same-rank sets are allowed only once the player holding your team’s packet has started playing with it.</li>\n<li>If you play the natural card that a wild card is replacing, the wild card moves to an end of the run.</li>\n<li>A complete Sertina (a 13-card run in one suit) is locked for the rest of the round.</li></ul>\n<h3>The packet and going out</h3><ul>\n<li>If you meld your last card without discarding, pick up your team’s packet and keep playing. If you discard your last card, use the packet on your next turn.</li>\n<li>You can go out (Kunkan) only after your team has played with its packet.</li>\n<li>The player who draws the last card finishes their turn. Then the round ends unless the next player’s team has already played with its packet. In that case, they get one last chance to take the discard pile and finish without discarding. Picking up the packet alone does not count.</li>\n<li>A team with 1,500–1,995 points needs at least 50 points in its opening melds. At 2,000–2,495 it needs 70, and at 2,500–2,995 it needs 90.</li>\n<li>Online, opening melds subject to a minimum stay private until you meet it and confirm. You can take the cards back before confirming.</li></ul>\n<h3>Scoring</h3><ul>\n<li>3–7: 5 points each · 8 through king and 2: 10 each · Ace: 15 · Joker: 25.</li>\n<li>A Biriba (at least seven cards in a meld) scores 100, plus 100 if pure and 100 if in the trump suit. A same-rank Biriba of aces earns an extra 100.</li>\n<li>A Sertina (a 13-card run) scores 500, plus 250 if pure and 250 if in the trump suit.</li>\n<li>Going out earns 100. Not playing with the packet costs 100. Cards left in hand count against your score.</li>\n<li>A team that makes no Biriba scores −200 for the round, or −300 if it also did not play with its packet.</li>\n<li>The match is played to 3,000 points. The team with the higher total wins. A tie at 3,000 or more goes to a tiebreak round with a 90-point opening minimum. A team with no Biriba for three straight rounds is disqualified.</li></ul>\n<h3>Controls</h3><ul>\n<li>Tap cards to select them. Legal destinations light up: an existing meld, your team’s area for a new meld, or the discard pile. Tap a highlighted destination or drag your cards there.</li>\n<li>Double-tap a card in your hand to discard it.</li>\n<li>Draw pile: tap once to select, then again to draw. Discard pile: tap to view the cards, then tap the displayed cards to take the pile.</li>\n<li>Set a turn limit of 30, 60, or 90 seconds before the match. If time runs out, the game draws and discards for you.</li>\n<li>⇄ moves a wild card to the other end · ⇅ sorts your hand · ☰ opens the menu with the score sheet.</li>\n<li>New cards in your hand glow green until you touch a card. A blue highlight shows who holds each team’s packet.</li></ul></div>\n";
+let language=ls.get('biriba.language')==='en'?'en':'ar';
+const western=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function tr(value){
+ if(language!=='en'||typeof value!=='string'||!/[\u0600-\u06ff]/.test(value))return value;
+ const s=western(value.trim());
+ let t=EN_TEXT[s];
+ if(t===undefined){
+  const rules=[
+   [/^اسم فريق (\d+)$/,'Team $1 name'],[/^اسم لاعب (\d+)$/,'Player $1 name'],[/^فريق (\d+)$/,'Team $1'],
+   [/^لاعب (\d+)$/,'Player $1'],[/^كمبيوتر (\d+)$/,'Computer $1'],
+   [/^(\d+) ثانية$/,'$1 seconds'],[/^وقت كل دور: (\d+) ثانية$/,'Turn timer: $1 seconds'],
+   [/^مستنيين (\d+) كمان$/,'Waiting for $1 more'],[/^ارجع لترابيزة (.+)$/,'Rejoin room $1'],
+   [/^الفتح (\d+)$/,'Opening: $1'],[/^(\d+) كارت في الإيد$/,'$1 cards in hand'],[/^(\d+) كارت$/,'$1 cards'],
+   [/^الكومة: (\d+) — دوسة تعلّم ودوسة تسحب$/,'Stock: $1 cards — tap to select, then tap to draw'],
+   [/^الأرض: (\d+) — دوسة تفتحها ودوسة تاخدها$/,'Discard pile: $1 cards — tap to view, then tap to take'],
+   [/^أرض (.+)$/,'$1 melds'],[/^دور (.+)$/,"$1’s turn"],
+   [/^سلّم الموبايل لـ(.+) من غير ما حد يبص على الورق\.$/,'Hand the phone to $1 without showing the cards.'],
+   [/^اشتري بـ (\d+) دهب$/,'Buy for $1 gold'],
+   [/^جولة (\d+) — (.*)$/,(_,n,msg)=>`Round ${n} — ${tr(msg)}`],
+   [/^(.+) قفلوا كُنكان$/,'$1 went out'],
+   [/^(.+) كسب الماتش!$/,'$1 won the match!'],
+   [/^(.+) اتشال — 3 جولات ورا بعض من غير بيريبا$/,'$1 was eliminated after 3 rounds without a Biriba'],
+   [/^(.+) في الجولة الأخيرة$/,(_,msg)=>`${tr(msg)} in the final round`],
+   [/^رمى (.+)$/,'Discarded $1'],[/^اتنسخ: (.+)$/,'Copied: $1'],[/^انسخه بإيدك: (.+)$/,'Copy this code: $1'],
+   [/^أول فتحات ليكم في الجولة دي لازم مجموعها (\d+) نقطة على الأقل \(دلوقتي (\d+)\)$/,'Your first melds must total at least $1 points (currently $2).'],
+   [/^بيريبا (\S+)( نضيفة)?( قاطوع)?$/,(_,rank,pure,trump)=>`${pure?'Pure ':''}Biriba · ${rank==='آسات'?'Aces':rank}${trump?' · trump':''}`],
+   [/^سيرتينا (\S+)( نضيفة)?( قاطوع)?$/,(_,suit,pure,trump)=>`${pure?'Pure ':''}Sertina · ${suit}${trump?' · trump':''}`],
+   [/^(بريبا بيور|بيريبا|سيرتينا)( [✓♠♥♦♣︎ ]+)$/,(_,label,tail)=>tr(label)+tail],
+   [/^(.*) \(إنت\)$/,'$1 (you)'],
+  ];
+  for(const [pattern,r] of rules)if(pattern.test(s)){t=s.replace(pattern,r);break;}
+ }
+ if(t===undefined)return western(value);
+ return value.slice(0,value.length-value.trimStart().length)+t+value.slice(value.trimEnd().length);
+}
+function localize(root){
+ if(language!=='en')return;
+ const attrs=['aria-label','title','placeholder'];
+ for(const el of root.querySelectorAll(attrs.map(x=>'['+x+']').join(','))){
+  if(el.closest('[data-usertext]'))continue;
+  for(const a of attrs)if(el.hasAttribute(a))el.setAttribute(a,tr(el.getAttribute(a)));
+ }
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ for(let n=walker.nextNode();n;n=walker.nextNode())if(!n.parentElement?.closest('[data-usertext]'))n.nodeValue=tr(n.nodeValue);
+}
+function languageDoc(){
+ document.documentElement.lang=language;document.documentElement.dir=language==='en'?'ltr':'rtl';
+}
+function switchLanguage(){
+ language=language==='en'?'ar':'en';ls.set('biriba.language',language);languageDoc();render();$('[data-act="language"]')?.focus({preventScroll:true});
+}
+const navPaths={
+ settings:'<path d="M10 2h4l.6 2.5a8 8 0 0 1 1.7 1l2.5-.7 2 3.5-1.8 1.8a8 8 0 0 1 0 2l1.8 1.8-2 3.5-2.5-.7a8 8 0 0 1-1.7 1L14 22h-4l-.6-2.5a8 8 0 0 1-1.7-1l-2.5.7-2-3.5L5 13.9a8 8 0 0 1 0-2L3.2 10.1l2-3.5 2.5.7a8 8 0 0 1 1.7-1z"/><circle cx="12" cy="12" r="3"/>',
+ store:'<path d="M2 4h2l2.2 10.5c.2.9 1 1.5 1.9 1.5h10a2 2 0 0 0 2-1.6L22 7H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
+ language:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/>'
+};
+function navIcon(key){return `<svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${navPaths[key]}</svg>`;}
+function navButton(which,current=false){
+ const key=which==='settings'?'cosSettings':which==='store'?'cosStore':'language';
+ const label=which==='settings'?'الإعدادات':which==='store'?'المتجر':language==='ar'?'English':'العربية';
+ return `<button class="btn nav-tile" data-act="${key}" ${current?'aria-current="page"':''}>${navIcon(which)}<span ${which==='language'?'data-usertext lang="'+(language==='ar'?'en':'ar')+'"':''}>${label}</span></button>`;
+}
+
+
 /* ---------- start ---------- */
 if ((location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) && /[?&]debug=1/.test(location.search)) window.__bir = { S, render, onState, card };
 let rzT = 0;
+languageDoc();
+if (ROOM_API && S.codeIn?.length === 16) S.sheet = 'onlineSetup';
 addEventListener('resize', () => { cancelAnimationFrame(rzT); rzT = requestAnimationFrame(() => { if (document.querySelector('.g')) render(); }); });
 render();
 (async () => {
+  if (!ROOM_API) { if(/^https?:/.test(location.protocol) && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{}); S.ready=true; render(); return; }
   const cu = window.claude && window.claude.use;
   if (!cu) {
     if (window.FB_CONFIG) {

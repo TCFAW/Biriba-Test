@@ -88,3 +88,5 @@
  .prem-primary{min-height:54px}
 }
 @media(prefers-reduced-motion:reduce){.prem-action,.prem-replay{transition:none}}
+/* The earlier home's fanned hand sits in the showcase in place of the QA11 deck. */
+.prem-showcase .prem-fan{position:absolute;inset:auto 0 4px;margin:0 auto;height:100%;width:min(330px,86vw)}

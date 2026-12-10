@@ -15,6 +15,7 @@ On top of that it brings in the v10 work and new card sounds.
 | `qa12/biriba-mobile-site/src/game-base.html` | Engine: `r.seen`, the cards each player took from the pile (public knowledge), kept through meld, discard and undo. Computer players: the v10 AI (danger-aware discards, pile policy, late-round decline) and the new **محترف** level. `LVN`, the level picker (4 buttons) and `addBot` accept `pro`. Theme colour `#030b09`. |
 | `qa12/biriba-online-site/card-audio.js` | New card sounds. Only the sound generation (`profiles`, `sample`) was replaced; playback, unlocking, mute and dedupe are QA12's, untouched. |
 | `qa12/biriba-online-site/claude-theme.css` (new) | v10 card faces and back, table glass, and the card motion: `fanIn` (hand enters), `dealIn` (new cards), `meldIn` (new melds), `drop` (discard), `breathe` (your turn). |
+| `qa12/biriba-online-site/premium-ui.js` / `.css` | Home: the QA11 five-card deck is replaced by the earlier hand of seven (7 8 9 Joker J Q K) that fans in card by card (`fanIn`). The QA11 layout, buttons and replay button stay. One soft card sound plays as the cards land. `test-premium-release.cjs` now expects seven cards. |
 | `qa12/biriba-online-site/frontend.py` | Injects `claude-theme.css` **before** `royal.css` + `premium-ui.css`, so QA11's home and shell keep their own look. |
 | `qa12/biriba-online-site/server.mjs` | Online bots play at `pro` and are added as `pro`. A `hard` bot from an old room still plays. |
 | `qa12/biriba-online-site/test-online.mjs` | Expects `pro` bots. |

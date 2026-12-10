@@ -801,6 +801,8 @@ body{background:
  .prem-primary{min-height:54px}
 }
 @media(prefers-reduced-motion:reduce){.prem-action,.prem-replay{transition:none}}
+/* The earlier home's fanned hand sits in the showcase in place of the QA11 deck. */
+.prem-showcase .prem-fan{position:absolute;inset:auto 0 4px;margin:0 auto;height:100%;width:min(330px,86vw)}
 </style>
 <div id="packet-notice" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -3684,20 +3686,16 @@ const premiumBadgePaths = {
 };
 const premiumBadge = which => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${premiumBadgePaths[which]}</svg>`;
 const premiumBtn = (act, icon, title, kind='') => `<button class="prem-action ${kind}" data-act="${act}"><span class="prem-action-glyph">${premiumBadge(icon)}</span><span>${title}</span></button>`;
-const premiumCardPips = [
-  ['10','heart',-2], ['J','diamond',-1], ['Q','club',1], ['K','heart',2], ['A','spade',0]
-];
-function premiumCard([rank,suit,position],i) {
-  const red=suit==='heart'||suit==='diamond';
-  return `<div class="prem-card" data-prem-card="${i}" style="--seat:${position};--seat-abs:${Math.abs(position)}"><div class="prem-card-turn"><div class="prem-card-face ${red?'prem-card-red':''}"><span class="prem-card-index"><b>${rank}</b>${premiumSuit(suit)}</span><span class="prem-card-crest">${premiumSuit(suit)}</span><span class="prem-card-index prem-card-index-end"><b>${rank}</b>${premiumSuit(suit)}</span></div><div class="prem-card-back"><span>${premiumSuit('spade')}</span></div></div></div>`;
+// The earlier home's hand of seven (7 8 9 Joker J Q K) that fans in from below, card by card.
+function premiumFanHTML() {
+  const fan = [['H', 7], ['H', 8], ['H', 9], ['J'], ['H', 11], ['H', 12], ['H', 13]];
+  return fan.map((f, i) => card(f[0] === 'J' ? 104 : 13 + f[1] - 1).replace('class="cd', `data-prem-card="${i}" style="transform:translateX(-50%) rotate(${(i - 3) * 11}deg)" class="cd`)).join('');
 }
 function premiumHomeView() {
   return `<main class="wrap main-menu prem-home">
     <header class="hero prem-hero">
       <div class="prem-showcase">
-        <div class="prem-table-art" aria-hidden="true"><span></span><i></i></div>
-        <div class="prem-deck-silhouette" aria-hidden="true"></div>
-        <div class="prem-deck" aria-hidden="true">${premiumCardPips.map(premiumCard).join('')}</div>
+        <div class="fan prem-fan" aria-hidden="true">${premiumFanHTML()}</div>
         <button class="prem-replay" data-act="replayHomeCards" title="حرّك الكروت تاني" aria-label="حرّك الكروت تاني">${premiumBadge('replay')}</button>
       </div>
       <div class="prem-lockup"><h1>بريبا</h1><small class="prem-release" aria-label="الإصدار">${RELEASE}</small></div>
@@ -3716,38 +3714,15 @@ function premiumHomeView() {
   </main>`;
 }
 
-let premiumDealAnimations = [];
 let premiumReplayAt = -1000;
 function premiumPlayCards(page, replay=false) {
   if (!page || document.hidden) return;
   const cards = [...page.querySelectorAll('[data-prem-card]')];
   if (!cards.length) return;
-  const mutedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (mutedMotion || !cards[0].animate) {
-    if (replay && typeof cueHomeCards === 'function') cueHomeCards([0]);
-    return;
-  }
-  premiumDealAnimations.forEach(a => a.cancel());
-  premiumDealAnimations=[];
-  const bootDelay=replay?0:64, stagger=82;
-  const delayFor=i=>bootDelay+i*stagger;
-  cards.forEach((card,i)=>{
-    const turn=card.firstElementChild;
-    const opts={duration:630,delay:delayFor(i),easing:'linear',fill:'backwards'};
-    premiumDealAnimations.push(card.animate([
-      {opacity:.48,transform:'translate3d(calc(var(--deck-shift) * 2.7),calc(var(--card-w) * .46),0) rotate(20deg) scale(.82)',easing:'cubic-bezier(.15,.74,.32,1)'},
-      {offset:.61,opacity:1,transform:'translate3d(calc(var(--card-x) * .94),calc(var(--card-y) - 12px),0) rotate(calc(var(--card-r) * 1.03)) scale(1.035)',easing:'cubic-bezier(.25,.7,.25,1)'},
-      {offset:.84,opacity:1,transform:'translate3d(var(--card-x),calc(var(--card-y) + 3px),0) rotate(var(--card-r)) scale(.995)',easing:'ease-out'},
-      {opacity:1,transform:'translate3d(var(--card-x),var(--card-y),0) rotate(var(--card-r)) scale(1)'}
-    ],opts));
-    premiumDealAnimations.push(turn.animate([
-      {transform:'rotateY(-174deg)',easing:'ease-in'},
-      {offset:.22,transform:'rotateY(-154deg)',easing:'cubic-bezier(.2,.8,.25,1)'},
-      {offset:.64,transform:'rotateY(10deg)',easing:'ease-out'},
-      {transform:'rotateY(0deg)'}
-    ],opts));
-  });
-  if (typeof cueHomeCards === 'function') cueHomeCards(cards.map((_,i)=>delayFor(i)+58));
+  if (replay) cards.forEach(card => { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { if (replay && typeof cueHomeCards === 'function') cueHomeCards([0]); return; }
+  // One soft card snap as each card lands (matches the fanIn delays in claude-theme.css).
+  if (typeof cueHomeCards === 'function') cueHomeCards(cards.filter((_,i)=>i%2===0).map((_,i)=>i*80+120));
 }
 function premiumHomeMounted(page){ premiumPlayCards(page); }
 function premiumReplayHome() {

@@ -19,6 +19,7 @@ On top of that it brings in the v10 work and new card sounds.
 | `qa12/biriba-online-site/frontend.py` | Injects `claude-theme.css` **before** `royal.css` + `premium-ui.css`, so QA11's home and shell keep their own look. |
 | `qa12/biriba-online-site/server.mjs` | Online bots play at `pro` and are added as `pro`. A `hard` bot from an old room still plays. |
 | `qa12/biriba-online-site/test-online.mjs` | Expects `pro` bots. |
+| `qa12/biriba-native/scripts/native-bridge.js` + `native.test.mjs` | The Android/iOS app now talks to the owner's own Cloudflare Worker, `https://biriba-online-beta.typical-weaver.workers.dev`, instead of `biriba-online.artisticfly.chatgpt.site`. Switch to a custom domain before store release by changing `origin` here. |
 | `qa12/biriba-mobile-site/dist/manifest.webmanifest` | Colours `#030b09`. |
 
 ## The new sounds

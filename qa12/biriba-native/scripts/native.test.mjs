@@ -12,7 +12,7 @@ test('HTTPS transport is scoped, carries authorization, and declines redirects',
  const http={request:async opts=>(seen=opts,{status:200,data:{ok:true}})};
  const b=run({CapacitorHttp:http});
  const r=await b.request('/api/action',{method:'POST',headers:{Authorization:'Bearer dummy'},body:'{"x":1}'});
- assert.equal(seen.url,'https://biriba-online.artisticfly.chatgpt.site/api/action');
+ assert.equal(seen.url,'https://biriba-online-beta.typical-weaver.workers.dev/api/action');
  assert.equal(seen.headers.Authorization,'Bearer dummy');
  assert.equal(seen.data.x,1); assert.equal(seen.disableRedirects,true);
  assert.equal(r.ok,true); assert.equal((await r.json()).ok,true);
@@ -28,7 +28,7 @@ test('sharing uses web fallback URL, native share sheet, clipboard and haptics',
  const calls=[];
  const b=run({Share:{share:async p=>calls.push(p.url)},Clipboard:{write:async p=>calls.push(p.string)},Haptics:{impact:async p=>calls.push(p.style)}});
  const url=b.invite('ABCD').href;
- assert.equal(url,'https://biriba-online.artisticfly.chatgpt.site/?room=ABCD');
+ assert.equal(url,'https://biriba-online-beta.typical-weaver.workers.dev/?room=ABCD');
  await b.share({url,title:'بريبا',text:'invite'});await b.copy('ABCD');b.tap();
  assert.deepEqual(calls,[url,'ABCD','LIGHT']);
 });

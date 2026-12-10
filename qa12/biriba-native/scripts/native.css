@@ -1,0 +1,5 @@
+/* Keep the hotseat setup and top bar inside the device cutout. */
+html { -webkit-text-size-adjust: 100%; }
+input, select, textarea { font-size: max(16px, 1em); }
+button { -webkit-tap-highlight-color: transparent; }
+.code { font:800 clamp(16px,4.85vw,36px)/1.15 monospace; letter-spacing:.032em; overflow-wrap:anywhere; }

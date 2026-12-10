@@ -1,0 +1,9 @@
+/biriba-online-site/browser/index.html
+/biriba-mobile-site/dist/index.html
+/biriba-native/vendor/
+/biriba-native/www/
+**/.openai/
+**/.env
+**/.env.*
+**/wrangler.local.*
+**/.wrangler/

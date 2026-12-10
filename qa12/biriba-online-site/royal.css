@@ -1,0 +1,54 @@
+/* Royal green / pure gold. Card suit colours stay distinct for readability. */
+:root{--felt:#126046;--felt2:#063426;--panel:#105039;--line:#c39d4d72;--gold:#ffda75;--dim:#dde9bb;--ink:#fff7db;--rose:#cfebbd;--pk:#f1cd70}
+.app-shell{background:radial-gradient(ellipse at 50% -18%,#247157 0%,#0b4b36 50%,#032a20 100%)}
+.shell-top,.shell-dock{background:linear-gradient(170deg,#154e39,#073428 65%,#052b20);border-color:#d6ae5b58}
+.shell-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:58px;gap:0}
+.shell-brand{grid-column:1;min-width:0;font-size:17px;margin-inline-end:5px}.shell-brand>span{font-size:20px}
+.shell-controls{grid-column:2;display:grid;justify-items:center;position:relative}
+.shell-lang .nav-tile{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-width:128px;min-height:42px;padding:4px 31px;gap:0;border-radius:999px;font-weight:740;font-size:15px;text-align:center;color:#fff2c7;background:linear-gradient(155deg,#f6d48c38,#e6c4721c 40%,#ad8f4b12 66%,#eac16b28);border:1px solid #fcd38594;box-shadow:inset 0 1px 1px #fff0b3a1,inset 0 -1px 1px #fbcf6680,0 3px 9px #001a1580;backdrop-filter:blur(10px)}
+.shell-lang .nav-icon{position:absolute;inset-inline-start:11px;width:17px;height:17px;opacity:.92;filter:drop-shadow(0 1px 1px #001c16)}
+.shell-lang .nav-tile span{text-align:center;white-space:nowrap}
+.profile-button{position:absolute;inset-inline-start:calc(100% + 12px);align-self:center;display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:none;cursor:pointer}
+.profile-button:focus-visible,.avatar-add:focus-within{outline:2px solid #ffe996;outline-offset:3px}
+.avatar-glyph{display:block;font-family:system-ui,'Apple Color Emoji','Noto Color Emoji',sans-serif;line-height:1;text-shadow:0 2px 3px #001b17a3}
+.cos-avatar,.avatar-choice{position:relative;display:inline-grid;place-items:center;flex:none;box-sizing:border-box;width:52px;height:52px;overflow:hidden;border-radius:50%;border:2px solid #f5cf6b;color:#ffea98;background:radial-gradient(circle at 32% 16%,#44885e,#17513b 55%,#052e24);box-shadow:inset 0 1px 2px #fff7,inset 0 -4px 6px #001d177a,0 2px 7px #001c1880}
+.cos-avatar .avatar-glyph,.avatar-choice .avatar-glyph{font-size:29px}
+.shell-avatar{width:48px;height:48px}.shell-avatar .avatar-glyph{font-size:28px}
+.avatar-photo{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+:root[data-frame=frame-gold] :is(.shell-avatar,.game-avatar),.cos-preview[data-frame=frame-gold] .profile-preview{border:3px double #ffe8a8;box-shadow:0 0 0 2px #b98a2f,0 0 12px #b98a2f80}
+.game-avatar{width:40px;height:40px}.game-avatar .avatar-glyph{font-size:23px}
+.pc .av,.players.four .av{display:grid;width:38px;height:38px;min-width:38px;font-size:17px;background:radial-gradient(circle at 28% 14%,#70a979,#214f3a 50%,#102f26);border-color:#ecd18c;color:#fff2b4}
+.players.four .av{width:27px;height:27px;min-width:27px;font-size:13px}
+.bot-av{display:grid;place-items:center;flex:none;overflow:hidden;border-radius:50%}
+.bot-av .bot-art{display:block;width:100%;height:100%}
+.bot-seat{padding:6px 4px;gap:3px}
+.bot-seat-info{display:flex;align-items:center;gap:4px;text-align:start;justify-content:center;width:100%;min-width:0}
+.bot-lobby-av{width:31px;height:31px;border:1px solid #e7c26a}
+.bot-seat-copy{min-width:0}
+.bot-seat-copy b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bot-seat-copy small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bot-seat .kick{margin:0;font-size:11px;padding:0 5px}
+.sp.t1,.pc.t1,.zone.t1{border-color:#b5ce826d}
+.main-menu .hero h1{color:#ffe386;text-shadow:0 3px 0 #92651d,0 6px 15px #001e1680}
+.shell-page .main-menu .start>.btn,.shell-page .start>.btn,.shell-page .start .row>.btn,.flow-head h2,.cos-page h2,.cos-page h3,.cos-page .note,.cos-item,.cos-item strong,.cos-actions,.avatar-grid,.avatar-choice,.avatar-choice span,.cos-avatars legend{text-align:center;justify-content:center}
+.shell-page .start input{text-align:center}
+.shell-page .start label,.shell-page .team-setup legend{text-align:center;width:100%}
+.shell-page .start>.btn,.shell-page .start .row>.btn{color:#ffe7a3;background:linear-gradient(168deg,#226249,#0c4131 70%);border-color:#deb76393;box-shadow:inset 0 1px #f2cc7960,0 3px 6px #002821a3}
+.shell-page .start>.btn.pri,.shell-page .start .row>.btn.pri,.cos-page .btn.pri{color:#193622;background:linear-gradient(158deg,#fff0a5,#e0b342 61%,#c8912f);border-color:#f3cb65}
+.cos-avatars{display:block;padding:9px 7px 11px;border-color:#d9b56680}
+.avatar-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;justify-items:center}
+.avatar-choice.btn,.avatar-choice.avatar-add{width:clamp(38px,11.5vw,49px);height:clamp(38px,11.5vw,49px);min-height:0;padding:0;cursor:pointer}
+.avatar-choice[aria-pressed=true]{border-color:#fff4b8;box-shadow:0 0 0 2px #edc7588e}
+.avatar-choice.avatar-add{font-size:28px;font-weight:750;border-style:dashed;background:radial-gradient(circle at 30% 20%,#568e62,#1a533b 70%)}
+.avatar-input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.avatar-remove{display:block;margin:10px auto 0}
+.avatar-store{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.avatar-store .cos-item{grid-template-columns:1fr;min-width:0;padding:8px 5px;background:radial-gradient(110% 90% at 50% 0%,#226447,#0b3d2e);border:1px solid #dcb25960}
+.avatar-store .cos-item .cos-actions{display:grid;gap:4px}
+.avatar-store .cos-item .btn{font-size:11px;min-height:36px;padding:4px;line-height:1.12;white-space:normal}
+.avatar-store .cos-item strong{display:block;font-size:13px}
+.avatar-store .cos-item small{font-size:10px}
+.avatar-store .item-avatar{height:47px;width:47px;margin-bottom:4px}
+.cos-item-avatar .item-avatar .avatar-glyph{font-size:27px}
+@media(max-width:420px){.gbar{gap:4px}.gbar .sp{padding-inline:5px}.gbar .game-avatar{width:36px;height:36px}.gbar .game-avatar .avatar-glyph{font-size:21px}.pc .av{width:33px;height:33px;min-width:33px}.players.four .av{width:27px;height:27px;min-width:27px}}
+@media (orientation:landscape) and (max-height:420px){.shell-top{min-height:50px;padding-block:2px}.shell-avatar{width:42px;height:42px}.shell-avatar .avatar-glyph{font-size:24px}.shell-lang .nav-tile{min-height:36px}.pc .av{width:34px;height:34px;min-width:34px}}

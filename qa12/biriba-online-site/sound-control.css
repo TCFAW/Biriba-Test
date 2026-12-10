@@ -1,0 +1,15 @@
+.sound-control{width:100%;min-height:60px;margin:4px 0 12px;display:flex;align-items:center;gap:12px;text-align:start;color:#fff6e2;background:linear-gradient(145deg,#264335,#152d23);border:1px solid #b99b5c6b;border-radius:17px;padding:9px 12px;cursor:pointer;font-family:inherit}
+.sound-control.is-compact{min-height:47px;margin:0;padding:6px 10px;border-radius:12px}
+.sound-control:focus-visible{outline:2px solid #f8d991;outline-offset:3px}
+.sound-control-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:11px;background:#e0ba6122;color:#f7d484}
+.sound-control-icon svg{width:23px;height:23px}.is-compact .sound-control-icon{width:30px;height:30px}
+.sound-control-copy{flex:1;min-width:0}.sound-control-copy strong,.sound-control-copy small{display:block}.sound-control-copy strong{font-size:.95rem}.sound-control-copy small{color:#d0dfd2;font-size:.77rem;margin-top:2px}
+.sound-control-track{width:42px;height:24px;border-radius:24px;flex:none;position:relative;background:#172c23;border:1px solid #a5c7aa68;transition:background .15s}
+.sound-control-track:after{content:"";position:absolute;inset-inline-start:3px;inset-block-start:3px;width:16px;height:16px;border-radius:50%;background:#c8d7cc;transition:inset-inline-start .15s;box-shadow:0 1px 4px #0007}
+.sound-control[aria-checked=true] .sound-control-track{background:#cbab60;border-color:#ffe09a}.sound-control[aria-checked=true] .sound-control-track:after{inset-inline-start:21px;background:#fff4d9}
+.sound-settings{margin:4px 0 14px;display:grid;gap:7px}
+.sound-settings .sound-control{margin:0}
+.sound-test{justify-self:start;min-height:44px;border-color:#dfbd6b99;color:#ffe6a7;padding-inline:15px}
+.sound-test:focus-visible{outline:2px solid #f8d991;outline-offset:2px}
+.sound-test-status{min-height:1em;margin:0;color:#e6d8b5;font-size:.83rem}
+.sound-test-status:empty{display:none}

@@ -1,0 +1,15 @@
+/* Standalone live region: no focus or pointer capture, no layout shift. */
+#packet-notice{position:fixed;z-index:40;inset-block-start:calc(env(safe-area-inset-top) + 108px);inset-inline:0;display:grid;justify-items:center;gap:5px;padding-inline:12px;pointer-events:none}
+.packet-receipt{--receipt:#f3cc72;display:flex;align-items:center;gap:9px;max-inline-size:min(290px,100%);color:#fff6db;padding:7px 11px 7px 12px;border:1px solid var(--receipt);border-radius:16px;background:linear-gradient(145deg,#253c2f,#10291e);box-shadow:0 8px 24px #05171080,inset 0 1px #fff2;animation:packet-arrived .32s cubic-bezier(.23,1,.32,1) both}
+.packet-receipt.side-1{--receipt:#94dcc2}
+.packet-receipt-icon{flex:none;display:grid;place-items:center;width:30px;height:30px;color:#13251c;border-radius:10px;background:linear-gradient(150deg,#fff0c0,var(--receipt));box-shadow:inset 0 1px #fff9,0 3px 7px #0005}
+.packet-receipt svg,.pk-mark svg{width:19px;height:19px}
+.packet-receipt-text{min-width:0;line-height:1.25}
+.packet-receipt-text strong{display:block;font-size:.94rem;color:var(--receipt)}
+.packet-receipt-text div{font-size:.80rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pc .av:has(.pk-mark){position:relative}
+.pk-mark{position:absolute;inset-inline-end:-4px;inset-block-end:-4px;width:17px;height:17px;display:grid;place-items:center;border:1px solid #1a382a;border-radius:6px;background:#f3cc72;color:#182a20;box-shadow:0 1px 5px #1119;z-index:1}
+.pk-mark svg{width:12px;height:12px}
+@keyframes packet-arrived{from{opacity:0;transform:translateY(-7px) scale(.97)}to{opacity:1;transform:none}}
+@media(orientation:landscape) and (max-height:520px){#packet-notice{inset-block-start:calc(env(safe-area-inset-top) + 70px)}}
+@media(prefers-reduced-motion:reduce){.packet-receipt{animation:none!important}}

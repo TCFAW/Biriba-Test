@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بريبا</title>
+<script>window.addEventListener('error', function (e) { var a = document.getElementById('app'); if (a && /بتحمّل/.test(a.textContent)) { var p = document.createElement('p'); p.style.color = '#ffb3a1'; p.textContent = 'حصل خطأ: ' + (e.message || e); a.appendChild(p); } });</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a3d2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بريبا">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+/* VOICE: a warm card night at the café table — friendly, a little festive
+   IDEA: the screen is the felt card table itself
+   PICTURE: the table — both teams' grounds, the pile and your hand, all on one screen
+   COLOUR and TYPE: deep felt green, ivory cards, brass gold for Team 1, rose for Team 2; El Messiri title, Cairo body
+   LAYOUT: one phone screen, no scrolling — scores and players on top, grounds and pile in the middle, hand at the bottom */
+:root{color-scheme:light dark;--felt:light-dark(#11604a,#0c3f32);--felt2:light-dark(#0a3d2f,#06271e);--ink:#f7f0dc;--dim:#bfd3c6;--gold:#eab94f;--rose:#ffb3a1;--card:#fffdf5;--cink:#1d1d1f;--red:#c41230;--line:rgba(247,240,220,.16);--panel:rgba(0,0,0,.2);--bad:#ff7a5c;--pk:#4fd1ff;--fresh:#7cfc8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--felt2)}
+body{margin:0;min-height:100vh;background:radial-gradient(130% 70% at 50% 0%,var(--felt),var(--felt2)) fixed;color:var(--ink);font:16px/1.55 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"El Messiri",Cairo,serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:46px;padding:8px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700}
+.btn.pri{background:linear-gradient(#f3c862,#d9a136);color:#2a1c00;border:0;box-shadow:0 3px 0 #9c6f16}
+.btn.ghost{background:none}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+input{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,12px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap" style="padding-top:40px"><h1 style="font-size:44px;color:var(--gold)">بريبا</h1><p>بنجهّز الترابيزة…</p></div></div>
+<style>
+/* cards */
+.cd{--w:52px;width:var(--w);height:calc(var(--w)*1.42);flex:none;border-radius:8px;background:var(--card);color:var(--cink);box-shadow:0 1px 0 rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.25);position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:3px 5px;line-height:1;direction:ltr;user-select:none;border:1px solid rgba(0,0,0,.12)}
+.cd b{font:800 calc(var(--w)*.34)/1 Cairo,sans-serif;letter-spacing:-.07em}
+.cd i{font-style:normal;font-size:calc(var(--w)*.34)}
+.cd .big{position:absolute;inset-inline:0;bottom:12%;text-align:center;font-size:calc(var(--w)*.5);opacity:.9}
+.cd.rd{color:var(--red)}
+.cd b.t{letter-spacing:-.14em;transform:scaleX(.8);transform-origin:left}
+.cd.jk{background:var(--card);color:var(--cink)}.cd.jk.jr{color:var(--red)}
+.cd b.jw{font:800 max(7px,calc(var(--w)*.15))/1.02 Cairo,"Segoe UI",sans-serif;letter-spacing:0;text-align:center;width:max(8px,calc(var(--w)*.18))}
+.cd .jh{display:none;width:calc(var(--mf,12px)*1.7);height:auto;flex:none}
+.cd .jart{position:absolute;right:5%;bottom:5%;width:68%;height:auto;pointer-events:none}
+.cd.back{background:repeating-linear-gradient(45deg,#7a1d2b 0 6px,#8f2737 6px 12px);border:3px solid var(--card)}
+.cd.w{outline:2px dashed #6a2c91;outline-offset:-4px}
+.mini{--w:30px;padding:2px 3px;border-radius:5px;margin-inline-end:-10px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.mini b{font-size:12px}.mini i{font-size:12px}.mini .big{display:none}.mini.jk .jw{display:none}.mini.jk .jh{display:block;width:20px}
+/* home */
+.hero{display:grid;place-items:center;padding:calc(6px + env(safe-area-inset-top)) 0 4px;text-align:center}
+.fan{position:relative;width:min(330px,86vw);height:190px;margin:4px auto 0}
+.fan .cd{--w:clamp(58px,17vw,76px);position:absolute;bottom:0;left:50%;transform-origin:50% 120%}
+.hero h1{font-size:clamp(46px,12vw,64px);color:var(--gold);margin-top:10px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hero p{margin:6px 0 0;color:var(--dim);font-size:17px}
+.start{display:grid;gap:12px;max-width:440px;margin:18px auto 0;padding:18px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.home-rules{max-width:650px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}.home-rules .help{margin-top:12px}.home-rules .back-rules{width:100%;margin-top:12px}
+.player-setup{display:grid;gap:12px}.player-setup h2{margin:0}.player-setup label{display:block;font-weight:700;font-size:14px;color:var(--dim);margin-bottom:4px}.player-setup input{width:100%;min-width:0}.player-setup .row>.btn{flex:1 1 auto}
+.start label{font-weight:700;font-size:14px;color:var(--dim)}
+.team-setup{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:1px solid var(--line);border-radius:12px;margin:0;padding:8px 10px 10px}
+.team-setup legend{font-weight:700;font-size:14px;color:var(--dim);padding:0 4px}.team-setup div{min-width:0;display:grid;gap:4px}.team-setup input{min-width:0;width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>input{flex:1 1 140px;width:auto}
+.note{font-size:14px;color:var(--dim);margin:0}
+.or{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.rules{max-width:640px;margin:22px auto 40px;padding:6px 16px;border-radius:16px;border:1px solid var(--line)}
+.rules summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.rules ul{padding-inline-start:20px;margin:4px 0 14px}.rules li{margin:4px 0}
+.rules h3{font-size:18px;color:var(--gold);margin:12px 0 4px}
+</style><style>
+/* lobby */
+.lob{text-align:center;padding-top:22px;padding-bottom:40px}
+.code{font:800 clamp(44px,13vw,64px)/1 Cairo,sans-serif;letter-spacing:.12em;color:var(--gold);direction:ltr;margin:6px 0 10px}
+.tbl{position:relative;width:min(340px,88vw);aspect-ratio:1;margin:48px auto 36px}
+.tbl .oval{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(var(--felt),var(--felt2));border:6px solid #b98a2f;box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.4);display:grid;place-items:center;font-family:"El Messiri";color:var(--gold);font-size:22px}
+.seat{position:absolute;width:112px;min-height:62px;transform:translate(-50%,-50%);border-radius:14px;border:2px solid var(--line);background:var(--felt2);display:grid;place-items:center;padding:6px;font-weight:700;line-height:1.2;font-size:15px}
+.seat small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
+.seat.t0{border-color:var(--gold)}.seat.t1{border-color:var(--rose)}
+.seat.empty{border-style:dashed;color:var(--dim)}
+.seat.me{background:#3d3a1c}
+.s0{left:50%;top:calc(100% - 31px)}.s1{left:calc(100% - 56px);top:50%}.s2{left:50%;top:31px}.s3{left:56px;top:50%}
+</style><style>
+/* shared */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(3,20,15,.82);display:grid;place-items:center;padding:16px;overflow:auto}
+.sheet{width:min(560px,100%);border-radius:20px;background:linear-gradient(var(--felt),var(--felt2));border:3px solid #b98a2f;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.sheet h2{font-size:30px;color:var(--gold);text-align:center}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+.res .tm{border-radius:12px;padding:10px;background:var(--panel)}
+.res h3{font-size:18px}.res .t0 h3{color:var(--gold)}.res .t1 h3{color:var(--rose)}
+.res li{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid var(--line);padding:3px 0}
+.res ul{list-style:none;padding:0;margin:6px 0}
+.res .tot{font-weight:800;font-size:18px;display:flex;justify-content:space-between}
+.num{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.neg{color:var(--bad)}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;width:min(480px,92vw);padding:12px 16px;border-radius:14px;background:#3b0f0a;border:2px solid var(--bad);font-weight:700;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.toast.ok{background:#1c3a12;border-color:var(--gold)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2a1c00;border-color:var(--gold)}
+.bot{font-size:12px;color:var(--dim);font-weight:600}
+.kick{display:block;margin:4px auto 0;min-height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:none;font-size:13px}
+.warn{color:var(--bad)}
+.hostbots{display:grid;gap:8px;max-width:420px;margin:6px auto 14px;padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top);background:linear-gradient(var(--felt2),rgba(6,39,30,.92));border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-wrap:wrap}
+.x{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:none;font-size:14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5a6;margin-inline-end:4px;vertical-align:middle}.dot.off{background:#777}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.acts .btn{flex:1 1 120px}
+.or{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+</style><style>
+/* game table: one screen, nothing to scroll */
+body.ingame{overflow:hidden}
+.g{position:fixed;inset:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto minmax(0,1fr) auto;grid-template-areas:"bar" "pl" "them" "mid" "us" "hand";gap:8px;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));overflow:hidden;overflow:clip;touch-action:manipulation}
+.g.nohand{grid-template-rows:auto auto minmax(0,1fr) auto minmax(0,1fr) 34px}
+.gbar{grid-area:bar;display:flex;align-items:center;gap:6px;padding-top:6px;min-width:0}
+.gbar .flex{flex:1}
+.ib{min-width:40px;min-height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:18px;font-weight:800;line-height:1}
+.ib.gold{background:var(--gold);color:#2a1c00;border:0;font-size:13px}
+.sp{border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px;background:rgba(0,0,0,.25);border:1px solid var(--line);white-space:nowrap}
+.sp{display:flex;align-items:baseline;gap:3px;min-width:0;max-width:36%}.sp .team-caption,.zl .team-caption{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp b,.zl .pts{flex:none}.zl .bg{flex:none}.htab th,.res h3{overflow-wrap:anywhere}
+.sp b{font-size:15px;margin-inline-start:2px}.sp.t0{color:var(--gold);border-color:rgba(234,185,79,.5)}.sp.t1{color:var(--rose);border-color:rgba(255,179,161,.45)}
+.trc{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--cink);font-size:19px;box-shadow:0 0 0 2px var(--gold);flex:none}.trc.rd{color:var(--red)}
+.players{grid-area:pl;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-self:center}
+.pc{position:relative;display:flex;align-items:center;gap:6px;padding:4px;padding-inline-end:7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);min-height:44px}
+.pc.t0{border-color:rgba(234,185,79,.45)}.pc.t1{border-color:rgba(255,179,161,.4)}
+.pc .av{position:relative;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 15px Cairo,sans-serif;background:linear-gradient(160deg,#2e4a40,#14241e);border:2px solid var(--rose);color:var(--ink)}
+.pc.t0 .av{border-color:var(--gold)}
+.pc.pk .av{box-shadow:0 0 0 3px var(--pk),0 0 14px 4px rgba(79,209,255,.6)}
+.pc.turn{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(234,185,79,.55);animation:turn 1.4s ease-in-out infinite}
+@keyframes turn{50%{box-shadow:0 0 0 2px var(--gold),0 0 4px rgba(234,185,79,.3)}}
+.pc .dot{position:absolute;bottom:-2px;right:-2px;margin:0;width:10px;height:10px;border-radius:50%;background:#5a6;border:2px solid #0a3d2f}.pc .dot.off{background:#777}
+.pc .pn{min-width:0;line-height:1.15}
+.pc b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .pn span{display:block;font-size:10.5px;color:var(--dim)}
+.players.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.players.four .pc{min-width:0;min-height:32px;padding:3px 5px;gap:3px;border-radius:9px}.players.four .av{display:none}.players.four .pn{flex:1}.players.four .pc b{font-size:12px}.players.four .pc.pk .n{outline:1px solid var(--pk)}
+@media(max-width:480px){.players.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc .n{margin-inline-start:auto;flex:none;font:800 12px/20px Cairo,sans-serif;font-style:normal;background:var(--card);color:var(--cink);border-radius:999px;min-width:22px;padding:0 6px;text-align:center}
+.zone{position:relative;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid var(--line);padding:4px 6px 4px;display:flex;flex-direction:column;min-height:0}
+.zone.t0{border-color:rgba(234,185,79,.45)}.zone.t1{border-color:rgba(255,179,161,.38)}
+.zthem{grid-area:them}.zus{grid-area:us}
+.zl{position:absolute;top:-9px;inset-inline-start:12px;z-index:2;max-width:92%;display:flex;align-items:center;gap:6px;font-size:11px;line-height:17px;white-space:nowrap;background:#0b3428;border:1px solid var(--line);padding:0 8px;border-radius:999px}
+.zl b{font:700 12.5px "El Messiri",Cairo,sans-serif}.zone.t0 .zl b{color:var(--gold)}.zone.t1 .zl b{color:var(--rose)}
+.zl .pts{font-weight:800}
+.bg{font-style:normal;font-size:10px;font-weight:800;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.12)}
+.bg.warn{background:#5a1d12;color:#ffb39b}
+.melds{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:16px 8px;padding:13px 0 2px;overflow:auto}
+.melds .empty{margin:6px 2px 0;font-size:12px;color:var(--dim)}
+body.dragging .zone.mine{border:2px dashed var(--gold);background:rgba(234,185,79,.06)}
+.zone.mine.hover{background:rgba(234,185,79,.16)}
+.ml{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;padding:3px;border-radius:8px;border:1px solid transparent}
+.ml.bir{border-color:var(--gold);background:rgba(234,185,79,.13)}
+.ml.tgt{border:2px dashed var(--gold);cursor:pointer;background:rgba(234,185,79,.1)}
+.ml.hover{border:2px solid var(--fresh);background:rgba(124,252,138,.15)}
+.ml .bd{position:absolute;top:-11px;left:50%;transform:translateX(-50%);z-index:1;font:800 10px/15px Cairo,sans-serif;padding:0 6px;border-radius:999px;background:#08231b;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.ml .bd.gold{background:var(--gold);color:#2a1c00;border:0}
+.ml .bd.pure{position:static;transform:none;max-width:100%;margin-bottom:3px;padding:1px 5px;font-size:12px;line-height:16px;direction:rtl}
+.ml .fl{position:absolute;bottom:-9px;right:-8px;z-index:1;width:28px;height:24px;border-radius:999px;border:1px solid var(--gold);background:#08231b;color:var(--gold);font-size:13px;padding:0;line-height:1}
+.cd.m{--w:var(--mw,40px);margin-bottom:calc(var(--mv,16px) - var(--w) * 1.42);flex-direction:row;align-items:flex-start;gap:1px;padding:2px 3px;border-radius:5px;box-shadow:0 -1px 3px rgba(0,0,0,.25)}
+.cd.m:last-of-type{margin-bottom:0}
+.ml .subs{display:flex;gap:3px;align-items:flex-start}.ml .sub{display:flex;flex-direction:column;align-items:center}
+.cd.m b,.cd.m i{font-size:var(--mf,12px);line-height:1}
+.cd.m .big{display:none}.cd.m:last-of-type .big{display:block;font-size:calc(var(--w)*.5)}
+.cd.m.jk .jw,.cd.m.jk .jart{display:none}.cd.m.jk .jh{display:block}.cd.m.jk:last-of-type .jart{display:block}
+@media (orientation:portrait) {
+  /* The melds are neighbors; the cards in each individual meld still overlap vertically. */
+  .melds{display:flex;flex-flow:row nowrap;align-items:flex-start;gap:7px;padding:7px 4px;overflow:auto;overscroll-behavior:contain}
+  .melds .ml{width:max-content;min-width:calc(var(--mw,44px) + 12px);align-items:center;padding:4px 5px}
+  .melds .ml .bd{position:static;order:-1;transform:none;align-self:center;font-size:12px;line-height:16px;margin:0 0 4px}
+  .melds .ml:has(.fl){padding-inline-end:36px}
+  .melds .ml .fl{top:3px;bottom:auto;right:auto;inset-inline-end:2px;min-width:30px;height:34px}
+}
+.mid2{grid-area:mid;display:flex;align-items:center;gap:8px;min-width:0}
+.g .mid2 .packet-tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:clamp(88px,24vw,132px);margin:0}
+.g .mid2 .packet-slot{min-width:0;width:100%;min-height:0;height:clamp(44px,7vmin,66px);padding:4px;border-radius:8px}
+.g .mid2 .packet-slot>span:not(.packet-back){display:none}
+.g .mid2 .packet-back{width:100%;height:100%;min-width:0;font-size:clamp(16px,4.5vmin,26px);line-height:1;border-radius:5px;border-width:2px;box-shadow:0 1px 0 #855339,0 3px 0 #e2c98a}
+.g .mid2 .packet-slot.taken .packet-back{box-shadow:none}
+@media (orientation:portrait){
+  .g .mid2 .packet-slot{height:clamp(45px,7vh,65px)}
+  .g .mid2 .pills:has(.packet-tray){max-width:clamp(88px,24vw,132px);min-width:0}
+  .g .mid2 .pills:has(.packet-tray) .bot-note{overflow-wrap:anywhere;white-space:normal}
+}
+@media (orientation:landscape) {
+  .g .mid2 .packet-tray{width:min(100%,94px);align-self:center}
+  .g .mid2 .packet-slot{height:clamp(44px,13vh,58px)}
+}
+.stk2{flex:none;display:grid;justify-items:center;gap:1px;background:none;border:0;padding:0;font-size:11px;color:var(--dim);touch-action:manipulation}
+.stk2 .cd{--w:44px}.stk2 .cd.ghost{opacity:.2}
+.stk2.can .cd{box-shadow:0 0 0 3px var(--gold),0 4px 10px rgba(0,0,0,.3)}
+.pile2{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;padding:4px 8px;border-radius:999px;min-height:66px;border:2px solid rgba(185,138,47,.55);background:rgba(0,0,0,.14);touch-action:manipulation}
+.pile2.can{border-color:var(--gold);box-shadow:0 0 12px rgba(234,185,79,.4)}
+.pile2.hover{border-color:var(--fresh);background:rgba(124,252,138,.12)}
+.pile2 .empty{margin:auto;font-size:12px;color:var(--dim)}
+.pile2.wrap{flex-wrap:wrap;row-gap:6px;border-radius:16px;padding-right:calc(8px + var(--pw,40px) - var(--ps,22px))}
+.pile2{position:relative}
+.pile2.tgt{border:2px dashed var(--gold);background:rgba(234,185,79,.14)}
+.pile2.grid{flex-wrap:wrap;align-content:flex-start;align-items:flex-start;row-gap:0;border-radius:16px;padding:8px calc(8px + var(--pw,40px) - var(--ps,22px)) calc(8px + var(--pw,40px) * 1.42 - var(--prs,30px)) 8px}
+.pile2.grid .cd.p{margin-bottom:calc(var(--prs,30px) - var(--pw,40px) * 1.42)}
+.pile2.grid .cd.p:last-child{margin-right:calc(var(--ps,22px) - var(--pw,40px))}
+.phint,.zhint{position:absolute;z-index:3;left:50%;transform:translateX(-50%);font:800 11px/18px Cairo,sans-serif;color:#2a1c00;background:var(--gold);border-radius:999px;padding:0 10px;white-space:nowrap;pointer-events:none;direction:rtl}
+.phint{top:-10px}.zhint{bottom:6px}
+.zone.mine.tgt{border:2px dashed var(--gold);background:rgba(234,185,79,.08);cursor:pointer}
+.ml.off{opacity:.5}
+.stk2.mk .cd{box-shadow:0 0 0 3px var(--fresh),0 0 16px 4px rgba(124,252,138,.6);transform:translateY(-3px)}
+.stk2.mk span{color:var(--fresh);font-weight:800}
+.yt .tmr{font-weight:800;margin-inline-start:2px}
+.yt.low{background:var(--bad);color:#fff;animation:pulse .9s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.pc .tmr.cl{margin-inline-start:auto;flex:none;font:800 12px/20px Cairo,sans-serif;font-style:normal;background:var(--gold);color:#2a1c00;border-radius:999px;min-width:26px;padding:0 6px;text-align:center}
+.pc .tmr.cl.low{background:var(--bad);color:#fff}
+.think{color:var(--gold)!important}.think i{font-style:normal;animation:blink 1.2s infinite}.think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+.pilev h2 small{font-size:14px;color:var(--dim);font-family:Cairo,sans-serif}
+.pilev .pv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 8px;padding:8px;direction:ltr;border-radius:14px}
+.pilev .pv.can{cursor:pointer;outline:2px dashed var(--gold);outline-offset:2px;background:rgba(234,185,79,.06)}
+.cd.v{--w:clamp(46px,13vw,60px)}
+.pilev .row{justify-content:center;margin-top:8px}
+.cd.p{--w:var(--pw,40px);margin-right:calc(var(--ps,22px) - var(--pw,40px))}.cd.p:last-child{margin-right:0;animation:drop .25s ease-out}.cd.p .big{display:none}
+@keyframes drop{from{transform:translateY(-12px) scale(1.1);opacity:.3}}
+.pills{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:84px}
+.pills:empty{display:none}
+.yt{font-style:normal;text-align:center;font-weight:800;font-size:12px;color:#2a1c00;background:var(--gold);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.pill{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.35);font-weight:800;font-size:14px}
+.pill.pri{background:linear-gradient(#f3c862,#d9a136);color:#2a1c00;border:0;box-shadow:0 2px 0 #9c6f16}
+.handbar{--hand-rise:calc(var(--hw,58px) * .9);grid-area:hand;position:relative;margin:0 calc(-1 * max(8px,env(safe-area-inset-right))) 0 calc(-1 * max(8px,env(safe-area-inset-left)));height:calc(var(--hw,58px) * 1.42 + (var(--rows,1) - 1) * var(--hand-rise) + 16px + env(safe-area-inset-bottom));overflow:hidden;overflow:clip}
+.handbar.mine{background:linear-gradient(rgba(234,185,79,.2),transparent 50%)}
+.handbar.pk{box-shadow:inset 0 3px 0 var(--pk)}
+.hand2{position:absolute;top:14px;bottom:0;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));display:flex;flex-direction:column}
+.hrow{display:flex;flex:none;justify-content:center;align-items:flex-start;height:var(--hand-rise)}
+.cd.h{--w:var(--hw,58px);flex:none;margin-right:calc(var(--hs,36px) - var(--hw,58px));transition:transform .12s;box-shadow:-3px 0 8px rgba(0,0,0,.4);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cd.h:last-child{margin-right:0}
+.cd.h.sel{transform:translateY(-12px);box-shadow:0 0 0 3px var(--gold),0 6px 14px rgba(0,0,0,.5)}
+.cd.h.new{box-shadow:0 0 0 3px var(--fresh),0 0 14px 3px rgba(124,252,138,.6)}
+.cd.h.new::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--fresh)}
+.cd.h.sel.new{box-shadow:0 0 0 3px var(--gold),0 0 14px 3px rgba(124,252,138,.6)}
+.cd.h.lift{opacity:.35}
+.drag-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:flex;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.cd.gh{--w:48px;margin-right:-30px}.cd.gh:last-child{margin-right:0}.cd.gh .big{display:none}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.spec{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px}
+.menu{display:grid;gap:10px;margin-top:14px}
+.htab{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}.htab td,.htab th{padding:6px;border-bottom:1px solid var(--line);text-align:center}
+.htab tr.live td{color:var(--dim);font-style:italic}
+.htab th.t0{color:var(--gold)}.htab th.t1{color:var(--rose)}
+.help{text-align:start;font-size:14.5px;line-height:1.5}
+.help h3{color:var(--gold);font-size:18px;margin:14px 0 4px}
+.help ul{margin:0;padding-inline-start:20px}.help li{margin:3px 0}
+.sheet{max-height:92vh;overflow:auto}
+@media (orientation:landscape){
+  /* our ground on the right, theirs on the left, stock and pile in the middle */
+  .g{grid-template-columns:minmax(0,1fr) clamp(124px,18vw,190px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"bar pl pl" "us mid them" "hand hand hand";gap:6px 8px}
+  .g.nohand{grid-template-rows:auto minmax(0,1fr) 30px}
+  .gbar{gap:4px}.sp{padding:2px 8px;font-size:12px}.sp b{font-size:14px}.ib{min-width:36px;padding:0 8px}
+  .mid2{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"stk pills" "pile pile";gap:6px;align-items:start;min-height:0}
+  .stk2{grid-area:stk}.pills{grid-area:pills;min-width:0}.pile2{grid-area:pile;align-self:stretch;min-height:0;height:100%}
+  .mid2 .pills:empty{display:block}
+  .pill{min-height:34px;padding:2px 10px;font-size:13px}
+  .handbar{--hand-rise:clamp(30px,9vh,42px)}
+  .pc{min-height:40px;padding-inline-end:6px}.pc .av{width:30px;height:30px;font-size:13px}
+  .stk2 .cd{--w:41px}
+}
+/* RTL page, but card rows keep left-to-right overlap */
+.hand2,.hrow,.pile2,.ml .subs,.drag-ghost{direction:ltr}
+</style>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* Biriba rules engine — house rules (Alexandria). Pure functions over a JSON game state. */
+const B = (() => {
+  const SY = ['♠︎', '♥︎', '♦︎', '♣︎'];
+  const RN = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const isJ = c => c >= 104;
+  const suit = c => (isJ(c) ? -1 : Math.floor((c % 52) / 13));
+  const rank = c => (isJ(c) ? 0 : (c % 52) % 13 + 1);
+  const isWildSet = c => isJ(c) || rank(c) === 2;
+  // 3-7: 5 · 8-K and 2: 10 · A: 15 · Joker: 25 (a 2 never counts as a joker)
+  const pts = c => (isJ(c) ? 25 : rank(c) === 1 ? 15 : rank(c) === 2 ? 10 : rank(c) <= 7 ? 5 : 10);
+  const label = c => (isJ(c) ? 'جوكر' : RN[rank(c)] + SY[suit(c)]);
+  const SUN = '☀\uFE0E';
+  const trumpSym = t => (t < 0 ? SUN : SY[t]);
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const sum = cs => cs.reduce((a, c) => a + pts(c), 0);
+  const team = s => s % 2;
+
+  class RuleErr extends Error {}
+  const no = m => { throw new RuleErr(m); };
+
+  function shuffle(a, rnd) {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  /* A run: same suit, consecutive, at most one wild (joker or a 2 not in its own place).
+     Positions 1..14, ace may sit at 1 or 14. Returns {t:'r', s, lo, c:[cards low→high], w:index of wild|-1}. */
+  function solveRun(cards, pref) {
+    if (cards.length < 3 || cards.length > 13) return null;
+    const jok = cards.filter(isJ), twos = cards.filter(c => !isJ(c) && rank(c) === 2);
+    const nat = cards.filter(c => !isJ(c) && rank(c) !== 2);
+    let suits;
+    if (nat.length) { const s = suit(nat[0]); if (nat.some(c => suit(c) !== s)) return null; suits = [s]; }
+    else suits = [...new Set(twos.map(suit))];
+    let best = null;
+    for (const s of suits) {
+      const same = twos.filter(c => suit(c) === s), other = twos.filter(c => suit(c) !== s);
+      for (const nt of [null, ...same.slice(0, 1)]) {
+        const wilds = [...jok, ...other, ...same.filter(c => c !== nt)];
+        if (wilds.length > 1) continue;
+        const aces = nat.filter(c => rank(c) === 1), rest = nat.filter(c => rank(c) !== 1);
+        if (aces.length > 2) continue;
+        const aceOpts = aces.length === 0 ? [[]] : aces.length === 1 ? [[1], [14]] : [[1, 14]];
+        for (const ao of aceOpts) {
+          const pos = new Map(); let ok = true;
+          const put = (p, c) => { if (pos.has(p)) ok = false; else pos.set(p, c); };
+          rest.forEach(c => put(rank(c), c));
+          aces.forEach((c, i) => put(ao[i], c));
+          if (nt != null) put(2, nt);
+          if (!ok || !pos.size) continue;
+          const ks = [...pos.keys()];
+          let lo = Math.min(...ks), hi = Math.max(...ks);
+          const gaps = hi - lo + 1 - pos.size;
+          if (gaps > wilds.length) continue;
+          let wp = -1;
+          if (wilds.length === 1) {
+            if (gaps === 1) { for (let p = lo; p <= hi; p++) if (!pos.has(p)) wp = p; }
+            else {
+              const canHi = hi < 14, canLo = lo > 1;
+              if (!canHi && !canLo) continue;
+              wp = pref === 'lo' ? (canLo ? lo - 1 : hi + 1) : (canHi ? hi + 1 : lo - 1);
+            }
+            pos.set(wp, wilds[0]); lo = Math.min(lo, wp); hi = Math.max(hi, wp);
+          }
+          const seq = []; for (let p = lo; p <= hi; p++) seq.push(pos.get(p));
+          const score = wilds.length * 10 + (ao[0] === 14 ? 1 : 0);
+          if (!best || score < best.score) best = { t: 'r', s, lo, c: seq, w: wp < 0 ? -1 : wp - lo, score };
+        }
+      }
+    }
+    if (!best) return null;
+    delete best.score; return best;
+  }
+
+  /* A set: 3+ of the same rank (not 2s), any suits, at most one wild. */
+  function solveSet(cards) {
+    if (cards.length < 3) return null;
+    const wild = cards.filter(isWildSet), nat = cards.filter(c => !isWildSet(c));
+    if (wild.length > 1 || nat.length < 2) return null;
+    const r = rank(nat[0]); if (nat.some(c => rank(c) !== r)) return null;
+    const c = [...nat.sort((a, b) => suit(a) - suit(b)), ...wild];
+    return { t: 's', r, c, w: wild.length ? c.length - 1 : -1 };
+  }
+
+  const isBiriba = m => m.c.length >= 7;
+
+  function newGame(code, host) {
+    return { v: 1, code, status: 'lobby', seats: [null, null, null, null], host, timer: 60, scores: [0, 0], hist: [], dealer: 2, rn: 0, r: null, noBir: [0, 0], extra: false, winner: -1, why: '' };
+  }
+
+  function needFor(sc) { return sc >= 2500 ? 90 : sc >= 2000 ? 70 : sc >= 1500 ? 50 : 0; }
+
+  function deal(G, rnd = Math.random) {
+    const deck = shuffle([...Array(108).keys()], rnd);
+    const hands = [[], [], [], []];
+    for (let i = 0; i < 11; i++) for (let s = 0; s < 4; s++) hands[s].push(deck.pop());
+    const packets = [deck.splice(-11), deck.splice(-11)];
+    const up = deck.pop(); // a joker here means no trump this round (NT)
+    G.dealer = (G.dealer + 1) % 4; G.rn++;
+    G.r = {
+      n: G.rn, trump: isJ(up) ? -1 : suit(up), stock: deck, pile: [up], hands, packets,
+      pk: [false, false], pkHolder: [-1, -1], pkPlayed: [false, false], packetChoice: null,
+      melds: [[], []], mid: 1, turn: (G.dealer + 1) % 4, phase: 'draw', tn: 1,
+      need: G.extra ? [90, 90] : G.scores.map(needFor), startMelds: 0, last: false, undo: null, log: [], res: null,
+    };
+    G.status = 'playing';
+    log(G, -1, (G.extra ? 'راوند فاصل (الفتح من ٩٠) — ' : 'جولة جديدة — ') + (G.r.trump < 0 ? 'من غير قاطوع' : 'القاطوع ' + trumpSym(G.r.trump)));
+  }
+
+  function log(G, s, m) { G.r.log.push({ s, m }); if (G.r.log.length > 8) G.r.log.shift(); }
+
+  function markPlayed(r, seat) { const t = team(seat); if (r.pk[t] && r.pkHolder[t] === seat) r.pkPlayed[t] = true; }
+  const canGoOut = (r, t) => r.pk[t] && r.pkPlayed[t];
+
+  // The packets are physical piles, not assigned by team. Only occupancy is public.
+  const availablePackets = r => [0, 1].filter(i => r.packets[i]?.length);
+  function takePacket(G, seat, packet) {
+    const r = G.r, t = team(seat);
+    r.hands[seat] = r.packets[packet]; r.packets[packet] = [];
+    r.pk[t] = true; r.pkHolder[t] = seat; r.pkPlayed[t] = false;
+    r.packetChoice = null;
+    // The player knows these newly revealed cards now; undo cannot hide them again.
+    r.undo = null;
+    log(G, seat, 'خد الباكييه');
+  }
+  function claimPacket(G, seat, resumes) {
+    const r = G.r, picks = availablePackets(r);
+    if (!picks.length) no('مفيش باكييه متاح');
+    if (picks.length === 1 || G.packetChoiceEnabled !== true) {
+      // Legacy saves/clients keep their old automatic, team-slot-first behavior.
+      takePacket(G, seat, G.packetChoiceEnabled !== true && picks.includes(team(seat)) ? team(seat) : picks[0]);
+      if (resumes === 'discard') nextTurn(G);
+      return;
+    }
+    r.phase = 'packet'; r.packetChoice = resumes; r.undo = null;
+  }
+
+  function checkNeed(G, seat) {
+    const r = G.r, t = team(seat), need = r.need[t];
+    if (need > 0 && r.startMelds === 0 && r.melds[t].length) {
+      const s = r.melds[t].reduce((a, m) => a + sum(m.c), 0);
+      if (s < need) no(`أول فتحات ليكم في الجولة دي لازم مجموعها ${need} نقطة على الأقل (دلوقتي ${s})`);
+    }
+  }
+
+  function needTurn(G, seat, phase) {
+    if (G.status !== 'playing') no('الجولة مش شغالة');
+    if (G.r.turn !== seat) no('مش دورك');
+    if (phase && G.r.phase !== phase) no(phase === 'draw' ? 'انت سحبت خلاص' : 'اسحب الأول');
+  }
+
+  function hasAll(hand, cards) {
+    const h = hand.slice();
+    for (const c of cards) { const i = h.indexOf(c); if (i < 0) return false; h.splice(i, 1); }
+    return true;
+  }
+  const removeAll = (hand, cards) => hand.filter(c => !cards.includes(c));
+
+  function afterEmpty(G, seat) {
+    const r = G.r, t = team(seat);
+    if (r.hands[seat].length) return false;
+    if (!r.pk[t]) { checkNeed(G, seat); claimPacket(G, seat, 'play'); return false; }
+    if (canGoOut(r, t)) { checkNeed(G, seat); log(G, seat, 'كُنكان!'); endRound(G, t); return true; }
+    no('لازم يفضل معاك كارت ترميه — فريقكم لسه ملعبش بالباكييه');
+  }
+
+  function nextTurn(G) {
+    const r = G.r, next = (r.turn + 1) % 4, stockEmpty = !r.stock.length;
+    r.undo = null; r.last = false;
+    if (stockEmpty && !(canGoOut(r, team(next)) && r.pile.length)) {
+      log(G, -1, 'الكومة خلصت'); endRound(G, -1); return;
+    }
+    r.turn = next; r.tn++; r.phase = 'draw'; r.last = stockEmpty;
+    if (r.last) log(G, -1, 'الكومة خلصت — آخر فرصة: ياخد الأرض ويقفل من غير رمي');
+  }
+
+  // biriba / sertina bonus for one meld (sets of 7+ count as a biriba, +100 more if they are aces)
+  function bonus(m, trump) {
+    if (!isBiriba(m)) return null;
+    const clean = m.w < 0;
+    if (m.t === 's') {
+      const aces = m.r === 1;
+      return { name: 'بيريبا ' + (aces ? 'آسات' : RN[m.r]) + (clean ? ' نضيفة' : ''), v: 100 + (clean ? 100 : 0) + (aces ? 100 : 0) };
+    }
+    const ser = m.c.length >= 13, tr = trump >= 0 && m.s === trump, ex = ser ? 250 : 100;
+    return { name: (ser ? 'سيرتينا ' : 'بيريبا ') + SY[m.s] + (clean ? ' نضيفة' : '') + (tr ? ' قاطوع' : ''), v: (ser ? 500 : 100) + (clean ? ex : 0) + (tr ? ex : 0) };
+  }
+  // what a team has on the table right now (cards + biriba bonuses, hands not counted)
+  function liveScore(r, t) {
+    return r.melds[t].reduce((a, m) => a + sum(m.c) + ((bonus(m, r.trump) || {}).v || 0), 0);
+  }
+
+  function endRound(G, out) {
+    const r = G.r;
+    const teams = [0, 1].map(t => {
+      const items = [], used = r.pk[t] && r.pkPlayed[t];
+      const bs = r.melds[t].map(m => bonus(m, r.trump)).filter(Boolean);
+      if (!bs.length) {
+        // no biriba: table and hand are not counted, only the penalty
+        items.push(['من غير بيريبا', -200]);
+        if (!used) items.push(['ملعبش بالباكييه', -100]);
+        return { items, bir: 0, total: items.reduce((a, i) => a + i[1], 0) };
+      }
+      items.push(['الورق المتنزل', r.melds[t].reduce((a, m) => a + sum(m.c), 0)]);
+      bs.forEach(b => items.push([b.name, b.v]));
+      if (out === t) items.push(['كُنكان', 100]);
+      if (!used) items.push(['ملعبش بالباكييه', -100]);
+      const hand = sum(r.hands[t]) + sum(r.hands[t + 2]);
+      if (hand) items.push(['ورق فاضل في الإيد', -hand]);
+      return { items, bir: bs.length, total: items.reduce((a, i) => a + i[1], 0) };
+    });
+    teams.forEach((x, t) => { G.scores[t] += x.total; });
+    G.hist.push({ n: r.n, d: [teams[0].total, teams[1].total] });
+    r.res = { out, teams }; r.phase = 'done'; r.undo = null;
+    // 3 rounds in a row without a biriba = disqualified; a tie above 3000 = extra round opening at 90
+    G.noBir = (G.noBir || [0, 0]).map((n, t) => (teams[t].bir ? 0 : n + 1));
+    const dq = [0, 1].filter(t => G.noBir[t] >= 3), mx = Math.max(...G.scores), tie = G.scores[0] === G.scores[1];
+    const win = t => { G.status = 'over'; G.winner = t; };
+    G.extra = false; G.why = '';
+    if (dq.length === 1) { win(1 - dq[0]); G.why = 'dq'; }
+    else if (dq.length === 2 && !tie) { win(G.scores[0] > G.scores[1] ? 0 : 1); G.why = 'dq2'; }
+    else if (mx >= 3000 && !tie) { win(G.scores[0] > G.scores[1] ? 0 : 1); G.why = 'score'; }
+    else { G.status = 'roundEnd'; if (mx >= 3000 || dq.length === 2) { G.extra = true; G.why = 'tie'; } }
+  }
+
+  const H = {
+    sit(G, seat, a) {
+      if (G.status !== 'lobby') no('اللعب بدأ خلاص');
+      if (a.seat < 0 || a.seat > 3) no('مكان غلط');
+      const cur = G.seats[a.seat];
+      if (cur && cur.id !== a.id) no('المكان ده محجوز');
+      G.seats = G.seats.map(x => (x && x.id === a.id ? null : x));
+      G.seats[a.seat] = { id: a.id, name: String(a.name || 'لاعب').slice(0, 16) };
+    },
+    addBot(G, seat, a) {
+      if (G.status !== 'lobby') no('اللعب بدأ خلاص');
+      const i = a.seat != null ? a.seat : G.seats.findIndex(x => !x);
+      if (i < 0 || i > 3 || G.seats[i]) no('مفيش مكان فاضي');
+      const lv = ['easy', 'medium', 'hard'].includes(a.level) ? a.level : 'medium';
+      G.seats[i] = { id: 'bot' + i, name: 'كمبيوتر ' + '١٢٣٤'[i], bot: lv };
+    },
+    kick(G, seat, a) {
+      if (G.status !== 'lobby') no('اللعب بدأ خلاص');
+      if (!G.seats[a.seat] || !G.seats[a.seat].bot) no('ده مش كمبيوتر');
+      G.seats[a.seat] = null;
+    },
+    leave(G, seat, a) {
+      if (G.status !== 'lobby') no('اللعب بدأ خلاص');
+      G.seats = G.seats.map(x => (x && x.id === a.id ? null : x));
+    },
+    // seconds each player has for a turn, picked before the game starts
+    timer(G, seat, a) {
+      if (G.status !== 'lobby') no('اللعب بدأ خلاص');
+      if (![30, 60, 90].includes(a.sec)) no('وقت الدور لازم يكون ٣٠ أو ٦٠ أو ٩٠ ثانية');
+      G.timer = a.sec;
+    },
+    start(G, seat, a) {
+      if (G.status !== 'lobby') no('اللعب بدأ خلاص');
+      if (G.seats.some(x => !x)) no('لازم ٤ لاعيبة يقعدوا الأول');
+      deal(G, a.rnd);
+    },
+    draw(G, seat, a) {
+      needTurn(G, seat, 'draw');
+      const r = G.r, h = r.hands[seat];
+      if (a.src === 'pile') {
+        if (r.last && !canGoOut(r, team(seat))) no('الكومة خلصت — اقفل الجولة');
+        if (!r.pile.length) no('الأرض فاضية');
+        const n = r.pile.length; h.push(...r.pile); r.pile = [];
+        log(G, seat, `خد الأرض (${n})`);
+      } else {
+        if (r.last) no('الكومة خلصت — خد الأرض أو اقفل الجولة');
+        if (!r.stock.length) no('الكومة فاضية');
+        h.push(r.stock.pop()); log(G, seat, 'سحب');
+      }
+      markPlayed(r, seat);
+      r.phase = 'play'; r.startMelds = r.melds[team(seat)].length;
+      r.undo = JSON.stringify({ hands: r.hands, packets: r.packets, pk: r.pk, pkHolder: r.pkHolder, pkPlayed: r.pkPlayed, melds: r.melds, mid: r.mid, log: r.log });
+    },
+    meld(G, seat, a) {
+      needTurn(G, seat, 'play');
+      const r = G.r, t = team(seat), cards = a.cards || [];
+      if (!cards.length) no('اختار كروت الأول');
+      if (new Set(cards).size !== cards.length || !hasAll(r.hands[seat], cards)) no('الكروت دي مش معاك');
+      markPlayed(r, seat);
+      if (a.to != null) {
+        const m = r.melds[t].find(x => x.id === a.to);
+        if (!m) no('تقدر تزوّد على فتحات فريقك بس');
+        if (m.t === 'r' && m.c.length >= 13) no('السيرتينا اتقفلت');
+        const all = [...m.c, ...cards];
+        const sol = m.t === 'r' ? solveRun(all, m.w === 0 && m.c.length > 1 ? 'lo' : 'hi') : solveSet(all);
+        if (!sol || (sol.t === 'r' && sol.c.length > 13)) no('الكروت دي مش بتركب على الفتحة دي');
+        Object.assign(m, sol);
+        log(G, seat, 'زوّد على فتحة');
+      } else {
+        let sol = solveRun(cards, 'hi');
+        if (!sol) {
+          const st = solveSet(cards);
+          if (st && !(r.pk[t] && r.pkPlayed[t])) no('الفتحة من نفس الرقم بعد ما اللي معاه الباكييه يلعب بيه');
+          if (!st) no(cards.length < 3 ? 'الفتحة لازم ٣ كروت على الأقل' : 'الكروت دي مش فتحة صح');
+          sol = st;
+        }
+        r.melds[t].push({ id: r.mid++, ...sol });
+        log(G, seat, 'نزّل فتحة');
+      }
+      r.hands[seat] = removeAll(r.hands[seat], cards);
+      afterEmpty(G, seat);
+    },
+    flip(G, seat, a) {
+      needTurn(G, seat, 'play');
+      const r = G.r, m = r.melds[team(seat)].find(x => x.id === a.id);
+      if (!m || m.t !== 'r' || m.w < 0) no('مفيش جوكر يتنقل');
+      if (m.c.length >= 13) no('السيرتينا اتقفلت');
+      const atLo = m.w === 0, atHi = m.w === m.c.length - 1;
+      if (!atLo && !atHi) no('الجوكر في النص');
+      const sol = solveRun(m.c, atHi ? 'lo' : 'hi');
+      if (!sol || sol.lo === m.lo) no('الجوكر مينفعش يتنقل');
+      Object.assign(m, sol);
+    },
+    discard(G, seat, a) {
+      needTurn(G, seat, 'play');
+      const r = G.r, t = team(seat);
+      if (r.last) no('الكومة خلصت — اقفل الجولة');
+      if (!r.hands[seat].includes(a.card)) no('الكارت ده مش معاك');
+      checkNeed(G, seat);
+      markPlayed(r, seat);
+      r.hands[seat] = removeAll(r.hands[seat], [a.card]);
+      r.pile.push(a.card);
+      log(G, seat, 'رمى ' + label(a.card));
+      if (!r.hands[seat].length) {
+        if (!r.pk[t]) { claimPacket(G, seat, 'discard'); return; }
+        else if (canGoOut(r, t)) { log(G, seat, 'كُنكان!'); endRound(G, t); return; }
+        else no('فريقكم لسه ملعبش بالباكييه');
+      }
+      nextTurn(G);
+    },
+    undo(G, seat) {
+      needTurn(G, seat, 'play');
+      if (!G.r.undo) no('مفيش حاجة ترجع');
+      Object.assign(G.r, JSON.parse(G.r.undo));
+    },
+    choosePacket(G, seat, a) {
+      needTurn(G, seat, 'packet');
+      const r = G.r, resumes = r.packetChoice;
+      if (!['play', 'discard'].includes(resumes) || r.pk[team(seat)] || r.hands[seat].length ||
+          !availablePackets(r).includes(a.packet)) no('اختار باكييه متاح');
+      takePacket(G, seat, a.packet);
+      r.phase = 'play';
+      if (resumes === 'discard') nextTurn(G);
+    },
+    endLast(G, seat) {
+      needTurn(G, seat);
+      if (G.r.phase === 'packet') no('اختار الباكييه الأول');
+      if (!G.r.last) no('الجولة لسه شغالة');
+      if (G.r.phase === 'play') checkNeed(G, seat);
+      log(G, seat, 'قفل الجولة');
+      endRound(G, -1);
+    },
+    next(G, seat, a) {
+      if (G.status !== 'roundEnd') no('الجولة لسه شغالة');
+      deal(G, a.rnd);
+    },
+    rematch(G, seat, a) {
+      if (G.status !== 'over') no('الماتش لسه شغال');
+      G.scores = [0, 0]; G.hist = []; G.rn = 0; G.noBir = [0, 0]; G.extra = false; G.winner = -1; G.why = ''; deal(G, a.rnd);
+    },
+  };
+
+  function apply(G0, seat, a) {
+    const G = clone(G0);
+    try {
+      if (!H[a.k]) no('حركة مش معروفة');
+      H[a.k](G, seat, a);
+      G.v = (G0.v || 0) + 1;
+      return { G };
+    } catch (e) {
+      if (e instanceof RuleErr) return { err: e.message };
+      throw e;
+    }
+  }
+
+  // Best-effort helper for the UI: points of a set of cards; does a selection form a new meld?
+  function preview(cards, allowSet) { return solveRun(cards, 'hi') || (allowSet ? solveSet(cards) : null); }
+
+  return { SY, SUN, trumpSym, bonus, liveScore, RN, isJ, suit, rank, pts, label, sum, team, solveRun, solveSet, isBiriba, newGame, deal, apply, preview, canGoOut, needFor, availablePackets };
+})();
+if (typeof module !== 'undefined') module.exports = B;
+
+</script>
+<script>
+/* Computer players for Biriba. They see only what a real player sees: their own hand,
+   the melds on the table, the pile, card counts, scores and the stock size. */
+const AI = (() => {
+  const isW = c => B.isJ(c) || B.rank(c) === 2;
+  const posOf = c => (B.rank(c) === 1 ? [1, 14] : [B.rank(c)]);
+  const fits = (m, c) => (m.t === 'r' ? m.c.length < 13 && !!B.solveRun([...m.c, c], 'hi') : !!B.solveSet([...m.c, c]));
+  // a 2 is best used in its own suit, then a joker, then a 2 of another suit
+  const wildFor = (ws, suit) => ws.slice().sort((a, b) => rankW(a, suit) - rankW(b, suit));
+  const rankW = (c, suit) => (!B.isJ(c) && B.suit(c) === suit ? 0 : B.isJ(c) ? 1 : 2);
+  // open runs of a team (not yet a closed sertina) and whether a card could still go into one of them
+  const openRuns = own => own.filter(m => m.t === 'r' && m.c.length < 13);
+  const runSuit = m => { const n = m.filter(c => !isW(c)); return n.length && n.every(c => B.suit(c) === B.suit(n[0])) && B.solveRun(m, 'hi') ? B.suit(n[0]) : -1; };
+  const gapTo = (m, c) => Math.min(...m.c.filter(d => !isW(d)).flatMap(d => posOf(d).flatMap(p => posOf(c).map(q => Math.abs(p - q)))));
+  const material = (m, c) => !isW(c) && B.suit(c) === m.s && !m.c.some(d => !B.isJ(d) && B.rank(d) === B.rank(c));
+  // the trump run stays clean: only its own-suit 2 may stand in it as a wild, unless the bot has no other way
+  const okWild = (c, su, ctx) => ctx.trump == null || ctx.trump < 0 || su !== ctx.trump || ctx.forced || (!B.isJ(c) && B.suit(c) === su);
+  function forcedWild(G, t, P, needNow, wantOut) {
+    const r = G.r, hand = r.hands[G.r.turn];
+    return !!needNow || r.stock.length <= 4 || (!r.melds[t].some(B.isBiriba) && r.stock.length <= 12) || (wantOut && hand.length <= 3);
+  }
+  const setsOK = (r, t, seat) => r.pk[t] && (r.pkPlayed[t] || r.pkHolder[t] === seat);
+  const LV = {
+    // easy: mostly draws blind, wastes jokers, misses additions, throws almost at random
+    easy: { pile: 'easy', wildBir: 'always', wildPairs: 'always', wildAddAny: true, guard: false, near: 0, ptsW: 0, noise: 60, addSkip: 0.4, smartOut: false, serW: 0 },
+    // medium: takes a useful pile, extends melds first, never feeds the other team's melds
+    medium: { pile: 'eval', pileBar: 4, pileCost: 0.1, wildBir: 'always', wildPairs: 'bigHand', wildAddAny: false, guard: true, near: 30, ptsW: 0.4, noise: 6, addSkip: 0, smartOut: true, serW: 22 },
+    // hard: also keeps jokers for clean/late biribas and avoids discarding next to what is on the pile
+    hard: { pile: 'eval', pileBar: 0, pileCost: 0.05, hard: true, wildBir: 'always', wildPairs: 'bigHand', wildAddAny: false, guard: true, near: 60, ptsW: 0.6, noise: 0, addSkip: 0, smartOut: true, serW: 32 },
+  };
+  const NAMES = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' };
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  function planRuns(nat, used) {
+    const out = [];
+    for (let s = 0; s < 4; s++) for (;;) {
+      const pos = new Map();
+      for (const c of nat) if (!used.has(c) && B.suit(c) === s) for (const p of posOf(c)) if (!pos.has(p)) pos.set(p, c);
+      let best = null, cur = [];
+      for (let p = 1; p <= 15; p++) {
+        const c = p <= 14 ? pos.get(p) : undefined;
+        if (c !== undefined && !cur.includes(c)) cur.push(c);
+        else { if (cur.length >= 3 && (!best || cur.length > best.length)) best = cur; cur = c !== undefined ? [c] : []; }
+      }
+      if (!best) break;
+      best.forEach(c => used.add(c)); out.push(best);
+    }
+    return out;
+  }
+
+  // New melds a hand can put down. ctx: {allowSet, wBir, wPairs}
+  function planMelds(hand, ctx) {
+    const wild = hand.filter(isW), nat = hand.filter(c => !isW(c)), used = new Set();
+    const melds = planRuns(hand.filter(c => !B.isJ(c)), used);
+    if (ctx.allowSet) {
+      const by = {};
+      nat.forEach(c => { if (!used.has(c)) (by[B.rank(c)] = by[B.rank(c)] || []).push(c); });
+      for (const k in by) if (by[k].length >= 3) { melds.push(by[k]); by[k].forEach(c => used.add(c)); }
+    }
+    let w = wild.filter(c => !used.has(c));
+    if (ctx.wBir) for (const m of melds) if (w.length && m.length === 6 && B.solveRun(m, 'hi')) { const c = wildFor(w, B.suit(m[0]))[0]; if (okWild(c, B.suit(m[0]), ctx) && B.solveRun([...m, c], 'hi')) { m.push(c); w = w.filter(x => x !== c); } }
+    if (ctx.wPairs) {
+      while (w.length) {
+        const free = nat.filter(c => !used.has(c));
+        let found = null;
+        let best = -Infinity;
+        for (let i = 0; i < free.length && (ctx.preferWild || !found); i++) for (let j = i + 1; j < free.length; j++) {
+          const a = free[i], b = free[j], su = B.suit(a);
+          const dist = su === B.suit(b) ? Math.min(...posOf(a).flatMap(p => posOf(b).map(q => Math.abs(p - q)))) : Infinity;
+          const canRun = dist > 0 && dist <= 2, canSet = ctx.allowSet && B.rank(a) === B.rank(b);
+          if (!canRun && !canSet) continue;
+          const wc = wildFor(w, su)[0], tr = [a, b, wc];
+          const run = canRun && B.solveRun(tr, 'hi'), set = canSet && B.solveSet(tr);
+          if (!(run && okWild(wc, su, ctx)) && !set) continue;
+          if (!ctx.preferWild) { found = tr; break; }
+          const edge = run && (run.w === 0 || run.w === 2);
+          const weakAce = run && run.lo === 1 && run.w === 1 && B.isJ(wc);
+          const score = (set ? 40 : edge ? 25 : 10) + B.pts(a) + B.pts(b) - (B.isJ(wc) ? 12 : 0) - (weakAce ? 25 : 0);
+          if (score > best) { best = score; found = tr; }
+        }
+        if (!found) break;
+        used.add(found[0]); used.add(found[1]); w = w.filter(x => x !== found[2]); melds.push(found);
+      }
+    }
+    return melds.filter(m => B.solveRun(m, 'hi') || (ctx.allowSet && B.solveSet(m))).sort((a, b) => b.length - a.length);
+  }
+
+  // Rough worth of a hand: what it can put on the table now
+  function handValue(hand, own, allowSet, serW = 0, trump = null) {
+    const plan = planMelds(hand, { allowSet, wBir: true, wPairs: false, trump });
+    const inPlan = new Set(plan.flat());
+    const runs = openRuns(own);
+    let v = 0;
+    for (const m of plan) {
+      const su = runSuit(m);
+      if (serW && runs.some(x => x.s === su && m.some(c => material(x, c)))) { v += m.length * 6; continue; }
+      v += B.sum(m) + (m.length >= 7 ? 80 : m.length >= 5 ? 15 : 0);
+    }
+    for (const c of hand) if (!inPlan.has(c) && !isW(c)) {
+      if (own.some(m => fits(m, c))) v += B.pts(c) + 4;
+      else if (serW && runs.some(m => material(m, c) && gapTo(m, c) <= 3)) v += 5;
+    }
+    return v;
+  }
+
+  // biriba first: only go out once the team has one (or the stock is nearly gone)
+  function desireOut(G, t, P) {
+    if (!P.smartOut) return true;
+    const r = G.r;
+    if (!r.melds[t].some(B.isBiriba)) return r.stock.length <= 4;
+    const close = openRuns(r.melds[t]).some(m => m.c.length >= 10);
+    return !close || r.stock.length <= 12;
+  }
+
+  function choosePile(G, seat, P, rnd) {
+    const r = G.r, t = seat % 2, hand = r.hands[seat], pile = r.pile, own = r.melds[t], allow = setsOK(r, t, seat);
+    if (!pile.length) return false;
+    if (!r.stock.length) return true;
+    const top = pile[pile.length - 1];
+    if (P.pile === 'easy') {
+      const helps = own.some(m => fits(m, top)) || planMelds(hand.concat(top), { allowSet: allow }).flat().includes(top);
+      return helps && rnd() < 0.6;
+    }
+    // a pile card that grows one of our melds, or makes a new meld with the hand, is worth taking
+    const gainNow = handValue(hand.concat(pile), own, allow, 0, r.trump) - handValue(hand, own, allow, 0, r.trump);
+    // future (sertina) value only counts while there is time left to use it, and never alone for a small pile
+    const gain = P.serW && r.stock.length > 8 ? handValue(hand.concat(pile), own, allow, P.serW, r.trump) - handValue(hand, own, allow, P.serW, r.trump) : gainNow;
+    if (gainNow <= 0 && pile.length < 3 && !pile.some(isW)) return false;
+    const wilds = pile.filter(isW).length;
+    const toBiriba = pile.some(c => !isW(c) && own.some(m => m.c.length === 6 && fits(m, c))) || pile.some(c => isW(c) && own.some(m => m.c.length === 6 && m.w < 0 && fits(m, c) && okWild(c, m.s, { trump: r.trump })));
+    const score = gain + wilds * 25 + (toBiriba ? 120 : 0) - P.pileCost * B.sum(pile);
+    return score > P.pileBar;
+  }
+
+  function findAdd(G, seat, P, keepMin, wantOut, forced = false) {
+    const r = G.r, t = seat % 2, hand = r.hands[seat], tctx = { trump: r.trump, forced };
+    if (hand.length - 1 < keepMin) return null;
+    const own = r.melds[t].slice().sort((a, b) => b.c.length - a.c.length);
+    let best = null, high = -Infinity;
+    for (const c of hand) if (!B.isJ(c)) for (const m of own) {
+      if (m.t === 'r' && m.c.length >= 13) continue;
+      if (m.t === 'r' && !isW(c) && !material(m, c)) continue;
+      if (m.t === 's' && (isW(c) || m.r !== B.rank(c))) continue;
+      const all = [...m.c, c], s = m.t === 'r' ? B.solveRun(all, m.w === 0 ? 'lo' : 'hi') : B.solveSet(all);
+      if (!s || (isW(c) && s.c[s.w] === c)) continue;
+      if (P.pile === 'easy') return { c, id: m.id };
+      const delta = (B.bonus(s, r.trump)?.v || 0) - (B.bonus(m, r.trump)?.v || 0);
+      const score = delta + 5 * m.c.length + B.pts(c) + (s.w < 0 ? 12 : 0);
+      if (score > high) { high = score; best = { c, id: m.id }; }
+    }
+    if (best) return best;
+    const birOK = P.wildBir === 'always' || r.stock.length < 30;
+    for (const m of own) for (const c of wildFor(hand.filter(isW), m.t === 'r' ? m.s : -1)) {
+      if (m.w >= 0) continue;
+      const ok = P.wildAddAny || (m.t === 'r' && m.c.length === 6 && birOK) || (hand.length <= 2 && wantOut);
+      if (ok && (m.t !== 'r' || okWild(c, m.s, tctx)) && fits(m, c)) return { c, id: m.id };
+    }
+    return null;
+  }
+
+  function bridgeAdd(G, seat, P, keepMin, wantOut, forced = false) {
+    const r = G.r, t = seat % 2, hand = r.hands[seat], ws = hand.filter(isW), tctx = { trump: r.trump, forced };
+    if (!ws.length) return null;
+    const late = r.stock.length < 20;
+    for (const m of openRuns(r.melds[t]).sort((a, b) => b.c.length - a.c.length)) {
+      if (m.w >= 0) continue;
+      const nat = hand.filter(c => material(m, c)).sort((a, b) => gapTo(m, a) - gapTo(m, b));
+      for (const w of wildFor(ws, m.s)) {
+        if (!okWild(w, m.s, tctx)) continue;
+        const add = [w];
+        for (const c of nat) if (!add.some(d => !isW(d) && B.rank(d) === B.rank(c)) && B.solveRun([...m.c, ...add, c], 'hi') && m.c.length + add.length < 13) add.push(c);
+        const n = add.length - 1, len = m.c.length + add.length;
+        if (!n || hand.length - add.length < keepMin) continue;
+        const ok = P.wildAddAny || (len >= 7 && m.c.length < 7) || (late && n >= 2) || (wantOut && hand.length - add.length <= 1);
+        if (ok) return { cards: add, id: m.id };
+      }
+    }
+    return null;
+  }
+
+  function discardOrder(G, seat, P, rnd) {
+    const r = G.r, t = seat % 2, hand = r.hands[seat], opp = r.melds[1 - t], own = r.melds[t];
+    const oppSets = r.pk[1 - t] && r.pkPlayed[1 - t];
+    const pileNat = r.pile.filter(c => !isW(c));
+    const sc = new Map();
+    for (const c of hand) {
+      if (isW(c)) { sc.set(c, B.isJ(c) ? 1e6 : 5e5); continue; }
+      let k = 0;
+      for (const d of hand) if (d !== c && !isW(d)) {
+        if (B.suit(d) === B.suit(c)) {
+          const dist = Math.min(...posOf(c).flatMap(p => posOf(d).map(q => Math.abs(p - q))));
+          k += dist === 0 ? 2 : dist === 1 ? 12 : dist === 2 ? 6 : 0;
+        }
+        if (B.rank(d) === B.rank(c)) k += r.pk[t] ? 8 : 3;
+      }
+      if (own.some(m => fits(m, c))) k += 40;
+      // sertina material: a card our own run can still use (more if it is close to the run, and for the trump suit)
+      for (const m of openRuns(own)) if (material(m, c)) { k += P.serW * (gapTo(m, c) <= 3 ? 1.5 : 1) * (m.s === r.trump ? 1.3 : 1); break; }
+      if (P.guard) {
+        // plays straight onto their melds: avoid, and never hand them a sertina
+        const hit = opp.filter(m => fits(m, c));
+        if (hit.some(m => m.t === 'r' && m.c.length === 12)) k += 2e6;
+        else if (hit.length) k += 2e5;
+        // sits next to a card already on the pile (helps whoever takes it)
+        const near = pileNat.some(d => B.suit(d) === B.suit(c) && Math.min(...posOf(c).flatMap(p => posOf(d).map(q => Math.abs(p - q)))) <= 2)
+          || (oppSets && pileNat.some(d => B.rank(d) === B.rank(c)));
+        if (near) k += P.near;
+      }
+      sc.set(c, k - B.pts(c) * P.ptsW + rnd() * P.noise);
+    }
+    return hand.slice().sort((a, b) => sc.get(a) - sc.get(b));
+  }
+
+  function lastTake(G, seat, P, rnd) {
+    if (P.pile === 'easy') return rnd() < 0.5;
+    const r = G.r, t = seat % 2, hand = r.hands[seat].concat(r.pile);
+    const plan = planMelds(hand, { allowSet: true, wBir: true, wPairs: true });
+    const melded = new Set(plan.flat());
+    for (const c of hand) if (!melded.has(c) && r.melds[t].some(m => fits(m, c))) melded.add(c);
+    const put = B.sum([...melded]), left = B.sum(hand) - put;
+    return put - left > -B.sum(r.hands[seat]);
+  }
+
+  // Plays one whole turn. Returns every intermediate state (for animation); the last one is the result.
+  function turn(G0, seat, level, rnd = Math.random, onAction) {
+    const P = LV[level] || LV.medium, t = seat % 2;
+    let G = G0;
+    const steps = [];
+    const tryA = a => { const x = B.apply(G, seat, a); if (x.err) return false; G = x.G; steps.push(G); onAction?.(a); return true; };
+    const live = () => G.status === 'playing' && G.r.turn === seat;
+    const choosePacket = () => {
+      if (!live() || G.r.phase !== 'packet') return false;
+      const choices = B.availablePackets(G.r);
+      if (!choices.length) return false;
+      return tryA({ k: 'choosePacket', packet: choices[Math.min(choices.length - 1, Math.floor(rnd() * choices.length))] });
+    };
+
+    function play() {
+      for (let g = 0; g < 60 && live(); g++) {
+        if (G.r.phase === 'packet' && choosePacket()) continue;
+        if (G.r.phase !== 'play') break;
+        const r = G.r, hand = r.hands[seat], own = r.melds[t], allow = setsOK(r, t, seat);
+        const wantOut = desireOut(G, t, P);
+        const keepMin = r.pk[t] && !wantOut ? 2 : 0;
+        const needNow = r.need[t] && r.startMelds === 0 && !own.length ? r.need[t] : 0;
+        const forced = forcedWild(G, t, P, needNow, wantOut);
+        const closing = hand.length <= 4 && (!r.pk[t] || (wantOut && B.canGoOut(r, t)));
+        const threatened = B.canGoOut(r, 1 - t) && [1 - t, 3 - t].some(s => r.hands[s].length <= 2);
+        const urgent = r.last || r.stock.length <= (P.hard ? 7 : 10) || threatened;
+        const ctx = {
+          trump: r.trump, forced,
+          allowSet: allow,
+          wBir: P.wildBir === 'always' || r.stock.length < 30,
+          wPairs: P.pile === 'easy' || closing || urgent,
+          preferWild: P.pile !== 'easy',
+        };
+        if (own.length && !needNow && rnd() >= P.addSkip) {
+          const add = findAdd(G, seat, P, keepMin, wantOut, forced);
+          if (add && tryA({ k: 'meld', cards: [add.c], to: add.id })) continue;
+          const br = add ? null : bridgeAdd(G, seat, P, keepMin, wantOut, forced);
+          if (br && tryA({ k: 'meld', cards: br.cards, to: br.id })) continue;
+        }
+        let plan = planMelds(hand, ctx);
+        if (needNow && plan.reduce((a, m) => a + B.sum(m), 0) < needNow) plan = planMelds(hand, { ...ctx, wBir: true, wPairs: true });
+        let chosen = [], left = hand.length;
+        const runs = openRuns(own).slice(), dump = r.stock.length <= 4;
+        for (const m of plan) {
+          const su = runSuit(m);
+          // a second run of the same suit splits the cards the sertina needs: hold it in hand instead
+          // (a run of second-deck duplicates of cards already in our run is fine — the run cannot use them)
+          const splits = su >= 0 && runs.some(x => x.s === su && m.some(c => material(x, c)));
+          if (splits && !needNow && !dump && !(wantOut && left - m.length <= 1)) continue;
+          if (left - m.length >= keepMin) { chosen.push(m); left -= m.length; if (su >= 0) runs.push({ s: su, c: m }); }
+        }
+        if (needNow && chosen.reduce((a, m) => a + B.sum(m), 0) < needNow) chosen = [];
+        if (P.pile === 'easy') chosen = chosen.slice(0, 1);
+        let did = false;
+        for (const m of chosen) if (live() && G.r.phase === 'play' && G.r.hands[seat].length - m.length >= keepMin && m.every(c => G.r.hands[seat].includes(c)) && tryA({ k: 'meld', cards: m })) did = true;
+        if (did) continue;
+        break;
+      }
+    }
+
+    choosePacket();
+    if (!live()) return steps;
+    if (G.r.phase === 'draw') {
+      if (G.r.last) {
+        if (G.r.pile.length && lastTake(G, seat, P, rnd)) { tryA({ k: 'draw', src: 'pile' }); play(); }
+        if (live() && !tryA({ k: 'endLast' })) { tryA({ k: 'undo' }); tryA({ k: 'endLast' }); }
+        return steps;
+      }
+      const pile = choosePile(G, seat, P, rnd);
+      if (!tryA({ k: 'draw', src: pile ? 'pile' : 'stock' })) tryA({ k: 'draw', src: pile ? 'stock' : 'pile' });
+    }
+    if (!live()) return steps;
+    play();
+    if (!live()) return steps;
+    if (G.r.last) { if (!tryA({ k: 'endLast' })) { tryA({ k: 'undo' }); tryA({ k: 'endLast' }); } return steps; }
+    for (const c of discardOrder(G, seat, P, rnd)) if (tryA({ k: 'discard', card: c })) { choosePacket(); return steps; }
+    if (tryA({ k: 'undo' })) for (const c of discardOrder(G, seat, P, rnd)) if (tryA({ k: 'discard', card: c })) { choosePacket(); return steps; }
+    return steps;
+  }
+
+  // cards in the order a careful player would throw them (used when a player's time runs out)
+  const throwOrder = (G, seat) => discardOrder(G, seat, LV.medium, () => 0.5);
+  return { turn, rng, NAMES, LEVELS: Object.keys(LV), planMelds, throwOrder };
+})();
+if (typeof module !== 'undefined') module.exports = AI;
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const toWest = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+const clone = o => JSON.parse(JSON.stringify(o));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const RELEASE = 'v9 Preview';
+const LOCAL_SAVE = 'biriba.local.v9';
+const TAB = Math.random().toString(36).slice(2, 8);
+const SUITORD = [0, 1, 3, 2];
+const LVN = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' };
+
+const S = {
+  mode: 'home', ready: false, db: null, user: null, room: null, nroom: null, ref: null, unsub: null,
+  me: { id: ls.get('biriba.id') || ('p' + Math.random().toString(36).slice(2, 12)), name: ls.get('biriba.name') || '' },
+  G: null, code: '', codeIn: '', seat: -1, sel: new Set(), sortBy: ls.get('biriba.sort') || 'suit',
+  busy: false, note: '', loading: false, missing: false, cover: false, shown: -1, online: new Set(), canWrite: null,
+  sheet: null, ai: false, level: ls.get('biriba.level') || 'medium', botMoving: false, botFor: -1, botFails: 0,
+  teamDraft: ['', ''], playerDraft: ['', '', '', ''],
+  fresh: new Set(), prevHand: null, handKey: '', hideOv: false,
+  timer: +ls.get('biriba.timer') || 60, mark: null, markAt: 0,
+};
+ls.set('biriba.id', S.me.id);
+
+/* ---------- helpers ---------- */
+let toastT;
+function toast(m, ok) {
+  const t = $('#toast'); t.textContent = m; t.className = 'toast' + (ok ? ' ok' : ''); t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ok ? 2200 : 4200);
+}
+// a move the rules do not allow simply does not happen: the hand gives a little shake
+function nope(reason) {
+  if (reason) toast(reason);
+  const h = $('.hand2'); if (!h) return;
+  h.classList.remove('shake'); void h.offsetWidth; h.classList.add('shake');
+  try { navigator.vibrate && navigator.vibrate(40); } catch {}
+}
+function viewSeat() {
+  if (!S.G || !S.G.r) return -1;
+  if (S.mode === 'local' && !S.ai) return S.G.status === 'playing' ? S.G.r.turn : -1;
+  return S.seat;
+}
+const nameOf = s => (S.G && S.G.seats[s] ? S.G.seats[s].name : 'لاعب ' + AR(s + 1));
+const defaultTeamName = t => 'فريق ' + AR(t + 1);
+const cleanTeamName = v => typeof v === 'string' ? Array.from(v.trim()).slice(0, 24).join('').trim() : '';
+const tName = t => cleanTeamName(S.G?.teamNames?.[t]) || defaultTeamName(t);
+function card(c, cls = '') {
+  if (B.isJ(c)) return jokerCard(c, cls);
+  const s = B.suit(c), red = s === 1 || s === 2;
+  return `<div class="cd ${red ? 'rd' : ''} ${cls}" data-c="${c}"><b${B.rank(c) === 10 ? ' class="t"' : ''}>${B.RN[B.rank(c)]}</b><i>${B.SY[s]}</i><span class="big">${B.SY[s]}</span></div>`;
+}
+const back = () => '<div class="cd back"></div>';
+function jester(red) {
+  const a = red ? '#c41230' : '#1d1d1f', b = red ? '#e2a400' : '#7a7a7a', g = red ? '#1d7a46' : '#3a3a3a';
+  return `<svg class="jart" viewBox="0 0 40 52" aria-hidden="true"><path d="M10 22Q4 14 1 5Q10 8 16 18Z" fill="${a}"/><path d="M14 20Q17 8 20 1Q23 8 26 20Z" fill="${b}"/><path d="M30 22Q36 14 39 5Q30 8 24 18Z" fill="${g}"/><rect x="9" y="18" width="22" height="5" rx="2" fill="${a}"/><circle cx="1.8" cy="5" r="2.2" fill="#e2a400"/><circle cx="20" cy="2" r="2.2" fill="#e2a400"/><circle cx="38.2" cy="5" r="2.2" fill="#e2a400"/><circle cx="20" cy="29.5" r="7.2" fill="#f6dcc0"/><circle cx="17.4" cy="28.6" r=".95" fill="#1d1d1f"/><circle cx="22.6" cy="28.6" r=".95" fill="#1d1d1f"/><path d="M16.6 31.6Q20 34.6 23.4 31.6" stroke="#1d1d1f" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M8 37l3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 2-3v5H8z" fill="#fffdf5" stroke="${a}" stroke-width=".8"/><path d="M10 42h20l4 10H6z" fill="${a}"/><path d="M20 42v10" stroke="${b}" stroke-width="2"/></svg>`;
+}
+const capIcon = red => `<svg class="jh" viewBox="0 0 40 24" aria-hidden="true"><path d="M10 22Q4 14 1 5Q10 8 16 18Z" fill="${red ? '#c41230' : '#1d1d1f'}"/><path d="M14 20Q17 8 20 1Q23 8 26 20Z" fill="${red ? '#e2a400' : '#7a7a7a'}"/><path d="M30 22Q36 14 39 5Q30 8 24 18Z" fill="${red ? '#1d7a46' : '#3a3a3a'}"/><rect x="9" y="18" width="22" height="5" rx="2" fill="${red ? '#c41230' : '#1d1d1f'}"/></svg>`;
+function jokerCard(c, cls) {
+  const red = c % 2 === 1;
+  return `<div class="cd jk ${red ? 'jr' : ''} ${cls}" data-c="${c}"><b class="jw">J<br>O<br>K<br>E<br>R</b>${capIcon(red)}${jester(red)}</div>`;
+}
+const levelPicker = () => `<div class="seg" role="group" aria-label="درجة الصعوبة">${['easy', 'medium', 'hard'].map(l => `<button data-act="lvl" data-l="${l}" aria-pressed="${S.level === l}">${LVN[l]}</button>`).join('')}</div>`;
+const timerPicker = (cur, act = 'tmr') => `<div class="seg" role="group" aria-label="وقت كل دور">${[30, 60, 90].map(n => `<button data-act="${act}" data-n="${n}" aria-pressed="${cur === n}">${AR(n)} ثانية</button>`).join('')}</div>`;
+// the seat whose moves this phone makes right now
+const actSeat = () => (S.mode === 'local' ? (S.ai ? 0 : (S.G && S.G.r ? S.G.r.turn : -1)) : S.seat);
+// seconds left in the current turn (null = no clock: no timer, a computer's turn, or the phone is covered)
+function timeLeft() {
+  const G = S.G, r = G && G.r;
+  if (!G || !G.timer || G.status !== 'playing' || !r || !r.tAt) return null;
+  const x = G.seats[r.turn];
+  if (!x || x.bot || (S.mode === 'local' && !S.ai && S.cover)) return null;
+  return Math.max(0, Math.ceil(G.timer - (Date.now() - r.tAt) / 1000));
+}
+// where the selected cards may go: our melds, our ground (a new meld) or the pile (a discard)
+function targets(sel = [...S.sel]) {
+  const G = S.G, r = G && G.r, seat = actSeat(), out = { melds: new Set(), zone: false, pile: false };
+  if (!r || S.busy || !sel.length || seat < 0 || G.status !== 'playing' || r.turn !== seat || r.phase !== 'play') return out;
+  for (const m of r.melds[seat % 2]) if (!B.apply(G, seat, { k: 'meld', cards: sel, to: m.id }).err) out.melds.add(m.id);
+  if (sel.length >= 3 && !B.apply(G, seat, { k: 'meld', cards: sel }).err) out.zone = true;
+  if (sel.length === 1 && !r.last && !B.apply(G, seat, { k: 'discard', card: sel[0] }).err) out.pile = true;
+  return out;
+}
+// melds laid out in a steady order: trump runs first, then the other suits, sets last
+const MELDSUIT = [0, 1, 3, 2];
+function meldOrder(ms, trump) {
+  const lo = m => Math.min(...m.c.filter(c => !B.isJ(c) && B.rank(c) !== 2).map(c => B.rank(c)), 99);
+  const key = m => m.t === 'r' ? [m.s === trump ? 0 : 1, MELDSUIT.indexOf(m.s), lo(m)] : [2, 0, B.rank(m.c.find(c => !B.isJ(c) && B.rank(c) !== 2) || 0) || 0];
+  return ms.slice().sort((a, b) => { const x = key(a), y = key(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || a.id - b.id; });
+}
+function sortHand(h) {
+  const hi = c => (B.rank(c) === 1 ? 14 : B.rank(c));
+  const key = c => B.isJ(c) ? [9, 99, c] : S.sortBy === 'suit' ? [SUITORD.indexOf(B.suit(c)), hi(c), c] : [hi(c), SUITORD.indexOf(B.suit(c)), c];
+  return h.slice().sort((a, b) => { const x = key(a), y = key(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+}
+const writeErr = e => e?.code === 'stale' ? 'الترابيزة اتحدّثت. راجع الدور وجرّب تاني.'
+  : e?.code === 'busy' ? 'فيه حركة تانية بتتسجل. جرّب بعد لحظة.'
+  : (e && e.code === 'denied') ? 'السيرفر رافض الحركة — راجع إعدادات Firebase (القواعد وتسجيل الدخول المجهول)'
+  : (e && e.code === 'invalid_argument') ? 'مش مسموحلك تلعب على الترابيزة دي — صاحب اللينك لازم يشاركها معاك بصلاحية تعديل'
+  : (e && e.code === 'quota_exceeded') ? 'المساحة خلصت — امسحوا ترابيزات قديمة' : 'الحركة موصلتش، جرّب تاني';
+const portrait = () => innerHeight > innerWidth;
+// The second row starts at 11 cards, balanced for readable ranks.
+function splitHandRows(hand) {
+  if (hand.length <= 10) return [hand];
+  const half = Math.ceil(hand.length / 2);
+  return [hand.slice(0, half), hand.slice(half)];
+}
+const handW = () => Math.round(Math.max(44, Math.min(70, innerHeight * 0.2, innerWidth * (portrait() ? 0.15 : 0.09))));
+
+/* ---------- views ---------- */
+function homeView() {
+  const fan = [['H', 7], ['H', 8], ['H', 9], ['J'], ['H', 11], ['H', 12], ['H', 13]];
+  const fanHTML = fan.map((f, i) => card(f[0] === 'J' ? 104 : 13 + f[1] - 1).replace('class="cd', `style="transform:translateX(-50%) rotate(${(i - 3) * 11}deg)" class="cd`)).join('');
+  const online = S.ready && S.db, hasNet = !!(window.claude && window.claude.use) || !!window.FB_CONFIG;
+  const last = ls.get('biriba.last');
+  let st = '';
+  if (!S.ready && hasNet) st = '<p class="note">بيتصل بالسيرفر…</p>';
+  else if (hasNet && !S.db) st = S.net === 'fbfail' ? '<p class="note">مش قادر أوصل لسيرفر اللعب — اتأكد من النت وافتح اللعبة تاني. اللعب ضد الكمبيوتر شغال من غير نت.</p>' : '<p class="note">اللعب أونلاين مع صحابك محتاج تسجيل دخول في Claude. اللعب ضد الكمبيوتر شغال من غير حساب.</p>';
+  else if (S.canWrite === false) st = '<p class="note">صلاحيتك هنا مشاهدة بس — اطلب من صاحب اللينك صلاحية تعديل عشان تلعب.</p>';
+  return `<div class="wrap">
+  <header class="hero"><div class="fan" aria-hidden="true">${fanHTML}</div>
+    <h1>بريبا</h1><small aria-label="الإصدار">${RELEASE}</small><p>${hasNet ? 'الكوتشينة بقواعدنا — أونلاين مع صحابك، كل واحد من موبايله' : 'الكوتشينة بقواعدنا — ضد الكمبيوتر أو مع صحابك على نفس الموبايل'}</p></header>
+  <section class="start" aria-label="ابدأ">
+    <label for="nm">اسمك على الترابيزة</label>
+    <input id="nm" maxlength="16" placeholder="مثلاً: منصور" value="${esc(S.me.name)}" autocomplete="nickname">
+    <label>وقت كل دور</label>
+    ${timerPicker(S.timer)}
+    <fieldset class="team-setup">
+      <legend>أسامي الفريقين (اختياري)</legend>
+      ${[0,1].map(t => `<div><label for="team${t}">اسم ${defaultTeamName(t)}</label><input id="team${t}" maxlength="24" dir="auto" autocomplete="off" placeholder="${defaultTeamName(t)}" value="${esc(S.teamDraft[t])}"></div>`).join('')}
+    </fieldset>
+    ${hasNet ? `<button class="btn pri" data-act="create" ${online ? '' : 'disabled'}>ترابيزة جديدة</button>
+    <div class="or">أو ادخل ترابيزة صاحبك</div>
+    <div class="row"><input id="cin" inputmode="numeric" maxlength="5" placeholder="رقم الترابيزة" dir="ltr" value="${esc(S.codeIn)}">
+      <button class="btn" data-act="join" ${online ? '' : 'disabled'}>ادخل</button></div>
+    ${last && online ? `<button class="btn" data-act="rejoin">ارجع لترابيزة ${esc(last)}</button>` : ''}
+    ${st}
+    <div class="or">أو العب ضد الكمبيوتر</div>` : '<div class="or">العب ضد الكمبيوتر</div>'}
+    ${levelPicker()}
+    ${localSave() ? '<button class="btn pri" data-act="resumeLocal">كمّل الماتش المحفوظ</button>' : ''}
+    <button class="btn pri" data-act="ai">ابدأ ضد الكمبيوتر</button>
+    <p class="note">إنت وزميلك كمبيوتر، قصاد فريق كمبيوتر.</p>
+    <div class="or">أو</div>
+    <button class="btn" data-act="local">٤ لاعيبة على موبايل واحد بالدور</button>
+    <button class="btn ghost" data-act="help">طريقة اللعب</button>
+  </section></div>`;
+}
+
+function lobbyView() {
+  const G = S.G, me = S.seat, full = G.seats.every(Boolean), host = G.host === S.me.id;
+  const seat = i => {
+    const x = G.seats[i], t = i % 2;
+    if (!x) return `<button class="seat s${i} t${t} empty" data-act="sit" data-s="${i}" ${S.busy ? 'disabled' : ''}>اقعد هنا<small>${esc(tName(t))}</small></button>`;
+    if (x.bot) return `<div class="seat s${i} t${t}"><span>${esc(x.name)}<small>${LVN[x.bot]} · ${esc(tName(t))}</small>${host ? `<button class="kick" data-act="kick" data-s="${i}" ${S.busy ? 'disabled' : ''}>شيله</button>` : ''}</span></div>`;
+    return `<div class="seat s${i} t${t} ${i === me ? 'me' : ''}"><span>${S.online.has(x.id) ? '<i class="dot"></i>' : ''}${esc(x.name)}${i === me ? ' (إنت)' : ''}<small>${esc(tName(t))}</small></span></div>`;
+  };
+  return `<div class="top"><div class="wrap"><h2 style="font-size:22px;color:var(--gold);flex:1">بريبا</h2><button class="x" data-act="exit">خروج</button></div></div>
+  <div class="wrap lob">
+    <h2 style="font-size:24px">ترابيزة رقم</h2>
+    <div class="code">${esc(G.code)}</div>
+    <div class="row" style="justify-content:center"><button class="btn" data-act="copy">انسخ الرقم</button>${S.net === 'fb' && navigator.share ? '<button class="btn pri" data-act="share">ابعته لصحابك</button>' : ''}</div>
+    <p class="note" style="margin-top:10px">ابعت الرقم لصحابك: يفتحوا اللعبة ويكتبوه في «ادخل ترابيزة صاحبك».</p>
+    <div class="tbl"><div class="oval">بريبا</div>${[0, 1, 2, 3].map(seat).join('')}</div>
+    <p class="note">اللي قاعدين قصاد بعض فريق واحد.</p>
+    ${host ? `<div class="hostbots"><p class="note">وقت كل دور:</p>${timerPicker(G.timer || 60, 'gtmr')}</div>` : `<p class="note">وقت كل دور: ${AR(G.timer || 60)} ثانية</p>`}
+    ${host && !full ? `<div class="hostbots"><p class="note">ناقصكم لاعيبة؟ حط كمبيوتر في مكان فاضي:</p>${levelPicker()}<button class="btn" data-act="addBot" ${S.busy ? 'disabled' : ''}>حط كمبيوتر ${LVN[S.level]}</button></div>` : ''}
+    ${me >= 0 ? `<div class="acts">${host ? `<button class="btn pri" data-act="start" ${full && !S.busy ? '' : 'disabled'}>${full ? 'يلا نبدأ' : 'مستنيين ' + AR(4 - G.seats.filter(Boolean).length) + ' كمان'}</button>` : `<p class="note">${full ? 'مستنيين صاحب الترابيزة يبدأ' : 'مستنيين الباقيين يقعدوا'}</p>`}
+      <button class="btn" data-act="stand" ${S.busy ? 'disabled' : ''}>قوم من مكانك</button></div>` : '<p class="note">اختار مكان فاضي عشان تقعد.</p>'}
+  </div>`;
+}
+
+function chip(s, showEveryCount = false) {
+  const G = S.G, r = G.r, x = G.seats[s] || {}, t = s % 2;
+  const turn = G.status === 'playing' && r.turn === s, pk = r.pkHolder[t] === s;
+  const online = S.mode === 'online' && !x.bot;
+  return `<div class="pc t${t} ${turn ? 'turn' : ''} ${pk ? 'pk' : ''}" title="${pk ? 'معاه الباكييه' : ''}">
+    <div class="av">${esc(x.bot ? String(nameOf(s)).trim().slice(-1) : String(nameOf(s)).trim().charAt(0).toUpperCase() || '?')}${online ? `<i class="dot ${S.online.has(x.id) ? '' : 'off'}"></i>` : ''}</div>
+    <div class="pn"><bdi title="${esc(nameOf(s))}"><b>${esc(x.bot ? 'كمبيوتر' : nameOf(s))}</b></bdi>${x.bot ? (turn ? '<span class="think">بيفكر<i>.</i><i>.</i><i>.</i></span>' : `<span>${LVN[x.bot]}</span>`) : ''}</div>
+    ${!showEveryCount && turn && !x.bot && timeLeft() != null ? `<i class="tmr cl">${AR(timeLeft())}</i>` : `<i class="n" title="عدد الكروت في الإيد" aria-label="${AR(r.hands[s].length)} كارت في الإيد">${AR(r.hands[s].length)}</i>`}</div>`;
+}
+
+function meldHTML(m, mine, canPlay, tg) {
+  const n = m.c.length, bir = B.isBiriba(m), ser = m.t === 'r' && n >= 13, tr = m.t === 'r' && m.s === S.G.r.trump;
+  const tgt = mine && canPlay && tg && tg.melds.has(m.id), off = mine && canPlay && S.sel.size > 0 && !tgt;
+  const endWild = m.t === 'r' && m.w >= 0 && (m.w === 0 || m.w === n - 1);
+  const flip = mine && canPlay && !ser && endWild ? `<button class="fl" data-act="flip" data-id="${m.id}" aria-label="نقّل الجوكر للطرف التاني">⇄</button>` : '';
+  // runs stand high to low: ace/king at the top of the column, down to the lowest card at the bottom
+  const cells = m.c.map((c, i) => card(c, 'm' + (i === m.w ? ' w' : '')));
+  if (m.t === 'r') cells.reverse();
+  const pureBiriba = bir && !ser && m.w < 0;
+  const badge = `<span class="bd ${bir ? 'gold' : ''}${pureBiriba ? ' pure' : ''}">${pureBiriba ? 'بريبا بيور' : bir ? (ser ? 'سيرتينا' : 'بيريبا') : AR(n)}${ser && m.w < 0 ? ' ✓' : ''}${tr ? ' ' + B.SY[m.s] : ''}</span>`;
+  return `<div class="ml ${bir ? 'bir' : ''} ${tgt ? 'tgt' : ''} ${off ? 'off' : ''}" data-id="${m.id}" ${tgt ? 'data-act="add" role="button" tabindex="0" aria-label="زوّد الكروت اللي اخترتها هنا"' : off ? 'data-act="nope"' : ''}>${pureBiriba ? badge : ''}${cells.join('')}${pureBiriba ? '' : badge}${flip}</div>`;
+}
+
+function gameView() {
+  const G = S.G, r = G.r, vs = viewSeat(), base = vs >= 0 ? vs : (S.seat >= 0 ? S.seat : 0), myT = base % 2;
+  const myTurn = vs >= 0 && G.status === 'playing' && r.turn === vs;
+  const canPlay = myTurn && r.phase === 'play' && !S.busy;
+  const canDraw = myTurn && r.phase === 'draw' && !S.busy;
+  const local = S.mode === 'local';
+  const showHand = vs >= 0 && G.status === 'playing' && !(local && !S.ai && S.cover);
+  const right = (base + 1) % 4, partner = (base + 2) % 4, left = (base + 3) % 4;
+  const sel = [...S.sel], tr = r.trump, tg = canPlay ? targets() : null, tl = timeLeft();
+  let h = `<div class="g ${showHand ? '' : 'nohand'}">
+  <header class="gbar">
+    <button class="ib" data-act="menu" aria-label="القايمة">☰</button>
+    ${[0,1].map(t => `<span class="sp t${t}"><bdi class="team-caption" title="${esc(tName(t))}">${esc(tName(t))}</bdi><b>${AR(G.scores[t])}</b></span>`).join('')}
+    <span class="trc ${tr === 1 || tr === 2 ? 'rd' : ''}" title="${tr < 0 ? 'من غير قاطوع الجولة دي' : 'القاطوع'}" aria-label="${tr < 0 ? 'من غير قاطوع' : 'القاطوع'}">${B.trumpSym(tr)}</span>
+    <span class="flex"></span>
+    ${S.hideOv && G.status !== 'playing' ? '<button class="ib gold" data-act="undismiss">النتيجة</button>' : ''}
+    ${showHand ? '<button class="ib" data-act="sort" aria-label="رتّب الورق">⇅</button>' : ''}
+  </header>
+  <div class="players${local && !S.ai ? ' four' : ''}" aria-label="اللاعبين">${local && !S.ai ? [0,1,2,3].map(s => chip(s, true)).join('') : chip(right) + chip(partner) + chip(left)}</div>`;
+  const zone = t => {
+    const ms = r.melds[t], mine = vs >= 0 && t === myT;
+    const need = r.need[t] && !ms.length ? `<em class="bg">الفتح ${AR(r.need[t])}</em>` : '';
+    const nb = (G.noBir || [0, 0])[t], warn = nb && !ms.some(B.isBiriba) ? `<em class="bg warn" title="جولات من غير بيريبا">⚠ ${AR(nb)}/٣</em>` : '';
+    const zt = mine && tg && tg.zone;
+    return `<section class="zone t${t} ${mine ? 'mine' : ''} ${zt ? 'tgt' : ''} ${t === myT ? 'zus' : 'zthem'}" aria-label="أرض ${esc(tName(t))}" ${zt ? 'data-act="newMeld"' : ''}>
+      <div class="zl"><bdi class="team-caption" title="${esc(tName(t))}"><b>${esc(tName(t))}</b></bdi><span class="pts">${AR(B.liveScore(r, t))}</span>${need}${warn}</div>
+      ${zt ? '<span class="zhint">دوس هنا عشان تنزّل الفتحة</span>' : ''}
+      <div class="melds">${ms.length ? meldOrder(ms, r.trump).map(m => meldHTML(m, mine, canPlay, tg)).join('') : '<p class="empty">لسه مفيش فتحات</p>'}</div></section>`;
+  };
+  h += zone(1 - myT) + zone(myT);
+  let pills = '';
+  if (myTurn) pills += `<em class="yt ${tl != null && tl <= 10 ? 'low' : ''}">دورك${tl != null ? ` <b class="tmr">${AR(tl)}</b>` : ''}</em>`;
+  if (canPlay && tg && tg.zone) pills += '<button class="pill pri" data-act="newMeld">نزّل</button>';
+  if (myTurn && r.last) pills += '<button class="pill" data-act="endLast">اقفل الجولة</button>';
+  h += `<div class="mid2">
+    <button class="stk2 ${canDraw && !r.last && r.stock.length ? 'can' : ''} ${S.mark === 'stock' && canDraw ? 'mk' : ''}" data-act="stock" aria-label="الكومة: ${AR(r.stock.length)} — دوسة تعلّم ودوسة تسحب">${r.stock.length ? back() : '<div class="cd ghost"></div>'}<span>${S.mark === 'stock' && canDraw ? 'دوس تاني' : AR(r.stock.length)}</span></button>
+    <button class="pile2 ${canDraw && r.pile.length ? 'can' : ''} ${tg && tg.pile ? 'tgt' : ''}" data-act="pile" aria-label="الأرض: ${AR(r.pile.length)} — دوسة تفتحها ودوسة تاخدها">${tg && tg.pile ? '<span class="phint">ارمي هنا</span>' : ''}${r.pile.length ? r.pile.map(c => card(c, 'p')).join('') : '<span class="empty">الأرض</span>'}</button>
+    <div class="pills">${pills}</div></div>`;
+  if (showHand) {
+    const rows = splitHandRows(sortHand(r.hands[vs]));
+    const cardH = c => card(c, 'h' + (S.sel.has(c) ? ' sel' : '') + (S.fresh.has(c) ? ' new' : '')).replace('<div ', `<div role="button" tabindex="0" aria-pressed="${S.sel.has(c)}" aria-label="${B.label(c)}" `);
+    h += `<footer class="handbar ${myTurn ? 'mine' : ''} ${r.pkHolder[myT] === vs ? 'pk' : ''}" style="--rows:${rows.length}"><div class="hand2" role="group" aria-label="ورقك">${rows.map(row => `<div class="hrow">${row.map(cardH).join('')}</div>`).join('')}</div></footer>`;
+  } else h += `<footer class="handbar"><div class="spec">${S.mode === 'online' && S.seat < 0 ? 'إنت بتتفرج — الأماكن كلها محجوزة' : ''}</div></footer>`;
+  h += '</div>';
+  if (S.sheet) h += sheetView(myT);
+  else if (G.status === 'roundEnd' || G.status === 'over') h += resultView();
+  else if (local && !S.ai && S.cover) h += `<div class="ov"><div class="sheet" style="text-align:center"><h2>دور ${esc(nameOf(r.turn))}</h2>
+    <p>سلّم الموبايل لـ${esc(nameOf(r.turn))} من غير ما حد يبص على الورق.</p><button class="btn pri" data-act="reveal">أنا جاهز — ورّيني ورقي</button></div></div>`;
+  return h;
+}
+
+function sheetView() {
+  const G = S.G;
+  if (S.sheet === 'pile') {
+    const r = G.r, seat = actSeat(), can = G.status === 'playing' && r.turn === seat && r.phase === 'draw' && !S.busy && r.pile.length > 0;
+    return `<div class="ov" data-act="closeSheet"><div class="sheet pilev"><h2>الأرض <small>${AR(r.pile.length)} كارت</small></h2>
+      <div class="pv ${can ? 'can' : ''}" ${can ? 'data-act="takePile" role="button" aria-label="خد الأرض كلها"' : ''}>${r.pile.length ? r.pile.map(c => card(c, 'v')).join('') : '<p class="note">الأرض فاضية</p>'}</div>
+      ${can ? '<p class="note">دوس على الورق أو على الزرار عشان تاخد الأرض كلها.</p>' : ''}
+      <div class="row">${can ? '<button class="btn pri" data-act="takePile">خد الأرض كلها</button>' : ''}<button class="btn" data-act="closeSheet">اقفل</button></div></div></div>`;
+  }
+  if (S.sheet === 'help') return `<div class="ov" data-act="closeSheet"><div class="sheet">${helpHTML()}<button class="btn" style="width:100%;margin-top:14px" data-act="closeSheet">اقفل</button></div></div>`;
+  if (S.sheet === 'score') {
+    const live = G.r && G.status === 'playing' ? `<tr class="live"><td>دلوقتي (على الترابيزة)</td><td class="num">${AR(B.liveScore(G.r, 0))}</td><td class="num">${AR(B.liveScore(G.r, 1))}</td></tr>` : '';
+    return `<div class="ov" data-act="closeSheet"><div class="sheet"><h2>ورقة النتايج</h2><table class="htab"><tr><th>الجولة</th><th class="t0"><bdi>${esc(tName(0))}</bdi></th><th class="t1"><bdi>${esc(tName(1))}</bdi></th></tr>
+      ${G.hist.map(x => `<tr><td>${AR(x.n)}</td><td class="num ${x.d[0] < 0 ? 'neg' : ''}">${AR(x.d[0])}</td><td class="num ${x.d[1] < 0 ? 'neg' : ''}">${AR(x.d[1])}</td></tr>`).join('')}${live}
+      <tr><th>المجموع</th><th class="num t0">${AR(G.scores[0])}</th><th class="num t1">${AR(G.scores[1])}</th></tr></table>
+      <p class="note" style="margin-top:8px">«دلوقتي» هي نقط كل فريق على الترابيزة في الجولة دي، من غير خصم الورق اللي في الإيد.</p>
+      <button class="btn" style="width:100%;margin-top:10px" data-act="closeSheet">ارجع للترابيزة</button></div></div>`;
+  }
+  return `<div class="ov" data-act="closeSheet"><div class="sheet"><h2>القايمة</h2><div class="menu">
+    <button class="btn" data-act="score">ورقة النتايج</button>
+    <button class="btn" data-act="help">طريقة اللعب</button>
+    ${S.hideOv && G.status !== 'playing' ? '<button class="btn" data-act="undismiss">نتيجة الجولة</button>' : ''}
+    <button class="btn" data-act="exit">${S.mode === 'local' ? 'إنهاء اللعبة' : 'اخرج من الترابيزة'}</button>
+    <button class="btn pri" data-act="closeSheet">ارجع للترابيزة</button></div></div></div>`;
+}
+
+function localSetupView() {
+  const fields = t => [t,t + 2].map(i => {
+    const label = 'اسم لاعب ' + AR(i + 1);
+    const draft = S.playerDraft[i];
+    return `<div><label for="player${i}">${label}</label><input id="player${i}" data-player="${i}" maxlength="16" dir="auto" autocomplete="off" placeholder="${i === 0 && S.me.name ? esc(S.me.name) : 'لاعب ' + AR(i + 1)}" value="${esc(draft)}"></div>`;
+  }).join('');
+  return `<div class="ov" data-act="closeSheet"><div class="sheet player-setup"><h2 tabindex="-1">أسامي اللاعيبة</h2>
+    <p class="note">اللي قاعدين قصاد بعض في نفس الفريق. ممكن تسيب أي اسم فاضي.</p>
+    ${[0,1].map(t => `<fieldset class="team-setup"><legend>${esc(cleanTeamName(S.teamDraft[t]) || defaultTeamName(t))}</legend>${fields(t)}</fieldset>`).join('')}
+    <div class="row"><button class="btn pri" data-act="startHotseat">وزّع الورق</button><button class="btn" data-act="closeSheet">رجوع</button></div>
+    </div></div>`;
+}
+function homeRulesView() {
+  return `<main class="home-rules"><button class="btn back-rules" data-act="closeSheet">رجوع للشاشة الرئيسية</button>
+    ${helpHTML()}
+    <button class="btn back-rules" data-act="closeSheet">رجوع للشاشة الرئيسية</button></main>`;
+}
+
+function helpHTML() {
+  return `<div class="help"><h2>طريقة اللعب</h2>
+  <h3>التوزيع</h3><ul>
+    <li>كوتشينتين و٤ جواكر، يعني ١٠٨ كارت. ٤ لاعيبة في فريقين، وكل اتنين قصاد بعض فريق واحد.</li>
+    <li>كل لاعب بياخد ١١ كارت، وكل فريق ليه باكييه ١١ كارت على جنب، والباقي كومة.</li>
+    <li>أول كارت مقلوب على الأرض شكله هو <b>القاطوع</b>. لو كان جوكر يبقى الجولة من غير قاطوع (☀).</li></ul>
+  <h3>دورك</h3><ul>
+    <li>تسحب من الكومة أو تاخد الأرض كلها، وبعدين تنزّل فتحة أو تزوّد على فتحات فريقك، وتختم برمي كارت.</li>
+    <li>الفتحة ٣ كروت أو أكتر ورا بعض من نفس الشكل. مسموح بجوكر واحد بس في الفتحة، والجوكر يا إما جوكر أو ٢ مش في مكانه.</li>
+    <li>الفتحة من نفس الرقم مسموحة بس بعد ما اللي معاه الباكييه في فريقك يبدأ يلعب بيه.</li>
+    <li>لو نزّلت الكارت اللي الجوكر شايل مكانه، الجوكر بيتنقل لطرف الفتحة.</li>
+    <li>السيرتينا لما تكمل (١٣ كارت من نفس الشكل) بتتقفل لحد آخر الجولة.</li></ul>
+  <h3>الباكييه والكُنكان</h3><ul>
+    <li>لو خلّصت ورقك من غير رمي، بتاخد باكييه فريقك وتكمّل علطول. ولو خلّصته بالرمي، بتلعب بيه الدور الجاي.</li>
+    <li>الكُنكان مسموح بعد ما فريقك يلعب بالباكييه.</li>
+    <li>اللي بيسحب آخر كارت بيكمّل دوره. بعدها الجولة بتخلص، إلا لو فريق اللاعب اللي عليه الدور بعده كان لعب بالباكييه فعلًا: ساعتها له فرصة ياخد الأرض ويقفل من غير رمي. مجرد أخد الباكييه مش كفاية.</li>
+    <li>الفريق اللي عنده من ١٥٠٠ لـ١٩٩٥ أول فتحاته في الجولة لازم مجموعها ٥٠ نقطة، ومن ٢٠٠٠ لـ٢٤٩٥ لازم ٧٠، ومن ٢٥٠٠ لـ٢٩٩٥ لازم ٩٠.</li></ul>
+  <h3>الحساب</h3><ul>
+    <li>من ٣ لـ٧: ٥ نقط · من ٨ للشايب والـ٢: ١٠ · الآس: ١٥ · الجوكر: ٢٥.</li>
+    <li>البيريبا (٧ كروت أو أكتر في فتحة): ١٠٠، و+١٠٠ لو نضيفة، و+١٠٠ لو قاطوع. البيريبا من نفس الرقم لو آسات ليها +١٠٠ زيادة.</li>
+    <li>السيرتينا (١٣ كارت): ٥٠٠، و+٢٥٠ لو نضيفة، و+٢٥٠ لو قاطوع.</li>
+    <li>الكُنكان +١٠٠ · ملعبش بالباكييه −١٠٠ · الورق اللي فاضل في الإيد بيتخصم.</li>
+    <li>الفريق اللي معملش ولا بيريبا بياخد −٢٠٠ بس، ولو كمان ملعبش بالباكييه بياخد −٣٠٠.</li>
+    <li>الماتش لـ٣٠٠٠ واللي مجموعه أكبر يكسب. لو اتعادلوا فوق ٣٠٠٠ بيتلعب راوند فاصل والفتح فيه من ٩٠. والفريق اللي ميعملش بيريبا ٣ جولات ورا بعض بيتشال.</li></ul>
+  <h3>التحكم</h3><ul>
+    <li>دوس على كارت أو أكتر عشان تعلّمهم: الأماكن اللي ينفعوا فيها بتنوّر — الفتحة اللي ياخدوها، أو أرض فريقك لو ينفعوا فتحة جديدة، أو الأرض لو كارت واحد ينفع يترمي. دوس على المكان المنوّر عشان تلعب. وتقدر كمان تسحبهم بإيدك.</li>
+    <li>دوس مرتين على كارت في إيدك عشان ترميه علطول.</li>
+    <li>الكومة: أول دوسة بتعلّمها والتانية بتسحب. الأرض: أول دوسة بتفتحها تشوف ورقها كله، ودوسة على الورق المفتوح بتاخدها.</li>
+    <li>لكل دور وقت (٣٠ أو ٦٠ أو ٩٠ ثانية) بيتحدد قبل اللعب. لو الوقت خلص، الدور بيتلعب أوتوماتيك: سحب من الكومة ورمي.</li>
+    <li>⇄ بتنقل الجوكر للطرف التاني · ⇅ بترتّب ورقك · ☰ فيها ورقة النتايج.</li>
+    <li>الكروت الجديدة في إيدك بتنوّر أخضر لحد ما تدوس على أي كارت. والإضاءة الزرقا بتبيّن مين معاه الباكييه في كل فريق.</li></ul></div>`;
+}
+
+/* sizes cards so the whole hand, the whole pile and every meld fit on screen */
+function fitAll() {
+  const g = document.querySelector('.g'); if (!g) return;
+  const handRows = g.querySelectorAll('.hrow');
+  // Keep the extra row from crowding the table on short landscape screens.
+  const hw = !portrait() && handRows.length > 1 ? Math.min(handW(), Math.max(42, Math.min(56, Math.floor(innerHeight * .145)))) : handW();
+  g.style.setProperty('--hw', hw + 'px');
+  handRows.forEach(row => {
+    const n = row.children.length, W = row.clientWidth;
+    row.style.setProperty('--hs', (n > 1 ? Math.min(hw * 0.62, (W - hw) / (n - 1)) : hw).toFixed(1) + 'px');
+  });
+  const pile = g.querySelector('.pile2');
+  if (pile && portrait()) {
+    const n = pile.querySelectorAll('.cd').length, W = pile.clientWidth - 18;
+    const pw = n >= 8 ? 42 : Math.max(40, Math.min(46, Math.floor(W)));
+    let ps = n > 1 ? Math.min(pw * 0.62, (W - pw) / (n - 1)) : pw;
+    const wrap = ps < 15;
+    pile.classList.toggle('wrap', wrap); pile.classList.remove('grid');
+    if (wrap) ps = pw * 0.55;
+    pile.style.setProperty('--pw', pw + 'px'); pile.style.setProperty('--ps', ps.toFixed(1) + 'px');
+  } else if (pile) {
+    // landscape: the pile sits in the middle column, in overlapping rows; biggest cards that still fit
+    const n = pile.querySelectorAll('.cd').length, W = pile.clientWidth - 16, H = pile.clientHeight - 16;
+    let best = null;
+    for (let pw = 50; pw >= 22 && !best; pw -= 2) {
+      const ch = pw * 1.42, step = Math.max(13, pw * 0.5);
+      const k = Math.max(1, Math.floor((W - pw) / step) + 1), rows = Math.max(1, Math.ceil(n / k));
+      const rs = rows > 1 ? Math.min(ch * 0.6, (H - ch) / (rows - 1)) : ch;
+      if (ch <= H && (rows === 1 || rs >= 15)) best = { pw, ps: rows === 1 && n > 1 ? Math.min(pw * 0.62, (W - pw) / (n - 1)) : step, rs };
+    }
+    if (!best) { const pw = 22, k = Math.max(1, Math.floor((W - pw) / 13) + 1), rows = Math.ceil(n / k); best = { pw, ps: 13, rs: rows > 1 ? Math.max(6, (H - pw * 1.42) / (rows - 1)) : pw * 1.42 }; }
+    pile.classList.add('wrap', 'grid');
+    pile.style.setProperty('--pw', best.pw + 'px'); pile.style.setProperty('--ps', best.ps.toFixed(1) + 'px'); pile.style.setProperty('--prs', best.rs.toFixed(1) + 'px');
+  }
+  g.querySelectorAll('.melds').forEach(box => {
+    const strips = [...box.querySelectorAll('.ml')];
+    if (!strips.length) return;
+    if (portrait()) {
+      // Ranks and suits sit side by side in the exposed top edge of each card.
+      // Keep the entire sequence in one vertical stack; the table itself scrolls.
+      const mw = Math.min(60, Math.max(43, Math.round(box.clientWidth * 0.144)));
+      const font = Math.max(14, Math.round(mw * 0.30));
+      box.style.setProperty('--mw', mw + 'px');
+      box.style.setProperty('--mf', font + 'px');
+      box.style.setProperty('--mv', Math.max(17, font + 5) + 'px');
+      return;
+    }
+    const counts = strips.map(x => x.querySelectorAll('.cd').length);
+    const W = box.clientWidth - 2, H = box.clientHeight - 13;
+    // biggest cards that fit; a long meld only folds into short columns when the cards would get small
+    const search = fold => {
+      for (let mw = 60; mw >= 22; mw--) {
+        const ch = mw * 1.42, mv = Math.max(13, Math.round(mw * 0.4));
+        for (const rowsN of [1, 2]) {
+          const rowH = (H - (rowsN - 1) * 16) / rowsN;
+          const per = Math.floor((rowH - 22 - ch) / mv) + 1;
+          if (per < 3 || (!fold && per < Math.max(...counts))) continue;
+        let rows = 1, x = 0, ok = true;
+        for (const n of counts) {
+          const w = Math.ceil(n / per) * (mw + 3) - 3 + 12;
+          if (w > W) { ok = false; break; }
+          if (x && x + w > W) { rows++; x = 0; }
+          x += w + 8;
+        }
+          if (ok && rows <= rowsN) return { mw, mv, per };
+        }
+      }
+      return null;
+    };
+    const flat = search(false), folded = flat && flat.mw >= 30 ? null : search(true);
+    const best = (folded && (!flat || folded.mw > flat.mw) ? folded : flat) || { mw: 22, mv: 13, per: 99 };
+    box.style.setProperty('--mw', best.mw + 'px'); box.style.setProperty('--mv', best.mv + 'px'); box.style.setProperty('--mf', Math.max(10, Math.round(best.mw * 0.3)) + 'px');
+    // a long meld stands in two or three short columns side by side
+    strips.forEach(st => {
+      const cards = [...st.querySelectorAll(':scope > .cd')];
+      if (cards.length <= best.per) return;
+      const wrap = document.createElement('div'); wrap.className = 'subs';
+      const k = Math.ceil(cards.length / best.per), size = Math.ceil(cards.length / k);
+      for (let i = 0; i < cards.length; i += size) {
+        const col = document.createElement('div'); col.className = 'sub';
+        cards.slice(i, i + size).forEach(c => col.appendChild(c));
+        wrap.appendChild(col);
+      }
+      st.insertBefore(wrap, st.firstChild);
+    });
+  });
+}
+
+function resultView() {
+  const G = S.G, res = G.r.res, over = G.status === 'over';
+  const out = res.out >= 0 ? `${tName(res.out)} قفلوا كُنكان` : 'الكومة خلصت';
+  const col = t => `<div class="tm t${t}"><h3><bdi>${esc(tName(t))}</bdi></h3><ul>${res.teams[t].items.map(i => `<li><span>${esc(i[0])}</span><span class="num ${i[1] < 0 ? 'neg' : ''}">${i[1] > 0 ? '+' : ''}${AR(i[1])}</span></li>`).join('')}</ul>
+    <div class="tot"><span>الجولة</span><span class="num">${AR(res.teams[t].total)}</span></div><div class="tot" style="font-size:15px;color:var(--dim)"><span>المجموع</span><span class="num">${AR(G.scores[t])}</span></div></div>`;
+  let title = `جولة ${AR(G.r.n)} — ${out}`, sub = '';
+  if (over) {
+    const w = G.winner >= 0 ? G.winner : (G.scores[0] > G.scores[1] ? 0 : 1);
+    title = `${tName(w)} كسب الماتش!`;
+    sub = G.why === 'dq' ? `${tName(1 - w)} اتشال — ٣ جولات ورا بعض من غير بيريبا` : G.why === 'dq2' ? 'الفريقين عدّوا ٣ جولات من غير بيريبا — كسب صاحب المجموع الأكبر' : out + ' في الجولة الأخيرة';
+  } else if (G.extra) { title = 'تعادل!'; sub = 'راوند فاصل — أول فتحات الفريقين لازم مجموعها ٩٠'; }
+  const canGo = S.mode === 'local' || S.seat >= 0;
+  return `<div class="ov"><div class="sheet"><h2>${esc(title)}</h2>${sub ? `<p style="text-align:center">${esc(sub)}</p>` : ''}
+    <div class="res">${col(0)}${col(1)}</div>
+    ${canGo ? `<button class="btn pri" style="width:100%" data-act="${over ? 'rematch' : 'next'}" ${S.busy ? 'disabled' : ''}>${over ? 'ماتش جديد' : G.extra ? 'ابدأ الراوند الفاصل' : 'الجولة الجاية'}</button>` : ''}
+    <button class="btn" style="width:100%;margin-top:8px" data-act="dismiss">بص على الترابيزة</button></div></div>`;
+}
+
+function render() {
+  const ae = document.activeElement, id = ae && ae.id, pos = ae && ae.selectionStart;
+  const dialogAction = ae?.closest('.ov') ? ae.dataset.act : null;
+  const cardFocus = ae && ae.matches('.hand2 .cd') ? ae.dataset.c : null;
+  const gameViewKey = S.G && S.G.r ? JSON.stringify([S.mode, S.G.code, S.G.r.n]) : null;
+  const samePortraitTable = portrait() && gameViewKey && $('.g')?.dataset.meldView === gameViewKey;
+  const meldScroll = samePortraitTable ? [0,1].map(t => {
+    const pane = $(`.zone.t${t} .melds`);
+    return [pane?.scrollLeft || 0, pane?.scrollTop || 0];
+  }) : null;
+  let h;
+  if (S.mode === 'home') h = S.sheet === 'help' ? homeRulesView() : homeView() + (S.sheet === 'localSetup' ? localSetupView() : '');
+  else if (!S.G) h = `<div class="top"><div class="wrap"><h2 style="font-size:22px;color:var(--gold);flex:1">بريبا</h2><button class="x" data-act="exit">رجوع</button></div></div>
+    <div class="wrap lob"><p>${S.missing ? 'مفيش ترابيزة بالرقم ده — اتأكد من الرقم.' : esc(S.note) || 'بيفتح الترابيزة…'}</p></div>`;
+  else if (S.G.status === 'lobby') h = lobbyView();
+  else h = gameView();
+  if (S.hideOv && S.G && S.G.status !== 'playing' && S.G.status !== 'lobby' && !S.sheet) h = h.replace(/<div class="ov">[\s\S]*$/, '');
+  $('#app').innerHTML = h;
+  document.body.classList.toggle('ingame', !!document.querySelector('.g'));
+  fitAll();
+  if (gameViewKey && portrait() && $('.g')) {
+    $('.g').dataset.meldView = gameViewKey;
+    if (meldScroll) meldScroll.forEach(([left,top],t) => { const pane = $(`.zone.t${t} .melds`); if (pane) pane.scrollTo(left,top); });
+  }
+  if (id) { const el = document.getElementById(id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch {} } }
+  if (cardFocus !== null && !S.sheet) {
+    const c = [...document.querySelectorAll('.hand2 .cd')].find(x => x.dataset.c === cardFocus);
+    if (c) c.focus({preventScroll: true});
+  }
+  const ov = document.querySelector('.ov');
+  if (ov) {
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', ov.querySelector('h2')?.textContent || 'خيارات بريبا');
+    for (const sibling of ov.parentElement.children) if (sibling !== ov) sibling.inert = true;
+    const candidates = [...ov.querySelectorAll('button:not([disabled]), a[href], [tabindex="0"]')];
+    const focus = document.activeElement?.matches('input[data-player]') && ov.contains(document.activeElement) ? null : candidates.find(el => dialogAction && el.dataset.act === dialogAction) || ov.querySelector('.player-setup h2') || candidates[0];
+    focus?.focus({preventScroll:true});
+  }
+  const my = S.G && S.G.status === 'playing' && viewSeat() >= 0 && S.G.r.turn === viewSeat() && (S.mode === 'online' || S.ai);
+  document.title = my ? '● دورك — بريبا' : 'بريبا';
+}
+
+/* ---------- state + sync ---------- */
+function onState() {
+  const G = S.G;
+  if (G) {
+    S.seat = S.mode === 'local' ? (S.ai ? 0 : -1) : G.seats.findIndex(x => x && x.id === S.me.id);
+    if (S.mode === 'local' && !S.ai && G.status === 'playing' && G.r.turn !== S.shown) S.cover = true;
+    if (G.status === 'playing') S.hideOv = false;
+    const vs = viewSeat(), hand = G.r && vs >= 0 ? G.r.hands[vs] : [];
+    S.sel = new Set([...S.sel].filter(c => hand.includes(c)));
+    // cards that just arrived in my hand (stock, pile or packet) glow until I tap a card
+    const key = G.r ? G.r.n + ':' + vs : '';
+    if (S.handKey === key && S.prevHand) { for (const c of hand) if (!S.prevHand.includes(c)) S.fresh.add(c); }
+    else S.fresh = new Set();
+    S.fresh = new Set([...S.fresh].filter(c => hand.includes(c)));
+    S.prevHand = hand.slice(); S.handKey = key;
+  }
+  if (S.mode === 'local' && G) saveLocal();
+  render();
+  scheduleBots();
+}
+
+/* ---------- turn clock ---------- */
+// a state that starts a turn (or hands over the packet mid-turn) records when that turn started
+function stampTurn(prev, next) {
+  if (!next || next.status !== 'playing' || !next.r) return next;
+  const p = prev && prev.status === 'playing' ? prev.r : null;
+  if (!p || p.n !== next.r.n || p.turn !== next.r.turn || String(p.pk) !== String(next.r.pk) || !next.r.tAt) next.r.tAt = Date.now();
+  return next;
+}
+// what happens when a player's time is up: draw from the stock and throw the least useful card
+function autoMoves(G0, seat) {
+  let G = G0;
+  const tryA = a => { const x = B.apply(G, seat, a); if (x.err) return false; G = x.G; return true; };
+  const live = () => G.status === 'playing' && G.r.turn === seat;
+  const endLast = () => { if (!tryA({ k: 'endLast' })) { tryA({ k: 'undo' }); tryA({ k: 'endLast' }); } };
+  if (G.r.last) endLast();
+  else {
+    if (G.r.phase === 'draw' && !tryA({ k: 'draw', src: 'stock' })) tryA({ k: 'draw', src: 'pile' });
+    if (live() && G.r.last) endLast();
+    else if (live() && G.r.phase === 'play') {
+      let done = false;
+      for (const c of AI.throwOrder(G, seat)) if (tryA({ k: 'discard', card: c })) { done = true; break; }
+      if (!done && tryA({ k: 'undo' })) for (const c of AI.throwOrder(G, seat)) if (tryA({ k: 'discard', card: c })) break;
+    }
+  }
+  return G === G0 ? null : stampTurn(G0, G);
+}
+// the first online player (other than the one whose turn it is) covers for a phone that went away
+function firstOnline() {
+  const G = S.G, humans = G.seats.map((p, i) => (p && !p.bot && i !== G.r.turn ? i : -1)).filter(i => i >= 0);
+  const on = humans.filter(i => S.online.has(G.seats[i].id));
+  return (on.length ? on : humans)[0] === S.seat;
+}
+let upBusy = null;
+async function timeUp() {
+  const G = S.G;
+  if (!G || upBusy || S.busy || S.botMoving || G.status !== 'playing') return;
+  const {turn: seat, tAt} = G.r, x = G.seats[seat];
+  if (!x || x.bot || !tAt || !G.timer) return;
+  const mine = S.mode === 'local' ? (S.ai ? seat === 0 : !S.cover) : seat === S.seat;
+  const late = (Date.now() - tAt) / 1000 - G.timer;
+  if (late < 0 || (!mine && (S.mode !== 'online' || S.seat < 0 || late < 8 || !firstOnline()))) return;
+  const ref = S.ref, op = {}; upBusy = op;
+  try {
+    const fin = autoMoves(G, seat);
+    if (!fin) return;
+    if (ref) {
+      S.busy = true;
+      await commit(ref, G.v, fin);
+      if (ref !== S.ref) return;
+      adopt(fin); tick();
+    } else S.G = fin;
+    if (mine) { S.sel.clear(); S.sheet = null; S.mark = null; toast('الوقت خلص — الدور اتلعب أوتوماتيك', true); }
+  } catch (e) {
+    await refresh(ref);
+    if (mine && ref === S.ref && e.code !== 'stale') toast(writeErr(e));
+  } finally {
+    if (upBusy === op) upBusy = null;
+    if (ref === S.ref) { S.busy = false; onState(); }
+  }
+}
+function clockTick() {
+  const tl = timeLeft();
+  document.querySelectorAll('.tmr').forEach(e => { const t = tl == null ? '' : AR(tl); if (e.textContent !== t) e.textContent = t; e.classList.toggle('low', tl != null && tl <= 10); });
+  document.querySelectorAll('.yt').forEach(e => e.classList.toggle('low', tl != null && tl <= 10));
+  if (tl === 0) timeUp();
+}
+setInterval(clockTick, 500);
+
+/* ---------- computer players ---------- */
+// a computer takes a person's time: looks at the pile, thinks, then lays its cards down one by one
+function stepDelay(prev, next, last) {
+  const j = (a, b) => a + Math.random() * (b - a);
+  if (prev.r && prev.r.phase === 'draw') return j(1100, 2100) + (prev.r.pile.length >= 4 ? 400 : 0);
+  if (last) return j(800, 1400);
+  return j(700, 1200);
+}
+let botTimer = null, botToken = 0;
+function scheduleBots() {
+  const G = S.G;
+  if (!G || G.status !== 'playing' || S.botMoving) return;
+  const s = G.r.turn, x = G.seats[s];
+  if (!x || !x.bot) { S.botFor = -1; return; }
+  if (S.botFor === G.v) return;
+  S.botFor = G.v; clearTimeout(botTimer);
+  const tok = ++botToken, v0 = G.v;
+  if (S.mode === 'local') {
+    botTimer = setTimeout(async () => {
+      if (tok !== botToken || !S.G || S.G.v !== v0) return;
+      const steps = AI.turn(S.G, s, x.bot);
+      S.botMoving = true;
+      let prev = S.G;
+      for (let i = 0; i < steps.length; i++) {
+        await sleep(stepDelay(prev, steps[i], i === steps.length - 1));
+        if (tok !== botToken) { S.botMoving = false; return; }
+        S.G = stampTurn(prev, steps[i]); prev = S.G; render();
+      }
+      S.botMoving = false; onState();
+    }, 300);
+    return;
+  }
+  if (S.seat < 0) return;
+  const humans = G.seats.map((p, i) => (p && !p.bot ? i : -1)).filter(i => i >= 0);
+  const on = humans.filter(i => S.online.has(G.seats[i].id));
+  const order = on.concat(humans.filter(i => !on.includes(i)));
+  const rank = order.indexOf(S.seat);
+  if (rank < 0) return;
+  const delay = (rank === 0 ? 900 : 7000 + 2500 * rank) + Math.min(S.botFails, 5) * 3000;
+  botTimer = setTimeout(() => { if (tok === botToken && S.G && S.G.v === v0) driveBot(v0); }, delay);
+}
+const onlineError = code => Object.assign(new Error(code), {code});
+function requireActive(ref) { if (!ref || ref !== S.ref) throw onlineError('closed'); }
+function adopt(g) { if (g && (!S.G || g.v >= S.G.v)) S.G = g; }
+async function refresh(ref) {
+  if (!ref || ref !== S.ref) return;
+  try { const snap = await ref.get(); if (ref === S.ref && snap.exists) adopt(clone(snap.data())); } catch {}
+}
+async function lease(ref) {
+  const holder = S.me.id + '-' + TAB;
+  for (let i = 0; i < 6; i++) {
+    requireActive(ref);
+    const l = await ref.acquire({holder, ttlMs: 5000});
+    requireActive(ref);
+    if (l && l.acquired) return;
+    await sleep(320 + Math.random() * 360);
+  }
+  throw onlineError('busy');
+}
+// Firebase uses an atomic compare-and-set. Claude's adapter uses its lease
+// and a fresh read, as it does not expose the same transaction API here.
+async function commit(ref, expected, next) {
+  requireActive(ref);
+  if (typeof ref.setIfVersion === 'function') {
+    if (!await ref.setIfVersion(expected, next)) throw onlineError('stale');
+    return;
+  }
+  await lease(ref);
+  const snap = await ref.get();
+  requireActive(ref);
+  if (!snap.exists || snap.data().v !== expected) throw onlineError('stale');
+  await ref.set(next);
+}
+async function driveBot(v0) {
+  const ref = S.ref;
+  if (!ref) return;
+  if (S.busy) { botTimer = setTimeout(() => { if (ref === S.ref) driveBot(v0); }, 800); return; }
+  S.busy = true; S.botFor = -1; S.botMoving = true;
+  try {
+    const snap = await ref.get();
+    requireActive(ref);
+    const fresh = snap.exists ? clone(snap.data()) : null;
+    if (!fresh || fresh.v !== v0 || fresh.status !== 'playing') { adopt(fresh); return; }
+    const s = fresh.r.turn, x = fresh.seats[s];
+    if (!x || !x.bot) return;
+    const steps = AI.turn(fresh, s, x.bot, AI.rng(fresh.v * 31 + s * 7 + 1));
+    let prev = fresh;
+    for (let i = 0; i < steps.length; i++) {
+      await sleep(stepDelay(prev, steps[i], i === steps.length - 1));
+      requireActive(ref);
+      const st = stampTurn(prev, steps[i]);
+      await commit(ref, prev.v, st);
+      requireActive(ref);
+      adopt(st); prev = st; tick(); render();
+    }
+    S.botFails = 0;
+  } catch (e) {
+    if (ref === S.ref && !['stale', 'closed'].includes(e.code)) { S.botFails++; if (S.botFails === 3) toast(writeErr(e)); }
+    await refresh(ref);
+  } finally {
+    if (ref === S.ref) { S.busy = false; S.botMoving = false; onState(); }
+  }
+}
+function tick() { if (S.nroom && S.G) S.nroom.emit('tick', { v: S.G.v }).catch(() => {}); }
+
+async function act(a) {
+  if (S.busy || !S.G) return false;
+  const G = S.G, seat = actSeat(), res = B.apply(G, seat, a);
+  if (res.err) { nope(res.err); return false; }
+  stampTurn(G, res.G);
+  if (S.mode === 'local') { S.sel.clear(); S.mark = null; S.G = res.G; onState(); return true; }
+  const ref = S.ref;
+  S.busy = true; render();
+  try {
+    await commit(ref, G.v, res.G);
+    requireActive(ref);
+    S.sel.clear(); S.mark = null; adopt(res.G); tick(); return true;
+  } catch (e) {
+    await refresh(ref);
+    if (ref === S.ref) toast(writeErr(e));
+    return false;
+  } finally { if (ref === S.ref) { S.busy = false; onState(); } }
+}
+
+async function lockedAct(a) {
+  if (S.busy) return false;
+  if (S.mode === 'local') return act(a);
+  const ref = S.ref;
+  S.busy = true; render();
+  try {
+    const snap = await ref.get();
+    requireActive(ref);
+    if (!snap.exists) { toast('الترابيزة دي اتمسحت'); return false; }
+    const fresh = clone(snap.data());
+    const seat = fresh.seats.findIndex(x => x && x.id === S.me.id);
+    const res = B.apply(fresh, seat, a);
+    if (res.err) { adopt(fresh); toast(res.err); return false; }
+    await commit(ref, fresh.v, stampTurn(fresh, res.G));
+    requireActive(ref);
+    adopt(res.G); tick(); return true;
+  } catch (e) {
+    await refresh(ref);
+    if (ref === S.ref) toast(writeErr(e));
+    return false;
+  } finally { if (ref === S.ref) { S.busy = false; onState(); } }
+}
+
+function closeTable() {
+  S.busy = false; upBusy = null;
+  botToken++; clearTimeout(botTimer); S.botMoving = false; S.botFor = -1; S.ai = false;
+  if (S.unsub) { try { S.unsub(); } catch {} S.unsub = null; }
+  if (S.nroom) { S.nroom.leave().catch(() => {}); S.nroom = null; }
+  S.G = null; S.ref = null; S.code = ''; S.loading = false; S.missing = false; S.note = ''; S.online = new Set(); S.sel.clear(); S.hideOv = false; S.sheet = null; S.mark = null; S.prevHand = null; S.handKey = ''; S.fresh.clear();
+}
+
+async function openTable(code) {
+  closeTable();
+  S.mode = 'online'; S.code = code; S.loading = true; render();
+  ls.set('biriba.last', code);
+  const ref = S.ref = S.db.doc('tables/' + code);
+  const timer = setTimeout(() => { if (S.ref === ref && S.loading) { S.note = 'لسه بيحاول يوصل للترابيزة… اتأكد من النت'; render(); } }, 10000);
+  S.unsub = ref.onSnapshot(snap => {
+    if (S.ref !== ref) return;
+    if (!snap.metadata.fromCache) { clearTimeout(timer); S.note = ''; }
+    if (!snap.exists) { if (!snap.metadata.fromCache) { S.loading = false; S.missing = true; S.G = null; render(); } return; }
+    const g = snap.data();
+    if (!S.G || (g.v || 0) >= (S.G.v || 0)) { S.G = clone(g); S.loading = false; S.missing = false; onState(); }
+  }, () => { clearTimeout(timer); if (S.ref !== ref) return; S.loading = false; S.note = 'الاتصال بالترابيزة اتقطع — افتح الصفحة تاني'; render(); });
+  if (S.room) {
+    try {
+      const nr = await S.room.join('t-' + code);
+      if (S.ref !== ref) { nr.leave().catch(() => {}); return; }
+      S.nroom = nr;
+      nr.on('tick', async msg => {
+        if (msg.sameTab || !S.ref || !msg.data || !(msg.data.v > (S.G ? S.G.v : 0))) return;
+        try { const s = await ref.get(); if (S.ref === ref && s.exists && s.data().v > (S.G ? S.G.v : 0)) { S.G = clone(s.data()); onState(); } } catch {}
+      });
+      nr.onPeers(ch => { if (S.ref !== ref) return; S.online = new Set(ch.peers.map(p => p.by || (p.presence && p.presence.id)).filter(Boolean)); render(); });
+      nr.presence({ id: S.me.id }).catch(() => {});
+    } catch {}
+  }
+}
+
+async function createTable() {
+  if (S.busy || !saveName()) return;
+  S.busy = true; render();
+  try {
+    for (let i = 0; i < 6; i++) {
+      const code = String(10000 + Math.floor(Math.random() * 90000));
+      const ref = S.db.doc('tables/' + code);
+      const G = B.newGame(code, S.me.id);
+      G.seats[0] = { id: S.me.id, name: S.me.name }; G.timer = S.timer;
+      if (ref.setIfVersion) {
+        if (!await ref.setIfVersion(null, G)) continue;
+      } else {
+        const lock = await ref.acquire({holder: S.me.id + '-' + TAB, ttlMs: 5000});
+        if (!lock?.acquired || (await ref.get()).exists) continue;
+        await ref.set(G);
+      }
+      if (S.mode !== 'home') return;
+      S.busy = false; openTable(code); return;
+    }
+    toast('مقدرناش نحجز رقم ترابيزة جديد. جرّب تاني.');
+  } catch (e) { toast(writeErr(e)); }
+  finally { S.busy = false; render(); }
+}
+
+function localSave() {
+  try {
+    const payload = JSON.parse(ls.get(LOCAL_SAVE));
+    const g = payload?.game;
+    if (!g || g.code !== 'local' || !['playing','roundEnd','over'].includes(g.status) || !g.r || g.seats?.length !== 4) return null;
+    return payload;
+  } catch { return null; }
+}
+function saveLocal() { ls.set(LOCAL_SAVE, JSON.stringify({game:S.G, ai:S.ai})); }
+function resumeLocal() {
+  const saved = localSave();
+  if (!saved) return;
+  closeTable();
+  S.mode = 'local'; S.ai = !!saved.ai; S.G = saved.game; S.shown = -1; S.cover = !S.ai;
+  if (S.G.status === 'playing') S.G.r.tAt = Date.now();
+  onState();
+}
+
+function saveName() {
+  const el = $('#nm'); if (el) S.me.name = el.value.trim().slice(0, 16);
+  if (!S.me.name) { toast('اكتب اسمك الأول'); if (el) el.focus(); return false; }
+  ls.set('biriba.name', S.me.name); return true;
+}
+
+function startLocal(ai) {
+  const nm = ($('#nm') && $('#nm').value.trim()) || (ai ? 'إنت' : 'لاعب ١');
+  if ($('#nm') && $('#nm').value.trim()) { S.me.name = nm; ls.set('biriba.name', nm); }
+  closeTable(); S.mode = 'local'; S.ai = !!ai;
+  let G = B.newGame('local', 'local');
+  G.teamNames = S.teamDraft.map((v, t) => cleanTeamName($(`#team${t}`)?.value ?? v));
+  G.seats = ai
+    ? [{ id: 'L0', name: nm }, { id: 'bot1', name: 'كمبيوتر ١', bot: S.level }, { id: 'bot2', name: 'كمبيوتر ٢', bot: S.level }, { id: 'bot3', name: 'كمبيوتر ٣', bot: S.level }]
+    : S.playerDraft.map((v, i) => ({ id: 'L' + i, name: v.trim().slice(0,16) || (i === 0 ? nm : 'لاعب ' + AR(i + 1)) }));
+  G.timer = S.timer;
+  G = stampTurn(null, B.apply(G, 0, { k: 'start' }).G);
+  S.G = G; S.shown = -1; S.cover = !S.ai; onState();
+}
+
+
+/* ---------- gestures: tap a card to mark it (its places light up), tap a lit place to play; drag works too ---------- */
+let drag = null, lastTap = { key: '', t: 0 };
+const DOUBLE = 380;
+
+function tapCard(c) {
+  const now = Date.now();
+  if (S.sel.size === 1 && S.sel.has(c) && targets([c]).pile && lastTap.key === 'c' + c && lastTap.v === S.G?.v && now - lastTap.t < DOUBLE) {
+    lastTap = { key: '', t: 0 };
+    S.sel.delete(c);
+    Promise.resolve(act({ k: 'discard', card: c })).then(ok => { if (!ok) render(); });
+    return;
+  }
+  lastTap = { key: 'c' + c, t: now, v: S.G?.v };
+  S.fresh.clear(); S.mark = null;
+  if (S.sel.has(c)) S.sel.delete(c); else S.sel.add(c);
+  render();
+}
+function dropTarget(x, y, legal) {
+  const el = document.elementFromPoint(x, y); if (!el) return null;
+  const m = el.closest('.zone.mine .ml'); if (m && legal.melds.has(+m.dataset.id)) return { kind: 'meld', id: +m.dataset.id, el: m };
+  if (m) return null;
+  const z = el.closest('.zone.mine'); if (z && legal.zone) return { kind: 'new', el: z };
+  const p = el.closest('.pile2'); if (p && legal.pile) return { kind: 'pile', el: p };
+  return null;
+}
+function beginDrag(d) {
+  d.moved = true;
+  d.cards = S.sel.has(d.c) ? [...S.sel] : [d.c];
+  d.legal = targets(d.cards); d.version = S.G?.v;
+  const g = document.createElement('div'); g.className = 'drag-ghost';
+  g.innerHTML = d.cards.slice(0, 10).map(c => card(c, 'gh')).join('');
+  document.body.appendChild(g); d.ghost = g;
+  document.body.classList.add('dragging');
+  d.cards.forEach(c => { const e = document.querySelector(`.hand2 .cd[data-c="${c}"]`); if (e) e.classList.add('lift'); });
+}
+function endDrag(d) {
+  if (d.ghost) d.ghost.remove();
+  document.body.classList.remove('dragging');
+  document.querySelectorAll('.hover,.lift').forEach(x => x.classList.remove('hover', 'lift'));
+}
+document.addEventListener('pointerdown', e => {
+  const cd = e.target.closest('.hand2 .cd');
+  if (!cd || drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  drag = { c: +cd.dataset.c, x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, ghost: null, cards: null };
+});
+document.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.moved) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 10) return; beginDrag(drag); }
+  e.preventDefault();
+  drag.ghost.style.transform = `translate(${e.clientX - 24}px, ${e.clientY - 56}px)`;
+  const t = drag.version === S.G?.v ? dropTarget(e.clientX, e.clientY, drag.legal) : null;
+  document.querySelectorAll('.hover').forEach(x => x.classList.remove('hover'));
+  if (t) t.el.classList.add('hover');
+}, { passive: false });
+document.addEventListener('pointerup', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if (!d.moved) { tapCard(d.c); return; }
+  const t = d.version === S.G?.v ? dropTarget(e.clientX, e.clientY, d.legal) : null;
+  endDrag(d);
+  if (!t) { nope('الحركة دي مش متاحة دلوقتي'); return; }
+  S.fresh.clear();
+  if (t.kind === 'meld') act({ k: 'meld', cards: d.cards, to: t.id });
+  else if (t.kind === 'new') act({ k: 'meld', cards: d.cards });
+  else if (d.cards.length === 1) act({ k: 'discard', card: d.cards[0] });
+  else nope();
+});
+document.addEventListener('pointercancel', e => {
+  if (drag && e.pointerId === drag.id) { endDrag(drag); drag = null; }
+});
+addEventListener('blur', () => { if (drag) { endDrag(drag); drag = null; } });
+document.addEventListener('contextmenu', e => { if (e.target.closest('.hand2 .cd')) e.preventDefault(); });
+
+/* ---------- other events ---------- */
+document.addEventListener('input', e => {
+  if (e.target.id === 'nm') S.me.name = e.target.value.slice(0, 16);
+  if (e.target.matches('input[data-player]')) S.playerDraft[+e.target.dataset.player] = e.target.value;
+  if (e.target.id === 'team0' || e.target.id === 'team1') S.teamDraft[+e.target.id.slice(-1)] = e.target.value;
+  if (e.target.id === 'cin') { S.codeIn = toWest(e.target.value).slice(0, 5); if (e.target.value !== S.codeIn) e.target.value = S.codeIn; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'cin') { const b = $('[data-act="join"]'); if (b) b.click(); }
+  if (!e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.matches('.hand2 .cd')) { e.preventDefault(); tapCard(+e.target.dataset.c); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ml[data-act]')) { e.preventDefault(); e.target.click(); }
+  if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); }
+});
+function canTakePile() {
+  const G = S.G, r = G && G.r, seat = actSeat();
+  return !!(r && G.status === 'playing' && r.turn === seat && r.phase === 'draw' && r.pile.length && !S.busy);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('.hand2 .cd')) return;
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const a = el.dataset.act; if (!a) return;
+  const G = S.G, sel = [...S.sel];
+  switch (a) {
+    case 'create': createTable(); break;
+    case 'join': { const c = toWest(($('#cin') || {}).value || ''); if (c.length !== 5) { toast('رقم الترابيزة ٥ أرقام'); break; } if (saveName()) openTable(c); break; }
+    case 'rejoin': if (saveName()) openTable(ls.get('biriba.last')); break;
+    case 'resumeLocal': resumeLocal(); break;
+    case 'local': S.sheet = 'localSetup'; render(); break;
+    case 'startHotseat': if (S.mode === 'home' && S.sheet === 'localSetup') startLocal(false); break;
+    case 'ai': startLocal(true); break;
+    case 'lvl': S.level = el.dataset.l; ls.set('biriba.level', S.level); render(); break;
+    case 'help': S.sheet = 'help'; render(); if (S.mode === 'home') { window.scrollTo(0,0); $('.back-rules')?.focus({preventScroll:true}); } break;
+    case 'menu': S.sheet = 'menu'; render(); break;
+    case 'score': S.sheet = 'score'; render(); break;
+    case 'closeSheet':
+      // a quick second tap right after the pile opened still takes it (double-tap habit)
+      if (S.sheet === 'pile' && el.tagName !== 'BUTTON' && Date.now() - S.sheetAt < 450) { if (canTakePile()) { S.sheet = null; act({ k: 'draw', src: 'pile' }); } break; }
+      if (e.target === el || el.tagName === 'BUTTON') {
+        const homeReturn = S.mode === 'home' && (S.sheet === 'help' ? 'help' : S.sheet === 'localSetup' ? 'local' : '');
+        S.sheet = null; render(); if (homeReturn) $(`[data-act="${homeReturn}"]`)?.focus();
+      } break;
+    case 'exit':
+      if (G && G.status === 'playing' && !el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'دوس تاني عشان تخرج'; break; }
+      closeTable(); S.mode = 'home'; S.sheet = null; render(); break;
+    case 'copy': navigator.clipboard?.writeText(S.code).then(() => toast('اتنسخ: ' + S.code, true), () => toast('انسخه بإيدك: ' + S.code, true)); break;
+    case 'share': navigator.share({ title: 'بريبا', text: 'تعالى نلعب بريبا! رقم الترابيزة: ' + S.code, url: location.href.split('#')[0] }).catch(() => {}); break;
+    case 'sit': if (S.me.name) lockedAct({ k: 'sit', seat: +el.dataset.s, id: S.me.id, name: S.me.name }); else toast('ارجع واكتب اسمك الأول'); break;
+    case 'stand': lockedAct({ k: 'leave', id: S.me.id }); break;
+    case 'start': lockedAct({ k: 'start' }); break;
+    case 'addBot': lockedAct({ k: 'addBot', level: S.level }); break;
+    case 'kick': lockedAct({ k: 'kick', seat: +el.dataset.s }); break;
+    case 'next': lockedAct({ k: 'next' }); break;
+    case 'rematch': lockedAct({ k: 'rematch' }); break;
+    case 'dismiss': S.hideOv = true; render(); break;
+    case 'undismiss': S.hideOv = false; S.sheet = null; render(); break;
+    case 'stock': {
+      // first tap marks the stock, the second draws
+      const r = G && G.r, seat = actSeat();
+      if (!r || G.status !== 'playing' || r.turn !== seat || r.phase !== 'draw' || r.last || !r.stock.length || S.busy) { nope(); break; }
+      if (S.mark === 'stock' && Date.now() - S.markAt < 6000) { S.mark = null; act({ k: 'draw', src: 'stock' }); break; }
+      S.mark = 'stock'; S.markAt = Date.now(); render();
+      setTimeout(() => { if (S.mark === 'stock' && Date.now() - S.markAt >= 6000) { S.mark = null; render(); } }, 6100);
+      break;
+    }
+    case 'pile': {
+      // one marked card that may be thrown: the pile is lit, so this tap throws it
+      if (targets().pile && sel.length === 1) { S.fresh.clear(); act({ k: 'discard', card: sel[0] }); break; }
+      // otherwise the first tap opens the pile to look at; tapping the open pile takes it
+      S.mark = null; S.sheet = 'pile'; S.sheetAt = Date.now(); render();
+      break;
+    }
+    case 'takePile': if (canTakePile()) { S.sheet = null; act({ k: 'draw', src: 'pile' }); } else nope(); break;
+    case 'nope': nope('الكروت اللي اخترتها مش بتركب هنا'); break;
+    case 'tmr': S.timer = +el.dataset.n; ls.set('biriba.timer', S.timer); render(); break;
+    case 'gtmr': lockedAct({ k: 'timer', sec: +el.dataset.n }); break;
+    case 'newMeld': S.fresh.clear(); act({ k: 'meld', cards: sel }); break;
+    case 'add': S.fresh.clear(); act({ k: 'meld', cards: sel, to: +el.dataset.id }); break;
+    case 'flip': e.stopPropagation(); act({ k: 'flip', id: +el.dataset.id }); break;
+    case 'endLast': act({ k: 'endLast' }); break;
+    case 'sort': S.sortBy = S.sortBy === 'suit' ? 'rank' : 'suit'; ls.set('biriba.sort', S.sortBy); render(); break;
+    case 'reveal': S.cover = false; S.shown = G.r.turn; G.r.tAt = Date.now(); render(); break;
+  }
+});
+
+/* ---------- Firebase backend (installed-app version) ----------
+   Same small interface the page uses with Claude: db.doc(path).get/set/onSnapshot/acquire and room.join(). */
+function loadScript(src) {
+  return new Promise((ok, bad) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = bad; document.head.appendChild(el); });
+}
+async function fbInit(cfg) {
+  if (!window.firebase || !firebase.database || !firebase.auth) {
+    const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    await loadScript(V + 'firebase-app-compat.js');
+    await Promise.all([loadScript(V + 'firebase-auth-compat.js'), loadScript(V + 'firebase-database-compat.js')]);
+  }
+  if (!firebase.apps.length) firebase.initializeApp(cfg);
+  const auth = firebase.auth(), rdb = firebase.database();
+  if (!auth.currentUser) await auth.signInAnonymously();
+  const uid = auth.currentUser.uid, TS = firebase.database.ServerValue.TIMESTAMP;
+  const fail = e => ({ code: /permission/i.test(String(e && (e.code || e.message))) ? 'denied' : 'unavailable', message: String((e && e.message) || e) });
+  const wrap = p => p.catch(e => { throw fail(e); });
+  const parse = v => { try { return v && v.s ? JSON.parse(v.s) : null; } catch { return null; } };
+  const snapOf = v => { const d = parse(v); return { exists: !!d, data: () => d, metadata: { fromCache: false, hasPendingWrites: false } }; };
+  const db = {
+    doc(path) {
+      const ref = rdb.ref(path);
+      return {
+        get: () => wrap(ref.get().then(x => snapOf(x.val()))),
+        set: G => wrap(ref.set({ s: JSON.stringify(G), v: G.v || 0, at: TS })),
+        setIfVersion(expected, G) {
+          const next = {s: JSON.stringify(G), v: G.v || 0, at: TS};
+          return wrap(ref.transaction(cur => {
+            if (expected === null) return cur === null ? next : undefined;
+            // A whole-state write only advances the revision it was based on.
+            return cur && cur.v === expected ? next : undefined;
+          }, undefined, false).then(r => r.committed));
+        },
+        onSnapshot(next, err) {
+          const cb = x => next(snapOf(x.val()));
+          ref.on('value', cb, e => err && err(fail(e)));
+          return () => ref.off('value', cb);
+        },
+        acquire({ holder, ttlMs }) {
+          const lk = rdb.ref('locks/' + path.replace(/\//g, '_')), now = Date.now();
+          return wrap(lk.transaction(cur => (!cur || cur.exp < now || cur.holder === holder ? { holder, exp: now + (ttlMs || 5000) } : undefined)).then(r => ({ acquired: r.committed })));
+        },
+      };
+    },
+  };
+  const room = {
+    async join(name) {
+      const code = name.replace(/^t-/, ''), base = rdb.ref('presence/' + code), me = base.child(uid), offs = [];
+      me.onDisconnect().remove();
+      return {
+        emit: async () => {},
+        on: () => () => {},
+        onPeers(cb) {
+          const f = x => { const v = x.val() || {}; cb({ peers: Object.keys(v).map(k => ({ by: k, presence: v[k] || {} })) }); };
+          base.on('value', f); const off = () => base.off('value', f); offs.push(off); return off;
+        },
+        presence: p => wrap(me.set({ ...p, at: TS })),
+        leave: async () => { offs.forEach(f => f()); try { me.onDisconnect().cancel(); me.remove(); } catch {} },
+      };
+    },
+  };
+  return { db, room, uid };
+}
+
+/* ---------- start ---------- */
+if ((location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) && /[?&]debug=1/.test(location.search)) window.__bir = { S, render, onState, card };
+let rzT = 0;
+addEventListener('resize', () => { cancelAnimationFrame(rzT); rzT = requestAnimationFrame(() => { if (document.querySelector('.g')) render(); }); });
+render();
+(async () => {
+  const cu = window.claude && window.claude.use;
+  if (!cu) {
+    if (window.FB_CONFIG) {
+      try { const x = await fbInit(window.FB_CONFIG); S.db = x.db; S.room = x.room; S.me.id = x.uid; S.net = 'fb'; }
+      catch (e) { S.net = 'fbfail'; console.warn('firebase', e); }
+    }
+    S.ready = true; if (S.mode === 'home') render(); return;
+  }
+  S.net = 'claude';
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    S.db = db; S.user = user;
+    if (user) {
+      try { const id = await user.id(); if (id) { S.me.id = id; } } catch {}
+      try { const me = await user.me(); if (me && me.name && !S.me.name) S.me.name = String(me.name).split(' ')[0].slice(0, 16); } catch {}
+      try { if (user.can) S.canWrite = await user.can('data.write'); } catch {}
+    }
+  } catch {}
+  S.ready = true; if (S.mode === 'home') render();
+  try { S.room = await claude.use('room'); } catch { S.room = null; }
+})();
+}
+</script>
+</body>
+</html>

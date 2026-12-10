@@ -36,43 +36,60 @@ const cardAudio = (() => {
     }
   }
 
-  // Deterministic, phone-speaker-friendly PCM. Paper scrape and felt taps overlap in the midrange.
+  // Deterministic, phone-speaker-friendly PCM built only from filtered noise: no tones, so cards
+  // sound like paper and felt rather than beeps. snap = card edge slapping down, slide = card
+  // dragged across the cloth, thud = the soft low body of a card landing on felt.
   // The exact same clip feeds the retained media element and the Web Audio fallback.
   const rate=24000;
   const samples=new Map(), urls=new Map(), decoded=new Map();
+  // [length s, unused, parts]; part = [kind, start s, length s, filter centre Hz (or [from,to] sweep), gain, thud gain]
   const profiles={
-    home:  [.068,.151,[[0,.030,1550,.160], [.022,.034,930,.36]]],
-    draw:  [.083,.162,[[0,.044,2240,.18], [.037,.034,1080,.33]]],
-    discard:[.066,.191,[[0,.033,1370,.63], [.012,.043,795,.38]]],
-    meld:  [.094,.172,[[0,.030,1600,.36], [.027,.029,1120,.32], [.056,.031,1960,.25]]],
-    packet:[.117,.177,[[0,.041,900,.30], [.034,.033,1040,.46], [.074,.034,1530,.38]]],
-    deal:  [.157,.156,[[0,.035,1660,.19], [.051,.035,1870,.25], [.109,.041,2120,.31]]],
-    test:  [.153,.181,[[0,.040,1570,.41], [.044,.040,960,.54], [.102,.043,1710,.39]]]
+    home:   [.09,.17,[['snap',0,.05,2600,.9,.35]]],
+    draw:   [.13,.16,[['slide',0,.10,[1400,3600],.3,0],['snap',.085,.04,3000,1,.25]]],
+    discard:[.11,.19,[['snap',0,.06,2200,1,.75]]],
+    meld:   [.15,.17,[['snap',0,.045,2700,.85,.4],['snap',.045,.045,2400,.8,.4],['snap',.09,.05,2550,.9,.5]]],
+    packet: [.20,.17,[['slide',0,.12,[1100,3000],.6,0],['snap',.1,.05,2000,1,.8],['snap',.15,.045,2600,.7,.3]]],
+    deal:   [.24,.16,[0,1,2,3,4,5,6].map(i=>['snap',i*.028,.04,2300+((i*7)%5)*180,.55+.07*i,i===6?.6:.15])],
+    test:   [.22,.18,[['slide',0,.11,[1300,3400],.6,0],['snap',.1,.06,2300,1,.7]]]
   };
+  function bandpass(f0,q){
+    const w=2*Math.PI*f0/rate,al=Math.sin(w)/(2*q),a0=1+al;
+    return [al/a0,0,-al/a0,-2*Math.cos(w)/a0,(1-al)/a0];
+  }
   function sample(kind) {
     if(samples.has(kind))return samples.get(kind);
     const profile=profiles[kind];
     if(!profile){const silent=new Float32Array(Math.ceil(rate*.06));samples.set(kind,silent);return silent;}
-    const [duration,target,parts]=profile;
+    const [duration,,parts]=profile;
     const pcm=new Float32Array(Math.ceil(rate*duration));
     let seed=104729+kind.charCodeAt(0)*61;
-    for(const [start,length,hz,tap] of parts){
-      let fast=0,slow=0;
+    const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1;};
+    for(const [type,start,length,hz,gain,thud] of parts){
       const max=Math.ceil(length*rate),off=Math.round(start*rate);
+      let x1=0,x2=0,y1=0,y2=0,low=0,c=type==='slide'?null:bandpass(hz,.9);
       for(let i=0;i<max&&off+i<pcm.length;i++){
-        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-        const white=seed/2147483648-1;
-        fast+=.54*(white-fast);slow+=.15*(white-slow);
-        const t=i/rate, envelope=(1-Math.exp(-t*1200))*Math.exp(-t*68)*Math.min(1,(max-i)/100);
-        const phase=2*Math.PI*hz*t*(1-5*t);
-        const strike=(Math.sin(phase)+.31*Math.sin(phase*1.54))*.68;
-        pcm[off+i]+=envelope*((fast-slow)*2.25+strike*tap);
+        const t=i/rate,u=i/max;
+        if(type==='slide'&&i%48===0)c=bandpass(hz[0]+(hz[1]-hz[0])*u,1.3);
+        const x=noise();
+        const y=c[0]*x+c[2]*x2-c[3]*y1-c[4]*y2;x2=x1;x1=x;y2=y1;y1=y;
+        // snap: 1 ms attack, fast decay. slide: a rounded swell over its whole length.
+        const env=type==='slide'?Math.sin(Math.PI*u)**1.5:(1-Math.exp(-t*900))*Math.exp(-t*85);
+        low+=.035*(x-low);
+        const body=thud?thud*(1-Math.exp(-t*700))*Math.exp(-t*45)*low*7:0;
+        pcm[off+i]+=gain*env*y*2.4+body;
       }
     }
-    let peak=0,power=0;
-    for(const value of pcm){peak=Math.max(peak,Math.abs(value));power+=value*value;}
-    const gain=Math.min(.91/peak,target/Math.sqrt(power/pcm.length));
-    for(let i=0;i<pcm.length;i++)pcm[i]*=gain;
+    for(let i=0,n=Math.min(48,pcm.length);i<n;i++)pcm[pcm.length-1-i]*=i/n;
+    // Gentle saturation keeps the snaps loud on small phone speakers without clipping:
+    // pick the drive that gives every clip the same punch (peak about 5x its RMS level).
+    let peak=0;
+    for(const value of pcm)peak=Math.max(peak,Math.abs(value));
+    const crest=d=>{let m=0,q=0;for(const v of pcm){const y=Math.tanh(d*v/peak);m=Math.max(m,Math.abs(y));q+=y*y;}return m/Math.sqrt(q/pcm.length);};
+    let lo=.2,hi=8;
+    for(let k=0;k<22;k++){const mid=(lo+hi)/2;if(crest(mid)>5)lo=mid;else hi=mid;}
+    let top=0;
+    for(let i=0;i<pcm.length;i++){pcm[i]=Math.tanh(lo*pcm[i]/peak);top=Math.max(top,Math.abs(pcm[i]));}
+    for(let i=0;i<pcm.length;i++)pcm[i]*=.86/top;
     samples.set(kind,pcm);return pcm;
   }
   function wav(kind){

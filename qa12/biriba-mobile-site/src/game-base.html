@@ -6,7 +6,7 @@
 <title>بريبا</title>
 <script>window.addEventListener('error', function (e) { var a = document.getElementById('app'); if (a && /بتحمّل/.test(a.textContent)) { var p = document.createElement('p'); p.style.color = '#ffb3a1'; p.textContent = 'حصل خطأ: ' + (e.message || e); a.appendChild(p); } });</script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a3d2f">
+<meta name="theme-color" content="#030b09">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -376,7 +376,7 @@ const B = (() => {
     G.dealer = (G.dealer + 1) % 4; G.rn++;
     G.r = {
       n: G.rn, trump: isJ(up) ? -1 : suit(up), stock: deck, pile: [up], hands, packets,
-      pk: [false, false], pkHolder: [-1, -1], pkPlayed: [false, false], packetChoice: null,
+      seen: [[], [], [], []], pk: [false, false], pkHolder: [-1, -1], pkPlayed: [false, false], packetChoice: null,
       melds: [[], []], mid: 1, turn: (G.dealer + 1) % 4, phase: 'draw', tn: 1,
       need: G.extra ? [90, 90] : G.scores.map(needFor), startMelds: 0, last: false, undo: null, log: [], res: null,
     };
@@ -513,7 +513,7 @@ const B = (() => {
       if (G.status !== 'lobby') no('اللعب بدأ خلاص');
       const i = a.seat != null ? a.seat : G.seats.findIndex(x => !x);
       if (i < 0 || i > 3 || G.seats[i]) no('مفيش مكان فاضي');
-      const lv = ['easy', 'medium', 'hard'].includes(a.level) ? a.level : 'medium';
+      const lv = ['easy', 'medium', 'hard', 'pro'].includes(a.level) ? a.level : 'medium';
       G.seats[i] = { id: 'bot' + i, name: 'كمبيوتر ' + '١٢٣٤'[i], bot: lv };
     },
     kick(G, seat, a) {
@@ -542,7 +542,9 @@ const B = (() => {
       if (a.src === 'pile') {
         if (r.last && !canGoOut(r, team(seat))) no('الكومة خلصت — اقفل الجولة');
         if (!r.pile.length) no('الأرض فاضية');
-        const n = r.pile.length; h.push(...r.pile); r.pile = [];
+        const n = r.pile.length; h.push(...r.pile);
+        // everyone saw these cards go into this hand: public knowledge until they are played
+        r.seen = r.seen || [[], [], [], []]; r.seen[seat].push(...r.pile); r.pile = [];
         log(G, seat, `خد الأرض (${n})`);
       } else {
         if (r.last) no('الكومة خلصت — خد الأرض أو اقفل الجولة');
@@ -551,7 +553,7 @@ const B = (() => {
       }
       markPlayed(r, seat);
       r.phase = 'play'; r.startMelds = r.melds[team(seat)].length;
-      r.undo = JSON.stringify({ hands: r.hands, packets: r.packets, pk: r.pk, pkHolder: r.pkHolder, pkPlayed: r.pkPlayed, melds: r.melds, mid: r.mid, log: r.log });
+      r.undo = JSON.stringify({ seen: r.seen || null, hands: r.hands, packets: r.packets, pk: r.pk, pkHolder: r.pkHolder, pkPlayed: r.pkPlayed, melds: r.melds, mid: r.mid, log: r.log });
     },
     meld(G, seat, a) {
       needTurn(G, seat, 'play');
@@ -580,6 +582,7 @@ const B = (() => {
         log(G, seat, 'نزّل فتحة');
       }
       r.hands[seat] = removeAll(r.hands[seat], cards);
+      if (r.seen) r.seen[seat] = removeAll(r.seen[seat], cards);
       afterEmpty(G, seat);
     },
     flip(G, seat, a) {
@@ -601,6 +604,7 @@ const B = (() => {
       checkNeed(G, seat);
       markPlayed(r, seat);
       r.hands[seat] = removeAll(r.hands[seat], [a.card]);
+      if (r.seen) r.seen[seat] = removeAll(r.seen[seat], [a.card]);
       r.pile.push(a.card);
       log(G, seat, 'رمى ' + label(a.card));
       if (!r.hands[seat].length) {
@@ -613,7 +617,8 @@ const B = (() => {
     undo(G, seat) {
       needTurn(G, seat, 'play');
       if (!G.r.undo) no('مفيش حاجة ترجع');
-      Object.assign(G.r, JSON.parse(G.r.undo));
+      const u = JSON.parse(G.r.undo); if (u.seen == null) delete u.seen;
+      Object.assign(G.r, u);
     },
     choosePacket(G, seat, a) {
       needTurn(G, seat, 'packet');
@@ -682,6 +687,7 @@ const AI = (() => {
   const okWild = (c, su, ctx) => ctx.trump == null || ctx.trump < 0 || su !== ctx.trump || ctx.forced || (!B.isJ(c) && B.suit(c) === su);
   function forcedWild(G, t, P, needNow, wantOut) {
     const r = G.r, hand = r.hands[G.r.turn];
+    if (P && P.forceW) return true; // hard/pro: a wild in hand is worth more on the table
     return !!needNow || r.stock.length <= 4 || (!r.melds[t].some(B.isBiriba) && r.stock.length <= 12) || (wantOut && hand.length <= 3);
   }
   const setsOK = (r, t, seat) => r.pk[t] && (r.pkPlayed[t] || r.pkHolder[t] === seat);
@@ -693,7 +699,14 @@ const AI = (() => {
     // hard: also keeps jokers for clean/late biribas and avoids discarding next to what is on the pile
     hard: { pile: 'eval', pileBar: 0, pileCost: 0.05, hard: true, wildBir: 'always', wildPairs: 'bigHand', wildAddAny: false, guard: true, near: 60, ptsW: 0.6, noise: 0, addSkip: 0, smartOut: true, serW: 32 },
   };
-  const NAMES = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' };
+  /* Levels tuned by thousands of computer-vs-computer rounds:
+     hard: takes the pile once it has 2 cards (or 1 useful card), but late in the round leaves a pile it
+           cannot use (it would only be penalty points in hand); reads the cards the next player took from
+           the pile and does not feed them; uses its wilds instead of sitting on them.
+     pro:  all of that, plus it builds melds with a wild early and stops taking useless piles sooner. */
+  LV.hard = { ...LV.hard, pro: true, danger: 1, pileBar: -1e9, minPile: 2, late: 12, lateG: 0, forceW: 1, wp: 0 };
+  LV.pro = { ...LV.hard, late: 18, wp: 1 };
+  const NAMES = { easy: 'سهل', medium: 'متوسط', hard: 'صعب', pro: 'محترف' };
 
   function rng(seed) {
     let a = seed >>> 0;
@@ -794,7 +807,9 @@ const AI = (() => {
     const gainNow = handValue(hand.concat(pile), own, allow, 0, r.trump) - handValue(hand, own, allow, 0, r.trump);
     // future (sertina) value only counts while there is time left to use it, and never alone for a small pile
     const gain = P.serW && r.stock.length > 8 ? handValue(hand.concat(pile), own, allow, P.serW, r.trump) - handValue(hand, own, allow, P.serW, r.trump) : gainNow;
-    if (gainNow <= 0 && pile.length < 3 && !pile.some(isW)) return false;
+    if (gainNow <= 0 && pile.length < (P.minPile || 3) && !pile.some(isW)) return false;
+    // late in the round a pile we cannot use is just penalty points in hand when someone goes out
+    if (P.late && gainNow <= 0 && !pile.some(isW) && (r.stock.length <= P.late || (B.canGoOut(r, 1 - t) && [1, 3].map(d => r.hands[(seat + d) % 4].length).some(n => n <= 3)))) return false;
     const wilds = pile.filter(isW).length;
     const toBiriba = pile.some(c => !isW(c) && own.some(m => m.c.length === 6 && fits(m, c))) || pile.some(c => isW(c) && own.some(m => m.c.length === 6 && m.w < 0 && fits(m, c) && okWild(c, m.s, { trump: r.trump })));
     const score = gain + wilds * 25 + (toBiriba ? 120 : 0) - P.pileCost * B.sum(pile);
@@ -852,6 +867,11 @@ const AI = (() => {
     const oppSets = r.pk[1 - t] && r.pkPlayed[1 - t];
     const pileNat = r.pile.filter(c => !isW(c));
     const sc = new Map();
+    // what the next opponent gains from the pile if this card goes on top (they know their own cards; we know the ones they took)
+    const o = (seat + 1) % 4, ko = (r.seen && r.seen[o]) || [], oAllow = setsOK(r, 1 - t, o);
+    const pileV = X => handValue(ko.concat(X), opp, oAllow, 0, r.trump) - handValue(ko, opp, oAllow, 0, r.trump);
+    const base = P.pro ? pileV(r.pile) : 0;
+    const danger = c => Math.max(0, pileV(r.pile.concat(c)) - base);
     for (const c of hand) {
       if (isW(c)) { sc.set(c, B.isJ(c) ? 1e6 : 5e5); continue; }
       let k = 0;
@@ -875,6 +895,7 @@ const AI = (() => {
           || (oppSets && pileNat.some(d => B.rank(d) === B.rank(c)));
         if (near) k += P.near;
       }
+      if (P.pro) k += P.danger * danger(c);
       sc.set(c, k - B.pts(c) * P.ptsW + rnd() * P.noise);
     }
     return hand.slice().sort((a, b) => sc.get(a) - sc.get(b));
@@ -890,8 +911,9 @@ const AI = (() => {
     return put - left > -B.sum(r.hands[seat]);
   }
 
+
   // Plays one whole turn. Returns every intermediate state (for animation); the last one is the result.
-  function turn(G0, seat, level, rnd = Math.random, onAction) {
+  function turn(G0, seat, level, rnd = Math.random, onAction, force) {
     const P = LV[level] || LV.medium, t = seat % 2;
     let G = G0;
     const steps = [];
@@ -920,7 +942,7 @@ const AI = (() => {
           trump: r.trump, forced,
           allowSet: allow,
           wBir: P.wildBir === 'always' || r.stock.length < 30,
-          wPairs: P.pile === 'easy' || closing || urgent,
+          wPairs: P.pile === 'easy' || closing || urgent || P.wp === 1,
           preferWild: P.pile !== 'easy',
         };
         if (own.length && !needNow && rnd() >= P.addSkip) {
@@ -958,14 +980,15 @@ const AI = (() => {
         if (live() && !tryA({ k: 'endLast' })) { tryA({ k: 'undo' }); tryA({ k: 'endLast' }); }
         return steps;
       }
-      const pile = choosePile(G, seat, P, rnd);
+      const pile = force && force.src ? force.src === 'pile' : choosePile(G, seat, P, rnd);
       if (!tryA({ k: 'draw', src: pile ? 'pile' : 'stock' })) tryA({ k: 'draw', src: pile ? 'stock' : 'pile' });
     }
     if (!live()) return steps;
     play();
     if (!live()) return steps;
     if (G.r.last) { if (!tryA({ k: 'endLast' })) { tryA({ k: 'undo' }); tryA({ k: 'endLast' }); } return steps; }
-    for (const c of discardOrder(G, seat, P, rnd)) if (tryA({ k: 'discard', card: c })) { choosePacket(); return steps; }
+    const order = discardOrder(G, seat, P, rnd);
+    for (const c of order) if (tryA({ k: 'discard', card: c })) { choosePacket(); return steps; }
     if (tryA({ k: 'undo' })) for (const c of discardOrder(G, seat, P, rnd)) if (tryA({ k: 'discard', card: c })) { choosePacket(); return steps; }
     return steps;
   }
@@ -990,7 +1013,7 @@ const RELEASE = 'v9 Preview';
 const LOCAL_SAVE = 'biriba.local.v9';
 const TAB = Math.random().toString(36).slice(2, 8);
 const SUITORD = [0, 1, 3, 2];
-const LVN = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' };
+const LVN = { easy: 'سهل', medium: 'متوسط', hard: 'صعب', pro: 'محترف' };
 
 const S = {
   mode: 'home', ready: false, db: null, user: null, room: null, nroom: null, ref: null, unsub: null,
@@ -1041,7 +1064,7 @@ function jokerCard(c, cls) {
   const red = c % 2 === 1;
   return `<div class="cd jk ${red ? 'jr' : ''} ${cls}" data-c="${c}"><b class="jw">J<br>O<br>K<br>E<br>R</b>${capIcon(red)}${jester(red)}</div>`;
 }
-const levelPicker = () => `<div class="seg" role="group" aria-label="درجة الصعوبة">${['easy', 'medium', 'hard'].map(l => `<button data-act="lvl" data-l="${l}" aria-pressed="${S.level === l}">${LVN[l]}</button>`).join('')}</div>`;
+const levelPicker = () => `<div class="seg lv4" role="group" aria-label="درجة الصعوبة">${['easy', 'medium', 'hard', 'pro'].map(l => `<button data-act="lvl" data-l="${l}" aria-pressed="${S.level === l}">${LVN[l]}</button>`).join('')}</div>`;
 const timerPicker = (cur, act = 'tmr') => `<div class="seg" role="group" aria-label="وقت كل دور">${[30, 60, 90].map(n => `<button data-act="${act}" data-n="${n}" aria-pressed="${cur === n}">${AR(n)} ثانية</button>`).join('')}</div>`;
 // the seat whose moves this phone makes right now
 const actSeat = () => (S.mode === 'local' ? (S.ai ? 0 : (S.G && S.G.r ? S.G.r.turn : -1)) : S.seat);

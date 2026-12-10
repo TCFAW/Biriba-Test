@@ -190,7 +190,7 @@ rep("  const cu = window.claude && window.claude.use;", "  if (!ROOM_API) { S.re
 for css in ('comments.css','packet-notice.css','sound-control.css'):
  rep('</head>', '<style>'+Path(__file__).with_name(css).read_text()+'</style></head>')
 # Load avatar sizing after the original full-screen game styles.
-rep('</style>\n<div id="toast"', Path(__file__).with_name('royal.css').read_text()+Path(__file__).with_name('premium-ui.css').read_text()+'</style>\n<div id="toast"')
+rep('</style>\n<div id="toast"', Path(__file__).with_name('claude-theme.css').read_text()+Path(__file__).with_name('royal.css').read_text()+Path(__file__).with_name('premium-ui.css').read_text()+'</style>\n<div id="toast"')
 rep("/* ---------- start ---------- */", Path(__file__).with_name('room-ui.js').read_text() + '\n' + Path(__file__).with_name('cosmetics-ui.js').read_text() + '\n' + Path(__file__).with_name('navigation.js').read_text() + '\n' + '\n'.join(Path(__file__).with_name(f).read_text() for f in ('opening.mjs','local-opening.js','comments-ui.js','progression-ui.js','bot-avatar.js','packet-notice.js','card-audio.js','sound-control.js','premium-ui.js')) + '\n' + js_locale + "\n/* ---------- start ---------- */")
 rep("  const G = S.G, res = G.r.res, over = G.status === 'over';","  const G = S.G, res = G.r.res, over = G.status === 'over';\n  if (over) betaMatchResult(G);")
 rep("let G = B.newGame('local', 'local'); G.packetChoiceEnabled=true;", "let G = B.newGame('local', 'local'); G.packetChoiceEnabled=true; if(betaActive)G.betaMatchId=makeBetaMatchId();")

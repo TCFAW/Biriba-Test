@@ -157,6 +157,36 @@ html[dir=rtl] .qc-feed{transform:translateX(50%)}
 @keyframes qc-pop{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
 @media(prefers-reduced-motion:reduce){.qc-bubble{animation:none}}
 @media(max-height:480px){.qc-picker{max-height:60dvh}.qc-feed{top:65px}}
+</style><style>/* Standalone live region: no focus or pointer capture, no layout shift. */
+#packet-notice{position:fixed;z-index:40;inset-block-start:calc(env(safe-area-inset-top) + 108px);inset-inline:0;display:grid;justify-items:center;gap:5px;padding-inline:12px;pointer-events:none}
+.packet-receipt{--receipt:#f3cc72;display:flex;align-items:center;gap:9px;max-inline-size:min(290px,100%);color:#fff6db;padding:7px 11px 7px 12px;border:1px solid var(--receipt);border-radius:16px;background:linear-gradient(145deg,#253c2f,#10291e);box-shadow:0 8px 24px #05171080,inset 0 1px #fff2;animation:packet-arrived .32s cubic-bezier(.23,1,.32,1) both}
+.packet-receipt.side-1{--receipt:#94dcc2}
+.packet-receipt-icon{flex:none;display:grid;place-items:center;width:30px;height:30px;color:#13251c;border-radius:10px;background:linear-gradient(150deg,#fff0c0,var(--receipt));box-shadow:inset 0 1px #fff9,0 3px 7px #0005}
+.packet-receipt svg,.pk-mark svg{width:19px;height:19px}
+.packet-receipt-text{min-width:0;line-height:1.25}
+.packet-receipt-text strong{display:block;font-size:.94rem;color:var(--receipt)}
+.packet-receipt-text div{font-size:.80rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pc .av:has(.pk-mark){position:relative}
+.pk-mark{position:absolute;inset-inline-end:-4px;inset-block-end:-4px;width:17px;height:17px;display:grid;place-items:center;border:1px solid #1a382a;border-radius:6px;background:#f3cc72;color:#182a20;box-shadow:0 1px 5px #1119;z-index:1}
+.pk-mark svg{width:12px;height:12px}
+@keyframes packet-arrived{from{opacity:0;transform:translateY(-7px) scale(.97)}to{opacity:1;transform:none}}
+@media(orientation:landscape) and (max-height:520px){#packet-notice{inset-block-start:calc(env(safe-area-inset-top) + 70px)}}
+@media(prefers-reduced-motion:reduce){.packet-receipt{animation:none!important}}
+</style><style>.sound-control{width:100%;min-height:60px;margin:4px 0 12px;display:flex;align-items:center;gap:12px;text-align:start;color:#fff6e2;background:linear-gradient(145deg,#264335,#152d23);border:1px solid #b99b5c6b;border-radius:17px;padding:9px 12px;cursor:pointer;font-family:inherit}
+.sound-control.is-compact{min-height:47px;margin:0;padding:6px 10px;border-radius:12px}
+.sound-control:focus-visible{outline:2px solid #f8d991;outline-offset:3px}
+.sound-control-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:11px;background:#e0ba6122;color:#f7d484}
+.sound-control-icon svg{width:23px;height:23px}.is-compact .sound-control-icon{width:30px;height:30px}
+.sound-control-copy{flex:1;min-width:0}.sound-control-copy strong,.sound-control-copy small{display:block}.sound-control-copy strong{font-size:.95rem}.sound-control-copy small{color:#d0dfd2;font-size:.77rem;margin-top:2px}
+.sound-control-track{width:42px;height:24px;border-radius:24px;flex:none;position:relative;background:#172c23;border:1px solid #a5c7aa68;transition:background .15s}
+.sound-control-track:after{content:"";position:absolute;inset-inline-start:3px;inset-block-start:3px;width:16px;height:16px;border-radius:50%;background:#c8d7cc;transition:inset-inline-start .15s;box-shadow:0 1px 4px #0007}
+.sound-control[aria-checked=true] .sound-control-track{background:#cbab60;border-color:#ffe09a}.sound-control[aria-checked=true] .sound-control-track:after{inset-inline-start:21px;background:#fff4d9}
+.sound-settings{margin:4px 0 14px;display:grid;gap:7px}
+.sound-settings .sound-control{margin:0}
+.sound-test{justify-self:start;min-height:44px;border-color:#dfbd6b99;color:#ffe6a7;padding-inline:15px}
+.sound-test:focus-visible{outline:2px solid #f8d991;outline-offset:2px}
+.sound-test-status{min-height:1em;margin:0;color:#e6d8b5;font-size:.83rem}
+.sound-test-status:empty{display:none}
 </style></head>
 <body>
 <div id="app"><div class="wrap" style="padding-top:40px"><h1 style="font-size:44px;color:var(--gold)">بريبا</h1><p>بنجهّز الترابيزة…</p></div></div>
@@ -199,7 +229,7 @@ html[dir=rtl] .qc-feed{transform:translateX(50%)}
 </style><style>
 /* lobby */
 .lob{text-align:center;padding-top:22px;padding-bottom:40px}
-.code{font:800 clamp(16px,4.85vw,36px)/1.15 monospace;letter-spacing:.032em;overflow-wrap:anywhere;color:var(--gold);direction:ltr;margin:6px 0 10px}
+.code{font:800 clamp(44px,13vw,64px)/1 Cairo,sans-serif;letter-spacing:.12em;color:var(--gold);direction:ltr;margin:6px 0 10px}
 .tbl{position:relative;width:min(340px,88vw);aspect-ratio:1;margin:48px auto 36px}
 .tbl .oval{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(var(--felt),var(--felt2));border:6px solid #b98a2f;box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.4);display:grid;place-items:center;font-family:"El Messiri";color:var(--gold);font-size:22px}
 .seat{position:absolute;width:112px;min-height:62px;transform:translate(-50%,-50%);border-radius:14px;border:2px solid var(--line);background:var(--felt2);display:grid;place-items:center;padding:6px;font-weight:700;line-height:1.2;font-size:15px}
@@ -393,62 +423,8 @@ body.dragging .zone.mine{border:2px dashed var(--gold);background:rgba(234,185,7
 }
 /* RTL page, but card rows keep left-to-right overlap */
 .hand2,.hrow,.pile2,.ml .subs,.drag-ghost{direction:ltr}
-/* Royal green / pure gold. Card suit colours stay distinct for readability. */
-:root{--felt:#126046;--felt2:#063426;--panel:#105039;--line:#c39d4d72;--gold:#ffda75;--dim:#dde9bb;--ink:#fff7db;--rose:#cfebbd;--pk:#f1cd70}
-.app-shell{background:radial-gradient(ellipse at 50% -18%,#247157 0%,#0b4b36 50%,#032a20 100%)}
-.shell-top,.shell-dock{background:linear-gradient(170deg,#154e39,#073428 65%,#052b20);border-color:#d6ae5b58}
-.shell-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:58px;gap:0}
-.shell-brand{grid-column:1;min-width:0;font-size:17px;margin-inline-end:5px}.shell-brand>span{font-size:20px}
-.shell-controls{grid-column:2;display:grid;justify-items:center;position:relative}
-.shell-lang .nav-tile{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-width:128px;min-height:42px;padding:4px 31px;gap:0;border-radius:999px;font-weight:740;font-size:15px;text-align:center;color:#fff2c7;background:linear-gradient(155deg,#f6d48c38,#e6c4721c 40%,#ad8f4b12 66%,#eac16b28);border:1px solid #fcd38594;box-shadow:inset 0 1px 1px #fff0b3a1,inset 0 -1px 1px #fbcf6680,0 3px 9px #001a1580;backdrop-filter:blur(10px)}
-.shell-lang .nav-icon{position:absolute;inset-inline-start:11px;width:17px;height:17px;opacity:.92;filter:drop-shadow(0 1px 1px #001c16)}
-.shell-lang .nav-tile span{text-align:center;white-space:nowrap}
-.profile-button{position:absolute;inset-inline-start:calc(100% + 12px);align-self:center;display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:none;cursor:pointer}
-.profile-button:focus-visible,.avatar-add:focus-within{outline:2px solid #ffe996;outline-offset:3px}
-.avatar-glyph{display:block;font-family:system-ui,'Apple Color Emoji','Noto Color Emoji',sans-serif;line-height:1;text-shadow:0 2px 3px #001b17a3}
-.cos-avatar,.avatar-choice{position:relative;display:inline-grid;place-items:center;flex:none;box-sizing:border-box;width:52px;height:52px;overflow:hidden;border-radius:50%;border:2px solid #f5cf6b;color:#ffea98;background:radial-gradient(circle at 32% 16%,#44885e,#17513b 55%,#052e24);box-shadow:inset 0 1px 2px #fff7,inset 0 -4px 6px #001d177a,0 2px 7px #001c1880}
-.cos-avatar .avatar-glyph,.avatar-choice .avatar-glyph{font-size:29px}
-.shell-avatar{width:48px;height:48px}.shell-avatar .avatar-glyph{font-size:28px}
-.avatar-photo{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-:root[data-frame=frame-gold] :is(.shell-avatar,.game-avatar),.cos-preview[data-frame=frame-gold] .profile-preview{border:3px double #ffe8a8;box-shadow:0 0 0 2px #b98a2f,0 0 12px #b98a2f80}
-.game-avatar{width:40px;height:40px}.game-avatar .avatar-glyph{font-size:23px}
-.pc .av,.players.four .av{display:grid;width:38px;height:38px;min-width:38px;font-size:17px;background:radial-gradient(circle at 28% 14%,#70a979,#214f3a 50%,#102f26);border-color:#ecd18c;color:#fff2b4}
-.players.four .av{width:27px;height:27px;min-width:27px;font-size:13px}
-.bot-av{display:grid;place-items:center;flex:none;overflow:hidden;border-radius:50%}
-.bot-av .bot-art{display:block;width:100%;height:100%}
-.bot-seat{padding:6px 4px;gap:3px}
-.bot-seat-info{display:flex;align-items:center;gap:4px;text-align:start;justify-content:center;width:100%;min-width:0}
-.bot-lobby-av{width:31px;height:31px;border:1px solid #e7c26a}
-.bot-seat-copy{min-width:0}
-.bot-seat-copy b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bot-seat-copy small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bot-seat .kick{margin:0;font-size:11px;padding:0 5px}
-.sp.t1,.pc.t1,.zone.t1{border-color:#b5ce826d}
-.main-menu .hero h1{color:#ffe386;text-shadow:0 3px 0 #92651d,0 6px 15px #001e1680}
-.shell-page .main-menu .start>.btn,.shell-page .start>.btn,.shell-page .start .row>.btn,.flow-head h2,.cos-page h2,.cos-page h3,.cos-page .note,.cos-item,.cos-item strong,.cos-actions,.avatar-grid,.avatar-choice,.avatar-choice span,.cos-avatars legend{text-align:center;justify-content:center}
-.shell-page .start input{text-align:center}
-.shell-page .start label,.shell-page .team-setup legend{text-align:center;width:100%}
-.shell-page .start>.btn,.shell-page .start .row>.btn{color:#ffe7a3;background:linear-gradient(168deg,#226249,#0c4131 70%);border-color:#deb76393;box-shadow:inset 0 1px #f2cc7960,0 3px 6px #002821a3}
-.shell-page .start>.btn.pri,.shell-page .start .row>.btn.pri,.cos-page .btn.pri{color:#193622;background:linear-gradient(158deg,#fff0a5,#e0b342 61%,#c8912f);border-color:#f3cb65}
-.cos-avatars{display:block;padding:9px 7px 11px;border-color:#d9b56680}
-.avatar-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;justify-items:center}
-.avatar-choice.btn,.avatar-choice.avatar-add{width:clamp(38px,11.5vw,49px);height:clamp(38px,11.5vw,49px);min-height:0;padding:0;cursor:pointer}
-.avatar-choice[aria-pressed=true]{border-color:#fff4b8;box-shadow:0 0 0 2px #edc7588e}
-.avatar-choice.avatar-add{font-size:28px;font-weight:750;border-style:dashed;background:radial-gradient(circle at 30% 20%,#568e62,#1a533b 70%)}
-.avatar-input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.avatar-remove{display:block;margin:10px auto 0}
-.avatar-store{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.avatar-store .cos-item{grid-template-columns:1fr;min-width:0;padding:8px 5px;background:radial-gradient(110% 90% at 50% 0%,#226447,#0b3d2e);border:1px solid #dcb25960}
-.avatar-store .cos-item .cos-actions{display:grid;gap:4px}
-.avatar-store .cos-item .btn{font-size:11px;min-height:36px;padding:4px;line-height:1.12;white-space:normal}
-.avatar-store .cos-item strong{display:block;font-size:13px}
-.avatar-store .cos-item small{font-size:10px}
-.avatar-store .item-avatar{height:47px;width:47px;margin-bottom:4px}
-.cos-item-avatar .item-avatar .avatar-glyph{font-size:27px}
-@media(max-width:420px){.gbar{gap:4px}.gbar .sp{padding-inline:5px}.gbar .game-avatar{width:36px;height:36px}.gbar .game-avatar .avatar-glyph{font-size:21px}.pc .av{width:33px;height:33px;min-width:33px}.players.four .av{width:27px;height:27px;min-width:27px}}
-@media (orientation:landscape) and (max-height:420px){.shell-top{min-height:50px;padding-block:2px}.shell-avatar{width:42px;height:42px}.shell-avatar .avatar-glyph{font-size:24px}.shell-lang .nav-tile{min-height:36px}.pc .av{width:34px;height:34px;min-width:34px}}
-</style>
-<style>
+/* Claude v10/v11 look: card faces and backs, table glass, card motion (fanIn, dealIn, meldIn, drop).
+   Loaded before royal.css and premium-ui.css, so the QA11 home and shell keep their own design. */
 /* ===== 2026 look: a modern night-table card game =====
    Deep emerald table under a soft spotlight, glass HUD panels, crisp white cards with big indices,
    gold for team 1, sky blue for team 2, smooth motion. Everything below overrides the older styles. */
@@ -647,7 +623,6 @@ input::placeholder{color:var(--mute)}
 .pc b{font-size:12px}
 .pc .n{min-width:22px;padding:0 5px}
 @media (orientation:landscape){.sp{max-width:none;padding-inline-end:12px}.sp .team-caption{display:none}}
-
 /* v10 look over the app shell (top bar, tab dock, flow screens, packets) */
 .app-shell{background:transparent}
 .shell-top{background:rgba(3,11,9,.72);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -679,7 +654,152 @@ body{background:
     radial-gradient(circle at 50% 50%,rgba(247,198,74,.9) 0 9%,transparent 10%),
     repeating-conic-gradient(from 45deg at 50% 50%,#1f3a8a 0 25%,#16296a 0 50%) 0 0/12px 12px;border-color:#fff}
 .cos-preview{background:radial-gradient(circle at 50% 30%,var(--felt),var(--felt2));border-radius:20px}
+/* Royal green / pure gold. Card suit colours stay distinct for readability. */
+:root{--felt:#126046;--felt2:#063426;--panel:#105039;--line:#c39d4d72;--gold:#ffda75;--dim:#dde9bb;--ink:#fff7db;--rose:#cfebbd;--pk:#f1cd70}
+.app-shell{background:radial-gradient(ellipse at 50% -18%,#247157 0%,#0b4b36 50%,#032a20 100%)}
+.shell-top,.shell-dock{background:linear-gradient(170deg,#154e39,#073428 65%,#052b20);border-color:#d6ae5b58}
+.shell-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:58px;gap:0}
+.shell-brand{grid-column:1;min-width:0;font-size:17px;margin-inline-end:5px}.shell-brand>span{font-size:20px}
+.shell-controls{grid-column:2;display:grid;justify-items:center;position:relative}
+.shell-lang .nav-tile{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;min-width:128px;min-height:42px;padding:4px 31px;gap:0;border-radius:999px;font-weight:740;font-size:15px;text-align:center;color:#fff2c7;background:linear-gradient(155deg,#f6d48c38,#e6c4721c 40%,#ad8f4b12 66%,#eac16b28);border:1px solid #fcd38594;box-shadow:inset 0 1px 1px #fff0b3a1,inset 0 -1px 1px #fbcf6680,0 3px 9px #001a1580;backdrop-filter:blur(10px)}
+.shell-lang .nav-icon{position:absolute;inset-inline-start:11px;width:17px;height:17px;opacity:.92;filter:drop-shadow(0 1px 1px #001c16)}
+.shell-lang .nav-tile span{text-align:center;white-space:nowrap}
+.profile-button{position:absolute;inset-inline-start:calc(100% + 12px);align-self:center;display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:none;cursor:pointer}
+.profile-button:focus-visible,.avatar-add:focus-within{outline:2px solid #ffe996;outline-offset:3px}
+.avatar-glyph{display:block;font-family:system-ui,'Apple Color Emoji','Noto Color Emoji',sans-serif;line-height:1;text-shadow:0 2px 3px #001b17a3}
+.cos-avatar,.avatar-choice{position:relative;display:inline-grid;place-items:center;flex:none;box-sizing:border-box;width:52px;height:52px;overflow:hidden;border-radius:50%;border:2px solid #f5cf6b;color:#ffea98;background:radial-gradient(circle at 32% 16%,#44885e,#17513b 55%,#052e24);box-shadow:inset 0 1px 2px #fff7,inset 0 -4px 6px #001d177a,0 2px 7px #001c1880}
+.cos-avatar .avatar-glyph,.avatar-choice .avatar-glyph{font-size:29px}
+.shell-avatar{width:48px;height:48px}.shell-avatar .avatar-glyph{font-size:28px}
+.avatar-photo{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+:root[data-frame=frame-gold] :is(.shell-avatar,.game-avatar),.cos-preview[data-frame=frame-gold] .profile-preview{border:3px double #ffe8a8;box-shadow:0 0 0 2px #b98a2f,0 0 12px #b98a2f80}
+.game-avatar{width:40px;height:40px}.game-avatar .avatar-glyph{font-size:23px}
+.pc .av,.players.four .av{display:grid;width:38px;height:38px;min-width:38px;font-size:17px;background:radial-gradient(circle at 28% 14%,#70a979,#214f3a 50%,#102f26);border-color:#ecd18c;color:#fff2b4}
+.players.four .av{width:27px;height:27px;min-width:27px;font-size:13px}
+.bot-av{display:grid;place-items:center;flex:none;overflow:hidden;border-radius:50%}
+.bot-av .bot-art{display:block;width:100%;height:100%}
+.bot-seat{padding:6px 4px;gap:3px}
+.bot-seat-info{display:flex;align-items:center;gap:4px;text-align:start;justify-content:center;width:100%;min-width:0}
+.bot-lobby-av{width:31px;height:31px;border:1px solid #e7c26a}
+.bot-seat-copy{min-width:0}
+.bot-seat-copy b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bot-seat-copy small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bot-seat .kick{margin:0;font-size:11px;padding:0 5px}
+.sp.t1,.pc.t1,.zone.t1{border-color:#b5ce826d}
+.main-menu .hero h1{color:#ffe386;text-shadow:0 3px 0 #92651d,0 6px 15px #001e1680}
+.shell-page .main-menu .start>.btn,.shell-page .start>.btn,.shell-page .start .row>.btn,.flow-head h2,.cos-page h2,.cos-page h3,.cos-page .note,.cos-item,.cos-item strong,.cos-actions,.avatar-grid,.avatar-choice,.avatar-choice span,.cos-avatars legend{text-align:center;justify-content:center}
+.shell-page .start input{text-align:center}
+.shell-page .start label,.shell-page .team-setup legend{text-align:center;width:100%}
+.shell-page .start>.btn,.shell-page .start .row>.btn{color:#ffe7a3;background:linear-gradient(168deg,#226249,#0c4131 70%);border-color:#deb76393;box-shadow:inset 0 1px #f2cc7960,0 3px 6px #002821a3}
+.shell-page .start>.btn.pri,.shell-page .start .row>.btn.pri,.cos-page .btn.pri{color:#193622;background:linear-gradient(158deg,#fff0a5,#e0b342 61%,#c8912f);border-color:#f3cb65}
+.cos-avatars{display:block;padding:9px 7px 11px;border-color:#d9b56680}
+.avatar-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;justify-items:center}
+.avatar-choice.btn,.avatar-choice.avatar-add{width:clamp(38px,11.5vw,49px);height:clamp(38px,11.5vw,49px);min-height:0;padding:0;cursor:pointer}
+.avatar-choice[aria-pressed=true]{border-color:#fff4b8;box-shadow:0 0 0 2px #edc7588e}
+.avatar-choice.avatar-add{font-size:28px;font-weight:750;border-style:dashed;background:radial-gradient(circle at 30% 20%,#568e62,#1a533b 70%)}
+.avatar-input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.avatar-remove{display:block;margin:10px auto 0}
+.avatar-store{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.avatar-store .cos-item{grid-template-columns:1fr;min-width:0;padding:8px 5px;background:radial-gradient(110% 90% at 50% 0%,#226447,#0b3d2e);border:1px solid #dcb25960}
+.avatar-store .cos-item .cos-actions{display:grid;gap:4px}
+.avatar-store .cos-item .btn{font-size:11px;min-height:36px;padding:4px;line-height:1.12;white-space:normal}
+.avatar-store .cos-item strong{display:block;font-size:13px}
+.avatar-store .cos-item small{font-size:10px}
+.avatar-store .item-avatar{height:47px;width:47px;margin-bottom:4px}
+.cos-item-avatar .item-avatar .avatar-glyph{font-size:27px}
+@media(max-width:420px){.gbar{gap:4px}.gbar .sp{padding-inline:5px}.gbar .game-avatar{width:36px;height:36px}.gbar .game-avatar .avatar-glyph{font-size:21px}.pc .av{width:33px;height:33px;min-width:33px}.players.four .av{width:27px;height:27px;min-width:27px}}
+@media (orientation:landscape) and (max-height:420px){.shell-top{min-height:50px;padding-block:2px}.shell-avatar{width:42px;height:42px}.shell-avatar .avatar-glyph{font-size:24px}.shell-lang .nav-tile{min-height:36px}.pc .av{width:34px;height:34px;min-width:34px}}
+/* Biriba — a jewel-green card room. Game geometry remains with the base theme. */
+.app-shell{background:radial-gradient(65% 60% at 50% 3%,#205f4b 0%,#103f31 44%,transparent 100%),radial-gradient(70% 65% at 50% 100%,#112e25 0%,#081c16 74%)}
+.shell-top,.shell-dock{background:linear-gradient(170deg,#162e25,#0b211a 68%);border-color:#be9a5c59;box-shadow:0 4px 18px #0003}
+.shell-brand{color:#ffdf9b;letter-spacing:-.025em}
+.shell-brand>span{display:grid;place-items:center;width:30px;height:30px;color:#211c12;background:linear-gradient(145deg,#fff2c8,#d6a454);border:1px solid #ffe6a4;border-radius:9px;box-shadow:inset 0 1px #fff9,0 2px 0 #705027,0 4px 10px #0005}
+.shell-lang .nav-tile{background:linear-gradient(160deg,#88b6a52c,#e8f9f609 48%,#d2ece820);border-color:#b5d6c55c;box-shadow:inset 0 1px 0 #fff3,0 4px 12px #030e0a60}
+.dock-key{font-weight:750;color:#d0e3d4}
+.dock-key svg{border-radius:10px;background:radial-gradient(100% 105% at 25% 2%,#6eac93,#2c5f4c 36%,#132f27 80%);border-color:#8bbea557;color:#f8e6b5}
+.dock-key[aria-current=page]{color:#ffe5aa;background:linear-gradient(#f0b65622,#f0b6560a);border-color:#e4b35c48}
+.dock-key[aria-current=page] svg{border-color:#fff2bd;color:#1e2f24;background:linear-gradient(155deg,#ffffdc,#efc76c 46%,#bd8139 100%);box-shadow:inset 0 1px 0 #fff,0 2px 0 #754723,0 3px 10px #e8b95748}
+.profile-button .shell-avatar{background:radial-gradient(circle at 35% 10%,#629780,#205b42 45%,#0c2c22 88%)}
+.shell-page .prem-home{box-sizing:border-box;width:100%;max-width:660px;margin-inline:auto;padding:12px clamp(12px,4vw,28px) 18px;display:grid;gap:14px;align-content:start}
+.shell-page .prem-home .prem-hero{--card-w:clamp(46px,14.7vw,78px);--deck-shift:calc(var(--card-w) * .68);min-width:0;isolation:isolate;position:relative;display:grid;justify-items:center;align-content:end;padding:0;overflow:hidden;border:1px solid #d3aa6850;border-radius:24px;background:radial-gradient(ellipse at 50% 16%,#50957866,#1d5c4966 42%,transparent 70%),linear-gradient(160deg,#214e3f,#0b2920 62%,#081f18);box-shadow:inset 0 1px 0 #d8e9ca2f,inset 0 0 34px #c4eecb0c,0 12px 28px #020e0a5e}
+.prem-hero::before{content:"";pointer-events:none;position:absolute;z-index:-1;inset:7px;border:1px solid #d6ad6935;border-radius:17px;background:repeating-linear-gradient(132deg,transparent 0 30px,#b9e3ba0c 30px 31px,transparent 31px 60px);mask-image:linear-gradient(#000,transparent 90%)}
+.prem-showcase{position:relative;width:100%;height:clamp(128px,38vw,212px);isolation:isolate}
+.prem-table-art{position:absolute;z-index:-1;left:50%;top:53%;width:min(94%,455px);height:66%;transform:translate(-50%,-32%) rotateX(45deg);border-radius:50%;border:1px solid #e9b86655;box-shadow:inset 0 0 24px #09211caa,0 0 0 5px #1d5e4766,0 0 0 6px #f6c5772e,0 22px 35px #00160fa6;background:radial-gradient(ellipse,#4f886952 0%,#27614d37 55%,#21372d5f 100%)}
+.prem-table-art span,.prem-table-art i{position:absolute;inset:12%;display:block;border:1px solid #e9b86638;border-radius:50%}
+.prem-table-art i{inset:26%;border-style:dashed}
+.prem-deck{position:absolute;inset:19% 0 auto;height:72%;perspective:900px;pointer-events:none}
+.prem-deck-silhouette{position:absolute;left:50%;top:46%;width:calc(var(--card-w) * .78);height:calc(var(--card-w) * .94);transform:translate3d(calc(var(--deck-shift) * 2.25),8px,0) rotate(22deg);border-radius:8px;border:1px solid #c99b5270;background:repeating-linear-gradient(138deg,#255746 0 3px,#1d493b 3px 5px);box-shadow:2px 2px 0 #b68b5955,3px 5px 0 #103024,4px 6px 12px #08221a;opacity:.65}
+.prem-card{--card-x:calc(var(--seat) * var(--deck-shift));--card-y:calc(var(--seat-abs) * 8px);--card-r:calc(var(--seat) * 13deg);position:absolute;top:0;left:50%;margin-left:calc(var(--card-w) * -.5);width:var(--card-w);height:calc(var(--card-w) * 1.43);transform-origin:50% 83%;transform:translate3d(var(--card-x),var(--card-y),0) rotate(var(--card-r));perspective:500px}
+.prem-card-turn{width:100%;height:100%;position:relative;border-radius:calc(var(--card-w) * .12);transform-style:preserve-3d}
+.prem-card-face,.prem-card-back{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;box-shadow:0 1px 0 #fff8,0 2px 0 #b7aba0,0 9px 13px #06181180;box-sizing:border-box}
+.prem-card-face{color:#153e32;display:grid;place-items:center;border:1px solid #fff6df;background:linear-gradient(150deg,#fffef2,#f8edce 76%,#dbc498)}
+.prem-card-face::before{content:"";position:absolute;inset:6%;border:1px solid #aa753239;border-radius:calc(var(--card-w) * .08)}
+.prem-card-face.prem-card-red{color:#972536}
+.prem-card-index{position:absolute;top:7%;left:8%;display:grid;justify-items:center;gap:1px;font:700 calc(var(--card-w) * .23)/1 Georgia,serif;direction:ltr}
+.prem-card-index .prem-suit{width:calc(var(--card-w) * .15);height:auto;display:block}
+.prem-card-index-end{inset:auto 8% 7% auto;transform:rotate(180deg)}
+.prem-card-crest{width:51%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #d3aa67a3;border-radius:50%;background:#fff5d2;box-shadow:0 0 0 2px #d4ad7140}
+.prem-card-crest svg{width:70%;height:70%;filter:drop-shadow(0 1px 0 #fff);display:block}
+.prem-card-back{transform:rotateY(180deg);display:grid;place-items:center;border:1px solid #ffe3a5;color:#f9cf77;background:repeating-conic-gradient(from 45deg,#2b5e50 0 25%,#194437 0 50%) 0 0/10px 10px}
+.prem-card-back::before{content:"";position:absolute;inset:8%;border:1px solid #e8b571a3;border-radius:inherit}
+.prem-card-back>span{display:grid;place-items:center;width:55%;aspect-ratio:1;border:1px solid #e6b45d;border-radius:50%;background:#153b30}
+.prem-card-back svg{width:64%;height:64%}
+.prem-replay{position:absolute;z-index:2;inset-block-start:9px;inset-inline-end:9px;width:44px;height:44px;display:grid;place-items:center;border:1px solid #d7bd8a65;border-radius:14px;color:#f6deb0;background:linear-gradient(150deg,#2f574c,#15362d);box-shadow:inset 0 1px #fff3,0 3px 9px #06161165;cursor:pointer}
+.prem-replay svg{width:20px;height:20px}
+.prem-lockup{position:relative;width:100%;padding:0 10px 12px;margin-top:-8px;text-align:center}
+.shell-page .prem-home .prem-lockup h1{margin:0;color:#ffe5a0;font-size:clamp(43px,12vw,72px);line-height:1.04;letter-spacing:-.035em;font-family:'El Messiri',Cairo,system-ui,sans-serif;font-weight:900;text-shadow:0 2px #95632a,0 4px 15px #0009}
+.prem-lockup h1::before,.prem-lockup h1::after{content:"";width:clamp(14px,5.9vw,40px);height:1px;display:inline-block;vertical-align:middle;margin-inline:10px;background:linear-gradient(90deg,#d6a85522,#e9bd67bb,#d6a85522)}
+.prem-release{display:inline-flex;margin:6px 0 1px;color:#d7e6cd;font:700 12px/1.15 system-ui,Cairo,sans-serif;padding:4px 10px;border:1px solid #b9d2aa3d;border-radius:999px;background:#10352a}
+.prem-menu{display:grid;min-width:0;gap:8px}
+.prem-modes,.prem-utility{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;min-width:0}
+.prem-action{font:700 clamp(13px,3.4vw,16px)/1.23 system-ui,Cairo,sans-serif;min-width:0;min-height:54px;padding:7px 9px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:15px;border:1px solid #9ac4ad53;color:#fff4d6;background:linear-gradient(165deg,#295346,#123329 76%);box-shadow:inset 0 1px #bce0c82c,0 3px 0 #061e16,0 6px 13px #0003;cursor:pointer;text-align:center;transition:box-shadow .13s,scale .13s}
+.prem-action-glyph{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;color:#ffd895;border:1px solid #b7b9834d;background:radial-gradient(95% 70% at 20% 0%,#7a9e79,#316354 47%,#183e33);box-shadow:inset 0 1px #fff3,0 2px #06291d,0 3px 6px #0003}
+.prem-action-glyph svg{width:18px;height:18px;display:block;filter:drop-shadow(0 1px 0 #0004)}
+.prem-primary{min-height:60px;font-size:clamp(17px,5vw,22px);color:#183427;border-color:#ffe8a9;background:linear-gradient(150deg,#fff4c0,#ffd984 37%,#d5a451 95%);box-shadow:inset 0 1px #ffffde,0 4px 0 #7b4b21,0 9px 20px #100c0755}
+.prem-primary .prem-action-glyph{width:33px;height:33px;background:linear-gradient(155deg,#fff0c0,#e6b761);border-color:#956b2f65;box-shadow:inset 0 1px #fff8,0 2px #a36b2a85;color:#183b2d}
+.prem-utility .prem-action{min-height:44px;background:#16342b80;border-color:#86aa9537;box-shadow:none;color:#dce7cb}
+.prem-utility .prem-action-glyph{width:24px;height:24px;border:0;box-shadow:none;background:transparent;color:#eac478}
+.prem-rules .prem-action-glyph svg,.prem-resume .prem-action-glyph svg{width:16px;height:16px}
+.prem-action:active,.prem-replay:active{scale:.985;box-shadow:inset 0 2px 5px #0004}
+.prem-action:focus-visible,.prem-replay:focus-visible{outline:2px solid #ffe9a1;outline-offset:2px}
+/* Playing-table touchups: no dimensions, ranks, layout, or rules changed. */
+.g .gbar{background:linear-gradient(180deg,#15342be8,#0c261ddb);box-shadow:inset 0 -1px #dcb26b4a}
+.g .gbar .ib,.g .gbar .sp{box-shadow:inset 0 1px #ddeac329,0 2px 4px #041d175c}
+.g .pc{background:linear-gradient(147deg,#24463bf2,#153129ec);box-shadow:inset 0 1px #a2ccad28,0 2px 6px #001b1780}
+.g .pc.turn{box-shadow:inset 0 1px #efe0ab55,0 0 0 1px #eac87bae,0 2px 12px #e8b66638}
+.g .zone{background-image:repeating-linear-gradient(124deg,transparent 0 9px,#e6f6d50a 10px 11px,transparent 12px 23px);box-shadow:inset 0 1px 0 #f7db9836,inset 0 0 23px #001a1438}
+.g .zl{box-shadow:0 3px 8px #041e1670}
+.g .packet-slot:not([disabled]){box-shadow:0 0 0 1px #fff0ad66,0 0 11px #eac46b6e}
+.g .pc .bot-av:has(.pk-mark){overflow:visible}
+.g .pc .bot-av:has(.pk-mark) .bot-art{border-radius:50%}
+@media(max-width:355px){
+ .shell-page .prem-home{padding-inline:9px;gap:10px}
+ .prem-modes .prem-action{gap:5px;padding-inline:6px}
+ .prem-modes .prem-action-glyph{width:26px;height:26px}
+}
+@media(orientation:portrait) and (max-height:690px){
+ .shell-page .prem-home{padding-top:9px;gap:10px}
+ .shell-page .prem-home .prem-hero{--card-w:clamp(44px,13vw,62px)}
+ .prem-showcase{height:clamp(111px,34vw,165px)}
+ .prem-lockup{padding-bottom:9px}
+ .prem-lockup .prem-release{margin-top:4px}
+}
+@media(orientation:landscape) and (min-width:620px){
+ .shell-page .prem-home{max-width:1040px;min-height:100%;grid-template-columns:minmax(235px,1.07fr) minmax(240px,1fr);align-content:center;align-items:center;gap:clamp(12px,3vw,34px);padding:13px clamp(14px,4vw,42px)}
+ .shell-page .prem-home .prem-hero{--card-w:clamp(48px,8.5vw,84px)}
+ .prem-showcase{height:clamp(144px,24vw,228px)}
+ .prem-menu{align-self:center}
+}
+@media(orientation:landscape) and (min-width:620px) and (max-height:435px){
+ .shell-page .prem-home .prem-hero{--card-w:clamp(45px,13vh,58px)}
+ .prem-showcase{height:clamp(117px,34vh,147px)}
+ .shell-page .prem-home .prem-lockup h1{font-size:clamp(38px,12vh,52px)}
+ .prem-lockup{padding-bottom:9px}
+ .prem-action{min-height:47px}
+ .prem-primary{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){.prem-action,.prem-replay{transition:none}}
 </style>
+<div id="packet-notice" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -1521,20 +1641,7 @@ function splitHandRows(hand) {
 const handW = () => Math.round(Math.max(44, Math.min(70, innerHeight * 0.2, innerWidth * (portrait() ? 0.15 : 0.09))));
 
 /* ---------- views ---------- */
-function homeView() {
-  const fan = [['H', 7], ['H', 8], ['H', 9], ['J'], ['H', 11], ['H', 12], ['H', 13]];
-  const fanHTML = fan.map((f, i) => card(f[0] === 'J' ? 104 : 13 + f[1] - 1).replace('class="cd', `style="transform:translateX(-50%) rotate(${(i - 3) * 11}deg)" class="cd`)).join('');
-  return `<main class="wrap main-menu">
-  <header class="hero"><div class="fan" aria-hidden="true">${fanHTML}</div>
-    <h1>بريبا</h1><small aria-label="الإصدار">${RELEASE}</small></header>
-  <section class="start" aria-label="ابدأ">
-    ${ROOM_API ? '<button class="btn pri" data-act="onlineSetup">العب أونلاين</button>' : ''}
-    <button class="btn" data-act="aiSetup">العب ضد الكمبيوتر</button>
-    <button class="btn" data-act="local">العب على موبايل واحد</button>
-    ${localSave() ? '<button class="btn" data-act="resumeLocal">كمّل الماتش المحفوظ</button>' : ''}
-    <button class="btn" data-act="help">طريقة اللعب</button>
-  </section></main>`;
-}
+function homeView(){ return premiumHomeView(); }
 function setupControls(includeName=true) {
   return `${includeName ? `    <label for="nm">اسمك على الترابيزة</label>
     <input id="nm" dir="auto" maxlength="16" placeholder="مثلاً: منصور" value="${esc(S.me.name)}" autocomplete="nickname">
@@ -1590,7 +1697,7 @@ function chip(s, showEveryCount = false) {
   const turn = G.status === 'playing' && r.turn === s, pk = r.pkHolder[t] === s;
   const online = !ROOM_API && S.mode === 'online' && !x.bot;
   return `<div class="pc t${t} ${turn ? 'turn' : ''} ${pk ? 'pk' : ''}" title="${pk ? 'معاه الباكييه' : ''}">
-    <div class="av${x.bot ? ' bot-av' : ''}">${x.bot ? botPortrait(s) : esc(String(nameOf(s)).trim().charAt(0).toUpperCase() || '?')}${online ? `<i class="dot ${S.online.has(x.id) ? '' : 'off'}"></i>` : ''}</div>
+    <div class="av${x.bot ? ' bot-av' : ''}">${x.bot ? botPortrait(s) : esc(String(nameOf(s)).trim().charAt(0).toUpperCase() || '?')}${online ? `<i class="dot ${S.online.has(x.id) ? '' : 'off'}"></i>` : ''}${pk ? packetHolderBadge() : ''}</div>
     <div class="pn"><bdi title="${esc(nameOf(s))}"><b>${esc(x.bot ? 'كمبيوتر' : nameOf(s))}</b></bdi>${x.bot ? (turn ? '<span class="think">بيفكر<i>.</i><i>.</i><i>.</i></span>' : `<span>${ROOM_API && S.mode === 'online' ? 'محترف' : LVN[x.bot]}</span>`) : ''}</div>
     ${!showEveryCount && turn && !x.bot && timeLeft() != null ? `<i class="tmr cl">${AR(timeLeft())}</i>` : `<i class="n" title="عدد الكروت في الإيد" aria-label="${AR(r.hands[s].length)} كارت في الإيد">${AR(r.hands[s].length)}</i>`}</div>`;
 }
@@ -1687,6 +1794,7 @@ function sheetView() {
       <button class="btn" style="width:100%;margin-top:10px" data-act="closeSheet">ارجع للترابيزة</button></div></div>`;
   }
   return `<div class="ov" data-act="closeSheet"><div class="sheet"><h2>القايمة</h2><div class="menu">
+    ${soundControl(true)}
     <button class="btn" data-act="score">ورقة النتايج</button>
     <button class="btn" data-act="help">طريقة اللعب</button>
     ${S.hideOv && G.status !== 'playing' ? '<button class="btn" data-act="undismiss">نتيجة الجولة</button>' : ''}
@@ -1872,6 +1980,8 @@ function render() {
   mountView(h);
   paintQuickComments();
   paintProgressEntry();
+  paintPacketNotice();
+  cardAudioObserve(S.G,S.mode);
   document.body.classList.toggle('ingame', !!document.querySelector('.g'));
   fitAll();
   if (gameViewKey && portrait() && $('.g')) {
@@ -2241,6 +2351,7 @@ function startLocal(ai) {
   G.timer = S.timer;
   G = stampTurn(null, B.apply(G, 0, { k: 'start' }).G);
   S.G = G; S.shown = -1; S.cover = !S.ai; onState();
+  cardAudioDeal();
 }
 
 
@@ -2359,6 +2470,14 @@ document.addEventListener('click', e => {
     case 'ai': startLocal(true); break;
     case 'lvl': S.level = el.dataset.l; ls.set('biriba.level', S.level); render(); break;
     case 'language': switchLanguage(); break;
+    case 'testCardSound': runSoundTest(); break;
+    case 'setCardSound':
+      ++soundTestRequest; updateSoundTest('');
+      cardAudioSetEnabled(!cardAudioEnabled());
+      render();
+      $('[data-act=setCardSound]')?.focus({preventScroll:true});
+      break;
+    case 'replayHomeCards': premiumReplayHome(); break;
     case 'cosSettings': openCosmetics('settings'); break;
     case 'cosStore': openCosmetics('store'); break;
     case 'cosRetry': refreshCosmetics(); break;
@@ -2783,6 +2902,7 @@ function cosmeticsView(){
  ${mainBack("cos-back")}
  <h2>${store?'متجر بريبا':'إعدادات المظهر'}</h2>
  ${cosProfile?`<dl class="cos-wallet"><div><dt>المستوى</dt><dd>${AR(cosProfile.level)}</dd></div><div><dt>الخبرة</dt><dd>${AR(cosProfile.xp)}</dd></div><div><dt>الدهب</dt><dd>${AR(cosProfile.gold)}</dd></div><div><dt>الجواهر</dt><dd>${AR(cosProfile.gems)}</dd></div></dl>`:''}
+ ${!store?soundSettingsView():''}
  ${progressionView()}
  ${betaActive?'<p class="beta-tag">رصيد تجريبي</p>':''}
  <p class="note">${!ROOM_API&&!betaActive?'نسخة الأوفلاين: جرّب المعاينات هنا، والشراء بالدهب من نسخة الأونلاين.':store&&!betaActive?'في الماتش الأونلاين المكتمل: ٥٠ دهب للفوز، ١٥ للخسارة، و٢٥ زيادة لأول فوز النهارده. لازم لاعبين حقيقيين على الأقل.':!store?'الصورة بتتحفظ على الجهاز ده بس ومش بتتشاف عند باقي اللاعيبة.':''}</p>
@@ -2848,7 +2968,7 @@ function makePage(key,h){
 }
 function mountView(h){
   const app=$('#app');
-  if(S.mode!=='home'){app.replaceChildren(htmlFragment(h));return;}
+  if(S.mode!=='home'){cardAudioCancelHome();app.replaceChildren(htmlFragment(h));return;}
   const key=S.sheet||'main';
   let shell=app.firstElementChild;
   if(!shell?.classList.contains('app-shell')){
@@ -2868,10 +2988,13 @@ function mountView(h){
   const next=makePage(key,h);
   if(active?.dataset.screen===key){
     // Fetch/poll rerenders must not reset the scroll position or restart a transition.
+    if(key==='main' && premiumRefreshHome(active,next))return;
     active.replaceChildren(...next.childNodes);return;
   }
   stage.querySelectorAll('.leaving').forEach(el=>el.remove());
   stage.append(next);
+  if(key==='main')premiumHomeMounted(next);
+  if(key!=='main')cardAudioCancelHome();
   if(!active)return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches || !next.animate){active.remove();return;}
   decorateInactive(active);active.classList.add('leaving');
@@ -3222,7 +3345,429 @@ function botPortrait(seat) {
   </svg>`;
 }
 
-const EN_TEXT = {"بريبا": "Biriba", "بريبا أونلاين": "Biriba Online", "بريبا أونلاين · تجريبية": "Biriba Online · Beta", "الإصدار": "Version", "الإعدادات": "Settings", "المتجر": "Store", "البروفايل والمتجر": "Profile and store", "المظهر والمقتنيات": "Appearance and collection", "الكوتشينة بقواعدنا — أونلاين مع صحابك، كل واحد من موبايله": "Our house rules. Play online with friends, each on their own phone.", "الكوتشينة بقواعدنا — ضد الكمبيوتر أو مع صحابك على نفس الموبايل": "Our house rules. Play against the computer or share one phone with friends.", "ابدأ": "Get started", "اسمك على الترابيزة": "Your name at the table", "مثلاً: منصور": "e.g. Mansour", "وقت كل دور": "Turn timer", "وقت كل دور:": "Turn timer:", "أسامي الفريقين (اختياري)": "Team names (optional)", "اعمل ترابيزة لأصحابك": "Create a room for friends", "أو ادخل ترابيزة صاحبك": "Or join a friend's room", "كود الترابيزة": "Room code", "ادخل": "Join", "أو العب ضد الكمبيوتر": "Or play against the computer", "العب ضد الكمبيوتر": "Play against the computer", "درجة الصعوبة": "Difficulty", "سهل": "Easy", "متوسط": "Medium", "صعب": "Hard", "كمّل الماتش المحفوظ": "Resume saved match", "ابدأ ضد الكمبيوتر": "Play against the computer", "إنت وزميلك كمبيوتر، قصاد فريق كمبيوتر.": "Team up with a computer partner against two computer opponents.", "أو": "Or", "4 لاعيبة على موبايل واحد بالدور": "4 players on one phone", "طريقة اللعب": "How to play", "اقعد هنا": "Sit here", "محترف ·": "Expert ·", "شيل الكمبيوتر": "Remove computer", "(إنت)": "(you)", "إنت": "You", "خروج": "Exit", "ترابيزة رقم": "Room code", "انسخ الكود": "Copy code", "شارك لينك الترابيزة": "Share room link", "ابعته لصحابك": "Share with friends", "ابعت اللينك لأصحابك بس. يفتحوه، يكتبوا أساميهم ويدخلوا.": "Send the link only to friends. They can open it, enter a name, and join.", "اللي قاعدين قصاد بعض فريق واحد.": "Players sitting opposite each other are teammates.", "ضيف كمبيوتر محترف": "Add expert computer", "الكمبيوتر هيملا مكان فاضي. لو صاحبك وصل قبل البداية، شيله وسيب له المكان.": "A computer fills an empty seat. Remove it if a friend arrives before the match starts.", "يلا نبدأ": "Start match", "مستنيين صاحب الترابيزة يبدأ": "Waiting for the host to start", "مستنيين الباقيين يقعدوا": "Waiting for more players", "قوم من مكانك": "Leave seat", "اختار مكان فاضي عشان تقعد.": "Choose an empty seat.", "معاه الباكييه": "Has the packet", "كمبيوتر": "Computer", "بيفكر": "Thinking", "محترف": "Expert", "عدد الكروت في الإيد": "Cards in hand", "نقّل الجوكر للطرف التاني": "Move the joker to the other end", "بريبا بيور": "Pure Biriba", "بيريبا": "Biriba", "سيرتينا": "Sertina", "زوّد الكروت اللي اخترتها هنا": "Add selected cards here", "القايمة": "Menu", "من غير قاطوع الجولة دي": "No trump suit this round", "القاطوع": "Trump suit", "من غير قاطوع": "No trump suit", "النتيجة": "Result", "رتّب الورق": "Sort cards", "اللاعبين": "Players", "جولات من غير بيريبا": "Rounds without a Biriba", "دوس هنا عشان تنزّل الفتحة": "Tap to play the meld", "لسه مفيش فتحات": "No melds yet", "فتحة خاصة": "Private opening", "فتحة مخفية:": "Private opening:", "رجّع ورق الفتحة": "Return opening cards", "ثبّت الفتحة": "Confirm opening", "آخر حركة للكمبيوتر": "Last computer move", "دورك": "Your turn", "نزّل": "Meld", "اقفل الجولة": "End round", "دوس تاني": "Tap again", "ارمي هنا": "Discard here", "الأرض": "Discard pile", "ورقك": "Your hand", "إنت بتتفرج — الأماكن كلها محجوزة": "You're spectating. All seats are taken.", "أنا جاهز — ورّيني ورقي": "I'm ready — show my cards", "خد الأرض كلها": "Take the whole pile", "الأرض فاضية": "The discard pile is empty", "دوس على الورق أو على الزرار عشان تاخد الأرض كلها.": "Tap the cards or the button to take the entire pile.", "اقفل": "Close", "دلوقتي (على الترابيزة)": "Current table points", "ورقة النتايج": "Score sheet", "الجولة": "Round", "المجموع": "Total", "«دلوقتي» هي نقط كل فريق على الترابيزة في الجولة دي، من غير خصم الورق اللي في الإيد.": "Current points are the cards on the table this round, before deducting cards still in hand.", "ارجع للترابيزة": "Back to table", "نتيجة الجولة": "Round result", "إنهاء اللعبة": "End game", "اخرج من الترابيزة": "Leave room", "أسامي اللاعيبة": "Player names", "اللي قاعدين قصاد بعض في نفس الفريق. ممكن تسيب أي اسم فاضي.": "Players across from each other are teammates. Names are optional.", "وزّع الورق": "Deal cards", "رجوع": "Back", "رجوع للشاشة الرئيسية": "Back to home", "ماتش جديد": "New match", "ابدأ الراوند الفاصل": "Start tiebreaker", "الجولة الجاية": "Next round", "بص على الترابيزة": "View table", "مفيش ترابيزة بالرقم ده — اتأكد من الرقم.": "Room not found. Check the code.", "بيفتح الترابيزة…": "Opening room…", "خيارات بريبا": "Biriba options", "● دورك — بريبا": "● Your turn — Biriba", "دوس تاني عشان تخرج": "Tap again to leave", "جوكر": "Joker", "سحب من الكومة": "Drew from the stock", "خد الأرض": "Took the discard pile", "زوّد على فتحة": "Added to a meld", "نزّل فتحة": "Played a meld", "قفل الجولة": "Ended the round", "لعب حركة": "Made a move", "انسخ لينك الترابيزة": "Copy the room link", "تعالى على ترابيزة بريبا": "Join my Biriba table", "ضهر كلاسيك": "Classic card back", "ضهر ملكي": "Royal card back", "الترابيزة الخضرا": "Green table", "ترابيزة نص الليل": "Midnight table", "إطار بسيط": "Simple frame", "إطار دهبي": "Gold frame", "مقدرناش نحمّل رصيدك دلوقتي. جرّب تاني.": "Couldn't load your balance. Try again.", "اتضافت لمقتنياتك. دوس «استخدم» عشان تظهر في اللعب.": "Added to your collection. Tap Use to equip it.", "اتحفظ اختيارك.": "Your choice was saved.", "الدهب مش كفاية.": "Not enough gold.", "معرفناش نكمّل الطلب. جرّب تاني.": "We couldn't complete the request. Try again.", "مُستخدَم": "Equipped", "استخدم": "Use", "رصيد الدهب مش كفاية": "Not enough gold", "عاين": "Preview", "لاعب بريبا": "Biriba player", "ضهر الكوتشينة": "Card backs", "شكل الترابيزة": "Table themes", "إطار البروفايل": "Profile frames", "متجر بريبا": "Biriba Store", "إعدادات بريبا": "Biriba Settings", "رجوع للعبة": "Back to game", "إعدادات المظهر": "Appearance settings", "المستوى": "Level", "الخبرة": "XP", "الدهب": "Gold", "الجواهر": "Gems", "الدهب من الفوز بماتش أونلاين فيه لاعبين حقيقيين على الأقل. الجواهر لسه مش متاحة.": "Earn gold by winning an online match with at least two human players. Gems aren't available yet.", "البروفايل والرصيد مربوطين بالمتصفح ده. الحسابات وصور البروفايل لسه مش متاحة.": "Your profile and balance are linked to this browser. Accounts and profile photos aren't available yet.", "معاينة الشكل": "Appearance preview", "معاينة": "Preview", "ثواني…": "Loading…", "حاول تاني": "Try again", "رمز البروفايل": "Profile symbol", "رمز البستوني": "Spade symbol", "رمز القلب": "Heart symbol", "رمز الديناري": "Diamond symbol", "رمز السباتي": "Club symbol", "راجع البيانات وحاول تاني.": "Check your details and try again.", "الترابيزة مش موجودة أو انتهت صلاحيتها.": "This room doesn’t exist or has expired.", "الدخول للترابيزة محتاج دعوة ومكان فاضي.": "You need an invitation and an open seat to join.", "الترابيزة اتحدّثت. جرّب الحركة تاني.": "The room has changed. Try your move again.", "الصفحة مش موجودة.": "Page not found.", "الطلب ده غير متاح.": "This request isn’t supported.", "استنى دقيقة قبل ما تعمل ترابيزة تانية.": "Wait a minute before creating another room.", "مقدرناش نعمل ترابيزة دلوقتي. جرّب تاني.": "Couldn’t create the room. Try again.", "الماتش بدأ. مفيش دخول بعد توزيع الورق.": "The match has started. You can’t join after the deal.", "الترابيزة كاملة.": "The room is full.", "استنى دور الكمبيوتر.": "Wait for the computer to play.", "دور الكمبيوتر لسه مخلصش.": "The computer hasn’t finished its turn.", "وقت الدور لسه مخلصش.": "There’s still time left on this turn.", "الدور محتاج حركة من اللاعب.": "The player needs to make a move to finish this turn.", "وقت الدور خلص.": "Time’s up for this turn.", "الاتصال بالترابيزة وقف لحظة. جرّب تاني.": "Connection to the room was interrupted. Try again.", "الترابيزة مش موجودة أو انتهت.": "This room doesn’t exist or has expired.", "المكان ده مش مربوط بالمتصفح ده.": "This seat isn’t linked to this browser.", "الترابيزة كملت أربع لاعيبة.": "All four seats are taken.", "الاتصال وقف لحظة. جرّب تاني.": "Connection was interrupted. Try again.", "الاتصال قطع. اللعبة بتحاول ترجع.": "Connection lost. Reconnecting…", "مفيش ترابيزة محفوظة هنا.": "There’s no saved room in this browser.", "لينك الترابيزة اتنسخ": "Room link copied", "اشتري الشكل الأول.": "Buy this style first.", "مفيش فتحة مستنية ترجع.": "There’s no opening meld to undo.", "اختار ورق الفتحة الأول.": "Select the cards for your opening meld first.", "كمّل الحد الأدنى قبل ما تثبّت الفتحة.": "Reach the minimum score before confirming the opening.", "الفتحة كبيرة. ثبّتها أو رجّع الورق.": "This opening is too large. Confirm it or take your cards back.", "لازم تكمّل الحد الأدنى قبل ما تخلص الورق في إيدك.": "Reach the minimum score before playing your last card.", "ثبّت الفتحة لو جمّعت المطلوب، أو رجّع ورق الفتحة الأول.": "Confirm your opening if you’ve reached the minimum, or take the cards back first.", "خد الباكييه": "Took the packet", "الجولة مش شغالة": "The round isn’t in progress.", "مش دورك": "It isn’t your turn.", "انت سحبت خلاص": "You’ve already drawn.", "اسحب الأول": "Draw first.", "كُنكان!": "Went out!", "لازم يفضل معاك كارت ترميه — فريقكم لسه ملعبش بالباكييه": "Keep a card to discard. Your team hasn’t played from the packet yet.", "الكومة خلصت": "The draw pile is empty.", "الكومة خلصت — آخر فرصة: ياخد الأرض ويقفل من غير رمي": "The draw pile is empty. Last chance: take the discard pile and finish without discarding.", "من غير بيريبا": "No Biriba", "ملعبش بالباكييه": "Didn’t play from the packet", "الورق المتنزل": "Melded cards", "كُنكان": "Going out", "ورق فاضل في الإيد": "Cards left in hand", "اللعب بدأ خلاص": "The match has already started.", "مكان غلط": "Invalid seat.", "المكان ده محجوز": "That seat is taken.", "لاعب": "Player", "مفيش مكان فاضي": "There are no open seats.", "ده مش كمبيوتر": "That seat isn’t occupied by a computer.", "وقت الدور لازم يكون 30 أو 60 أو 90 ثانية": "Turn time must be 30, 60, or 90 seconds.", "لازم 4 لاعيبة يقعدوا الأول": "All four seats must be filled first.", "الكومة خلصت — اقفل الجولة": "The draw pile is empty. End the round.", "الكومة خلصت — خد الأرض أو اقفل الجولة": "The draw pile is empty. Take the discard pile or end the round.", "الكومة فاضية": "The draw pile is empty.", "سحب": "Drew a card", "اختار كروت الأول": "Select your cards first.", "الكروت دي مش معاك": "You don’t have those cards.", "تقدر تزوّد على فتحات فريقك بس": "You can only add to your team’s melds.", "السيرتينا اتقفلت": "The Sertina is complete and can’t be changed.", "الكروت دي مش بتركب على الفتحة دي": "These cards don’t fit this meld.", "الفتحة من نفس الرقم بعد ما اللي معاه الباكييه يلعب بيه": "You can play same-rank sets only after the packet holder has played from it.", "الفتحة لازم 3 كروت على الأقل": "A meld needs at least three cards.", "الكروت دي مش فتحة صح": "These cards don’t make a valid meld.", "مفيش جوكر يتنقل": "There’s no wild card to move.", "الجوكر في النص": "The wild card is in the middle of the run.", "الجوكر مينفعش يتنقل": "The wild card can’t be moved.", "الكارت ده مش معاك": "You don’t have that card.", "فريقكم لسه ملعبش بالباكييه": "Your team hasn’t played from the packet yet.", "مفيش حاجة ترجع": "There’s nothing to undo.", "الجولة لسه شغالة": "The round isn’t over yet.", "الماتش لسه شغال": "The match isn’t over yet.", "حركة مش معروفة": "Unknown move.", "اكتب كود الترابيزة اللي صاحبك بعته": "Enter the room code your friend sent.", "الوقت خلص — الدور اتلعب أوتوماتيك": "Time ran out. The game played your turn for you.", "الترابيزة دي اتمسحت": "This room was deleted.", "اكتب اسمك الأول": "Enter your name first.", "الحركة دي مش متاحة دلوقتي": "You can’t make this move right now.", "الكروت اللي اخترتها مش بتركب هنا": "Your selected cards don’t fit here.", "بيتصل بالسيرفر…": "Connecting…", "الحركة موصلتش، جرّب تاني": "The move didn’t go through. Try again.", "مقدرناش نحجز رقم ترابيزة جديد. جرّب تاني.": "Couldn’t reserve a new room code. Try again.", "ارجع واكتب اسمك الأول": "Go back and enter your name.", "تعادل!": "Tie!", "راوند فاصل — أول فتحات الفريقين لازم مجموعها 90": "Tiebreaker round: both teams need 90 points to open.", "الفريقين عدّوا 3 جولات من غير بيريبا — كسب صاحب المجموع الأكبر": "Both teams went three rounds without a Biriba. The higher total wins.", "بتحمّل…": "Loading…", "الرجوع للقائمة الرئيسية": "Back to main menu", "العب أونلاين": "Play online", "العب على موبايل واحد": "Play on one phone", "إنهاء الترابيزة؟": "End this table?", "الترابيزة هتتقفل لكل اللاعيبة والماتش مش هيكمّل. التقدم اللي اتحسب قبل كده هيفضل محفوظ.": "This ends the table for everyone. Any progress you already earned is kept.", "كمّل اللعب": "Keep playing", "إنهاء الترابيزة": "End table", "انتهت الترابيزة لكل اللاعيبة.": "The table was closed for everyone.", "صاحب الترابيزة أنهى اللعب.": "The host closed this table.", "صاحب الترابيزة بس هو اللي يقدر يقفلها.": "Only the host can end the table.", "أقسام بريبا": "Biriba sections", "الرئيسية": "Home", "أونلاين": "Online", "ضد الكمبيوتر": "Computer", "الباكيهين": "The two packets", "اختار واحد من الباكيهين": "Pick either packet", "اختار باكييه متاح": "Choose an available packet", "بريبا أوفلاين": "Biriba Offline", "الكوتشينة من غير نت: ضد الكمبيوتر أو على نفس الموبايل": "Play offline against the computer or on one phone", "نسخة الأوفلاين: جرّب المعاينات هنا، والشراء بالدهب من نسخة الأونلاين.": "Preview cosmetics offline; spend gold in the online edition.", "التعليقات أثناء اللعب بس.": "Quick comments are available during play only.", "استنى شوية قبل ما تبعت تعليق تاني.": "Wait a moment before sending another comment.", "أفاتارات المتجر": "Store avatars", "صورة ورمز البروفايل": "Profile picture and symbol", "رمز الشمس": "Sun symbol", "ضيف صورة من موبايلك": "Add a photo from your phone", "امسح الصورة": "Remove photo", "الصورة بتتحفظ على الجهاز ده بس ومش بتتشاف عند باقي اللاعيبة.": "Your photo stays on this device and is not visible to other players.", "الصورة اتحفظت على الجهاز ده بس.": "Photo saved on this device only.", "اختار صورة JPG أو PNG حجمها أقل من 24 ميجا.": "Choose a JPG or PNG under 24 MB.", "معرفناش نحفظ الصورة. جرّب صورة JPG أو PNG تانية.": "Could not save this photo. Try another JPG or PNG.", "أفاتاراتك": "Your avatars", "الرمز المجاني": "Free symbol", "الملك": "King", "الساحر": "Wizard", "الخنزير": "Pig", "النسر": "Eagle", "البومة": "Owl", "النار": "Fire", "الخطر البيولوجي": "Biohazard", "الإشعاع": "Radiation", "الجوكر": "Joker", "التقدم والجوائز": "Progress and rewards", "وصلت لأعلى مستوى": "You reached the maximum level", "جوائز المستويات": "Level rewards", "باقي المستويات بتديك 25 دهب.": "Other levels award 25 gold.", "أسطورة البريبا": "Biriba Legend", "ملك البريبا": "Biriba King", "معلم البريبا": "Biriba Master", "تعليق «أهو ابتدى الجد»": "“Now it gets serious!” comment", "ضهر كوتشينة أخضر": "Green card back", "فريم البداية": "Starter frame", "أرض رويال جرين": "Royal Green table", "تعليق «بريبا بيور!»": "“Pure Biriba!” comment", "لقب «معلم البريبا»": "Biriba Master title", "دخلة دهبية للترابيزة": "Golden table entrance", "لقب وفريم «ملك البريبا»": "Biriba King title and frame", "أرض زمردية": "Emerald table", "ضهر كوتشينة الأبطال": "Champion card back", "فريم ملك البريبا": "Biriba King frame", "فريم المحترفين": "Expert frame", "فريم أسطورة البريبا": "Biriba Legend frame", "لقب وفريم «أسطورة البريبا»": "Biriba Legend title and frame", "اتفتحت": "Unlocked", "وضع التجربة": "Test mode", "الكود بيفتح رصيد منفصل عشان تجرب المتجر والجوائز على الجهاز ده.": "Use your code to unlock a separate wallet and try the shop and rewards on this device.", "كود التيم": "Team test code", "فعّل الكود": "Activate code", "الكود مش صحيح أو المتصفح مش بيدعم تفعيله.": "Code not valid or unavailable in this browser.", "ده رصيد تجريبي على الجهاز ده بس. الماتشات الأونلاين العادية مش جزء من وضع التجربة.": "This test wallet stays on this device. Regular online matches are not part of test mode.", "اختار ليفل": "Choose a level", "طبّق": "Apply", "اختار 99 وجرّب فوز علشان تشوف جايزة 100.": "Choose level 99 then simulate a win to unlock the level 100 reward.", "محاكاة فوز": "Simulate a win", "محاكاة خسارة": "Simulate a loss", "الرجوع للرصيد العادي": "Return to the regular wallet", "رصيد تجريبي": "Test balance", "اقفل وضع التجربة من الإعدادات علشان تلعب أونلاين": "Turn off test mode in Settings to play online", "في الماتش الأونلاين المكتمل: 50 دهب للفوز، 15 للخسارة، و25 زيادة لأول فوز النهارده. لازم لاعبين حقيقيين على الأقل.": "Complete an online match: 50 gold for a win, 15 for a loss, and 25 extra for your first win of the day. Two human players required.", "الشكل ده لسه مقفول على مستواك.": "This cosmetic is still locked at your level.", "التعليق ده لسه مقفول على مستواك.": "This quick comment is still locked at your level."};
+/* Packet receipts are observed from committed, already public round state. */
+function packetSnapshot(game, mode) {
+  if (mode === 'home' || !game?.r) return null;
+  const {pk, pkHolder, n} = game.r;
+  return {
+    key: JSON.stringify([mode, game.code, n]),
+    holders: [0, 1].map(t => pk?.[t] && [t,t+2].includes(pkHolder?.[t]) ? pkHolder[t] : -1)
+  };
+}
+function newPacketReceipts(before, after) {
+  if (!before || !after || before.key !== after.key) return [];
+  return after.holders.flatMap((seat,t) => seat >= 0 && before.holders[t] < 0 ? [seat] : []);
+}
+const packetIcon = () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m8 17-2.2.6a2 2 0 0 1-2.45-1.4L1.7 9.9A2 2 0 0 1 3.1 7.5L7 6.4"/><rect x="8" y="4" width="12" height="16" rx="2.8"/><path d="m14 8 2.6 4-2.6 4-2.6-4z"/></svg>';
+const packetHolderBadge = () => '<span class="pk-mark" aria-label="معاه الباكييه">'+packetIcon()+'</span>';
+let packetPrevious = null, packetRows = [], packetSequence = 0, packetTimer;
+let packetPainted = '';
+function paintPacketNotice() {
+  window.clearTimeout(packetTimer);
+  const next = packetSnapshot(S.G, S.mode), now = Date.now();
+  const events = newPacketReceipts(packetPrevious, next);
+  if (packetPrevious?.key !== next?.key) packetRows = [];
+  packetPrevious = next;
+  packetRows = packetRows.filter(row => row.until > now && next?.holders[row.seat % 2] === row.seat);
+  for (const seat of events) packetRows.push({seat, id: ++packetSequence, until: now + 4300});
+  const target = $('#packet-notice');
+  if (!target) return;
+  const stamp = language + ':' + packetRows.map(row => row.id).join(',');
+  if (packetPainted !== stamp) {
+    packetPainted = stamp;
+    // Player and team names are added as text, not parsed as HTML.
+    target.replaceChildren(...packetRows.map(({seat}) => {
+      const row = document.createElement('div'), icon = document.createElement('span');
+      const text = document.createElement('div'), mark = document.createElement('strong');
+      const who = document.createElement('div'), player = document.createElement('bdi'), team = document.createElement('bdi');
+      row.className = 'packet-receipt side-' + seat % 2;
+      icon.className = 'packet-receipt-icon'; icon.innerHTML = packetIcon();
+      text.className = 'packet-receipt-text';
+      mark.textContent = tr('الباكيه اتاخد');
+      player.textContent = nameOf(seat); team.textContent = tName(seat % 2);
+      player.dir = team.dir = 'auto';
+      who.append(player, document.createTextNode(' · '), team);
+      text.append(mark,who); row.append(icon,text);
+      return row;
+    }));
+  }
+  if (packetRows.length) packetTimer = setTimeout(paintPacketNotice, Math.max(10, Math.min(...packetRows.map(row => row.until)) - now));
+}
+
+/* Biriba's original paper-on-felt cues. No media download or game rule dependency. */
+const cardAudio = (() => {
+  const KEY = 'biriba.card-sound.v1';
+  let enabled = true, initialized = false, audio = null, media = null;
+  let mediaGranted = false, gestureSeen = false, priming = false, playTicket = 0;
+  const voices = new Set();
+  let prior = null;
+  const pending = new Map();
+  // Card identity and hidden hands are deliberately not read.
+  function snapshot(game, mode) {
+    if (!game || !['local','online'].includes(mode)) return null;
+    const r = game.r;
+    return {table: JSON.stringify([mode, game.code]), round: r?.n, status: game.status, turn: r?.tn, phase: r?.phase,
+      stock: r?.stock?.length || 0, pile: r?.pile?.length || 0,
+      melds: (r?.melds || []).reduce((total,t)=>total+t.reduce((sum,m)=>sum+(m.c?.length||0),0),0),
+      packet: (r?.pk || []).filter(Boolean).length, draft: !!r?.opening};
+  }
+  function transitions(before, next) {
+    if (!before || !next || before.table !== next.table) return [];
+    if (before.round !== next.round)
+      return next.status === 'playing' && ['roundEnd','over','lobby'].includes(before.status) ? ['deal'] : [];
+    if (next.round == null || before.status !== 'playing') return [];
+    const cues = [];
+    // A fast draw-and-discard may arrive as a single public update, even with unchanged pile size.
+    const completedTurn = next.status === 'playing' && next.turn > before.turn && next.pile > 0 && before.phase !== 'packet';
+    if (next.stock < before.stock || next.pile < before.pile ||
+        (completedTurn && before.phase === 'draw' && next.stock === before.stock && before.pile === 1 && next.pile === 1)) cues.push('draw');
+    if (!next.draft && next.melds > before.melds) cues.push('meld');
+    if (next.pile > before.pile || completedTurn) cues.push('discard');
+    if (next.packet > before.packet) cues.push('packet');
+    return cues;
+  }
+  function forget(kind) {
+    for (const [id,group] of pending) if (!kind || kind === group) {
+      clearTimeout(id); pending.delete(id);
+    }
+  }
+
+  // Deterministic, phone-speaker-friendly PCM built only from filtered noise: no tones, so cards
+  // sound like paper and felt rather than beeps. snap = card edge slapping down, slide = card
+  // dragged across the cloth, thud = the soft low body of a card landing on felt.
+  // The exact same clip feeds the retained media element and the Web Audio fallback.
+  const rate=24000;
+  const samples=new Map(), urls=new Map(), decoded=new Map();
+  // [length s, unused, parts]; part = [kind, start s, length s, filter centre Hz (or [from,to] sweep), gain, thud gain]
+  const profiles={
+    home:   [.09,.17,[['snap',0,.05,2600,.9,.35]]],
+    draw:   [.13,.16,[['slide',0,.10,[1400,3600],.3,0],['snap',.085,.04,3000,1,.25]]],
+    discard:[.11,.19,[['snap',0,.06,2200,1,.75]]],
+    meld:   [.15,.17,[['snap',0,.045,2700,.85,.4],['snap',.045,.045,2400,.8,.4],['snap',.09,.05,2550,.9,.5]]],
+    packet: [.20,.17,[['slide',0,.12,[1100,3000],.6,0],['snap',.1,.05,2000,1,.8],['snap',.15,.045,2600,.7,.3]]],
+    deal:   [.24,.16,[0,1,2,3,4,5,6].map(i=>['snap',i*.028,.04,2300+((i*7)%5)*180,.55+.07*i,i===6?.6:.15])],
+    test:   [.22,.18,[['slide',0,.11,[1300,3400],.6,0],['snap',.1,.06,2300,1,.7]]]
+  };
+  function bandpass(f0,q){
+    const w=2*Math.PI*f0/rate,al=Math.sin(w)/(2*q),a0=1+al;
+    return [al/a0,0,-al/a0,-2*Math.cos(w)/a0,(1-al)/a0];
+  }
+  function sample(kind) {
+    if(samples.has(kind))return samples.get(kind);
+    const profile=profiles[kind];
+    if(!profile){const silent=new Float32Array(Math.ceil(rate*.06));samples.set(kind,silent);return silent;}
+    const [duration,,parts]=profile;
+    const pcm=new Float32Array(Math.ceil(rate*duration));
+    let seed=104729+kind.charCodeAt(0)*61;
+    const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1;};
+    for(const [type,start,length,hz,gain,thud] of parts){
+      const max=Math.ceil(length*rate),off=Math.round(start*rate);
+      let x1=0,x2=0,y1=0,y2=0,low=0,c=type==='slide'?null:bandpass(hz,.9);
+      for(let i=0;i<max&&off+i<pcm.length;i++){
+        const t=i/rate,u=i/max;
+        if(type==='slide'&&i%48===0)c=bandpass(hz[0]+(hz[1]-hz[0])*u,1.3);
+        const x=noise();
+        const y=c[0]*x+c[2]*x2-c[3]*y1-c[4]*y2;x2=x1;x1=x;y2=y1;y1=y;
+        // snap: 1 ms attack, fast decay. slide: a rounded swell over its whole length.
+        const env=type==='slide'?Math.sin(Math.PI*u)**1.5:(1-Math.exp(-t*900))*Math.exp(-t*85);
+        low+=.035*(x-low);
+        const body=thud?thud*(1-Math.exp(-t*700))*Math.exp(-t*45)*low*7:0;
+        pcm[off+i]+=gain*env*y*2.4+body;
+      }
+    }
+    for(let i=0,n=Math.min(48,pcm.length);i<n;i++)pcm[pcm.length-1-i]*=i/n;
+    // Gentle saturation keeps the snaps loud on small phone speakers without clipping:
+    // pick the drive that gives every clip the same punch (peak about 5x its RMS level).
+    let peak=0;
+    for(const value of pcm)peak=Math.max(peak,Math.abs(value));
+    const crest=d=>{let m=0,q=0;for(const v of pcm){const y=Math.tanh(d*v/peak);m=Math.max(m,Math.abs(y));q+=y*y;}return m/Math.sqrt(q/pcm.length);};
+    let lo=.2,hi=8;
+    for(let k=0;k<22;k++){const mid=(lo+hi)/2;if(crest(mid)>5)lo=mid;else hi=mid;}
+    let top=0;
+    for(let i=0;i<pcm.length;i++){pcm[i]=Math.tanh(lo*pcm[i]/peak);top=Math.max(top,Math.abs(pcm[i]));}
+    for(let i=0;i<pcm.length;i++)pcm[i]*=.86/top;
+    samples.set(kind,pcm);return pcm;
+  }
+  function wav(kind){
+    if(urls.has(kind))return urls.get(kind);
+    const pcm=sample(kind), bytes=new Uint8Array(44+pcm.length*2), dv=new DataView(bytes.buffer);
+    const label=(off,s)=>{for(let i=0;i<s.length;i++)bytes[off+i]=s.charCodeAt(i);};
+    label(0,'RIFF');dv.setUint32(4,bytes.length-8,true);label(8,'WAVE');label(12,'fmt ');
+    dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,rate,true);
+    dv.setUint32(28,rate*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);
+    label(36,'data');dv.setUint32(40,pcm.length*2,true);
+    for(let i=0;i<pcm.length;i++)dv.setInt16(44+i*2,Math.round(pcm[i]*32767),true);
+    let encoded='';for(const value of bytes)encoded+=String.fromCharCode(value);
+    const source='data:audio/wav;base64,'+window.btoa(encoded);urls.set(kind,source);return source;
+  }
+  function audible(){return enabled&&!document.hidden;}
+  function unlockWeb(){
+    const Context=window.AudioContext||window.webkitAudioContext;
+    if(!Context||!audible())return Promise.resolve(false);
+    try{
+      if(!audio||audio.state==='closed'){
+        audio=new Context();decoded.clear();
+      }
+      if(audio.state==='running')return Promise.resolve(true);
+      return Promise.resolve(audio.resume()).then(()=>audio?.state==='running',()=>false);
+    }catch{return Promise.resolve(false);}
+  }
+  function playWeb(kind){
+    if(!audible()||audio?.state!=='running')return false;
+    try{
+      if(!decoded.has(kind)){
+        const pcm=sample(kind),b=audio.createBuffer(1,pcm.length,rate);
+        b.getChannelData(0).set(pcm);decoded.set(kind,b);
+      }
+      const voice=audio.createBufferSource();voice.buffer=decoded.get(kind);voice.connect(audio.destination);
+      voices.add(voice);voice.onended=()=>voices.delete(voice);voice.start();
+      return true;
+    }catch{return false;}
+  }
+  function stopPlayback(){
+    ++playTicket;
+    try{media?.pause();}catch{}
+    for(const voice of voices){try{voice.stop();}catch{}}
+    voices.clear();
+  }
+  function useMedia(kind, ticket, timeout){
+    if(!window.Audio||!audible())return Promise.resolve(false);
+    try{
+      if(!media){
+        media=new window.Audio();media.preload='auto';
+        media.setAttribute('playsinline','');media.setAttribute('aria-hidden','true');
+        document.body?.appendChild(media);
+      }
+      const url=wav(kind);
+      if(media.src!==url)media.src=url;
+      else media.currentTime=0;
+      return new Promise(resolve=>{
+        let done=false,timer;
+        const finish=ok=>{
+          if(done)return;done=true;
+          clearTimeout(timer);
+          media.removeEventListener('playing',started);
+          media.removeEventListener('error',failed);
+          if(ticket!==playTicket){resolve(false);return;}
+          if(ok&&audible()){mediaGranted=true;resolve(true);}
+          else{
+            mediaGranted=false;
+            try{media.pause();}catch{}
+            resolve(false);
+          }
+        };
+        const started=()=>{if(!media.paused&&media.readyState>=2)finish(true);},failed=()=>finish(false);
+        media.addEventListener('playing',started);
+        media.addEventListener('error',failed);
+        timer=setTimeout(failed,timeout);
+        try{const p=media.play();if(p&&typeof p.then==='function')p.then(()=>finish(true),failed);}
+        catch{failed();}
+      });
+    }catch{return Promise.resolve(false);}
+  }
+  function gesture(e){
+    // A touch pointerdown need not grant media activation on Safari; wait for touchend.
+    if(!e.isTrusted||!audible()||(e.type==='pointerdown'&&e.pointerType&&e.pointerType!=='mouse')||
+       e.target?.closest?.('[data-act="testCardSound"]'))return;
+    gestureSeen=true;
+    void unlockWeb();
+    if(!mediaGranted&&!priming){
+      priming=true;
+      void useMedia('silent',++playTicket,400).finally(()=>{priming=false;});
+    }
+  }
+  function init(){
+    if(initialized)return;initialized=true;
+    try{enabled=window.localStorage.getItem(KEY)!=='off';}catch{}
+    for(const type of ['pointerdown','touchend','keydown','click'])document.addEventListener(type,gesture,{capture:true,passive:true});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){forget();stopPlayback();}});
+  }
+  function play(kind){
+    if(!audible()||!gestureSeen)return;
+    const ticket=++playTicket;
+    if(!window.Audio){playWeb(kind);return;}
+    void useMedia(kind,ticket,200).then(ok=>{if(!ok&&ticket===playTicket)playWeb(kind);});
+  }
+  function test(){
+    if(!audible())return Promise.resolve(false);
+    gestureSeen=true;
+    const web=unlockWeb(), ticket=++playTicket;
+    // Start the real audible file synchronously inside the explicit Settings click.
+    return useMedia('test',ticket,650).then(async ok=>{
+      if(ok)return true;
+      await Promise.race([web,new Promise(resolve=>setTimeout(()=>resolve(false),250))]);
+      return ticket===playTicket&&playWeb('test');
+    });
+  }
+  function queue(kind,index=0,delay=0,group='game'){
+    if(!audible()||!gestureSeen)return;
+    if(!delay){play(kind);return;}
+    const id=setTimeout(()=>{pending.delete(id);play(kind);},delay);pending.set(id,group);
+  }
+  function observe(game,mode) {
+    if(mode!=='home') forget('home');
+    const next=snapshot(game,mode);
+    if (prior?.table !== next?.table || prior?.round !== next?.round) forget('game');
+    // An uncommitted opening is own-side UI only, never a public move cue.
+    if (next?.draft && prior?.table === next.table && prior.round === next.round) next.melds=prior.melds;
+    transitions(prior,next).forEach((kind,i)=>queue(kind,0,i*132));
+    prior=next;
+  }
+
+  function setEnabled(on){
+    enabled=!!on;
+    try{window.localStorage.setItem(KEY,enabled?'on':'off');}catch{}
+    if(!enabled){forget();stopPlayback();}
+    return enabled;
+  }
+  return {init,observe,setEnabled,enabled:()=>enabled,home:(i,ms)=>queue('home',i,ms,'home'),cancelHome:()=>forget('home'),deal:()=>queue('deal'),test,sample,wav,snapshot,transitions};
+})();
+function cardAudioInit(){cardAudio.init();}
+function cardAudioObserve(game,mode){cardAudio.observe(game,mode);}
+function cardAudioEnabled(){return cardAudio.enabled();}
+function cardAudioSetEnabled(on){return cardAudio.setEnabled(on);}
+function cardAudioHome(index=0,delayMs=0){cardAudio.home(index,delayMs);}
+function cardAudioCancelHome(){cardAudio.cancelHome();}
+function cardAudioDeal(){cardAudio.deal();}
+function cardAudioTest(){return cardAudio.test();}
+
+/* Sound is local to the device; the switch never sends a match action. */
+function soundControl(compact=false) {
+  const enabled=cardAudioEnabled();
+  const speaker='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3z"/>'+(enabled?'<path d="M15 9a4 4 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11"/>':'<path d="m16 10 5 5m0-5-5 5"/>')+'</svg>';
+  return `<button class="sound-control${compact?' is-compact':''}" data-act="setCardSound" type="button" role="switch" aria-checked="${enabled}" aria-label="صوت الكروت"><span class="sound-control-icon">${speaker}</span><span class="sound-control-copy"><strong>صوت الكروت</strong>${compact?'':'<small>تقليب وسحب ورمي الورق</small>'}</span><span class="sound-control-track" aria-hidden="true"></span></button>`;
+}
+function cueHomeCards(delaysMs) {
+  cardAudioCancelHome();
+  delaysMs.forEach((delay,index)=>cardAudioHome(index,delay));
+}
+
+let soundTestMessage='', soundTestRequest=0;
+function soundSettingsView() {
+  return `<div class="sound-settings">${soundControl()}<button class="btn sound-test" data-act="testCardSound" type="button" ${cardAudioEnabled()?'':'disabled'}>جرّب الصوت</button><p class="sound-test-status" role="status" aria-live="polite">${soundTestMessage}</p></div>`;
+}
+function updateSoundTest(msg) {
+  soundTestMessage=msg;
+  const status=$('.sound-test-status');
+  if(status)status.textContent=tr(msg);
+}
+function runSoundTest() {
+  if(!cardAudioEnabled()) return;
+  const id=++soundTestRequest;
+  updateSoundTest('بشغّل عيّنة…');
+  // Stay inside the actual button click so iOS can start the media.
+  try {
+    Promise.resolve(cardAudioTest()).then(ok=>{
+      if(id===soundTestRequest && cardAudioEnabled())updateSoundTest(ok?'التشغيل بدأ. لو مش سامع، علّي صوت الميديا.':'الصوت ما بدأش. اضغط جرّب الصوت تاني.');
+    },()=>{if(id===soundTestRequest)updateSoundTest('الصوت ما بدأش. اضغط جرّب الصوت تاني.');});
+  } catch { if(id===soundTestRequest)updateSoundTest('الصوت ما بدأش. اضغط جرّب الصوت تاني.'); }
+}
+
+/* Original home artwork and entrance choreography. The game uses its normal card renderer. */
+const premiumPaths = {
+  spade: 'M12 21h5-2.1c-1.7 0-2.5-1.8-2.8-4.1C10.2 19.3 4 19.3 3 14.6 1.8 9.3 8 6 12 2c4 4 10.2 7.3 9 12.6-1 4.7-7.2 4.7-9.1 2.3-.3 2.3-1.1 4.1-2.8 4.1H7z',
+  heart: 'M12 21c-1.4-1-9.5-6.9-9.5-12.2C2.5 3 9.3 2.1 12 6.2 14.7 2.1 21.5 3 21.5 8.8 21.5 14.1 13.4 20 12 21z',
+  diamond: 'm12 2 8 10-8 10-8-10z',
+  club: 'M12 2a4.8 4.8 0 0 1 4.1 7.3 4.8 4.8 0 1 1-3 7.1c.2 2.6 1.3 4.3 3.8 4.6H7.1c2.6-.3 3.6-2 3.8-4.6a4.8 4.8 0 1 1-3-7.1A4.8 4.8 0 0 1 12 2z'
+};
+const premiumSuit = s => `<svg class="prem-suit" viewBox="0 0 24 24" aria-hidden="true"><path d="${premiumPaths[s]}" fill="currentColor"/></svg>`;
+const premiumBadgePaths = {
+  online: '<circle cx="8" cy="7" r="3"/><path d="M2 21v-3a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 4 5v2"/>',
+  cpu: '<rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 4v3m-2 9h4M2 12v4m20-4v4"/><circle cx="8.5" cy="12.5" r=".55"/><circle cx="15.5" cy="12.5" r=".55"/>',
+  local: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 18h4M3 7v10M21 7v10"/>',
+  help: '<path d="M3 4.5h5a4 4 0 0 1 4 4V21a4 4 0 0 0-4-4H3zM21 4.5h-5a4 4 0 0 0-4 4V21a4 4 0 0 1 4-4h5z"/>',
+  resume: '<path d="M12 3a9 9 0 1 1-8.4 12.3M3 5v6h6M3.4 10.5A9 9 0 0 1 12 3m0 4.5V12l3.4 2"/>',
+  replay: '<rect x="9" y="6" width="9" height="13" rx="2"/><path d="M6 16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5m11 3v4m-2-2h4"/>'
+};
+const premiumBadge = which => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${premiumBadgePaths[which]}</svg>`;
+const premiumBtn = (act, icon, title, kind='') => `<button class="prem-action ${kind}" data-act="${act}"><span class="prem-action-glyph">${premiumBadge(icon)}</span><span>${title}</span></button>`;
+const premiumCardPips = [
+  ['10','heart',-2], ['J','diamond',-1], ['Q','club',1], ['K','heart',2], ['A','spade',0]
+];
+function premiumCard([rank,suit,position],i) {
+  const red=suit==='heart'||suit==='diamond';
+  return `<div class="prem-card" data-prem-card="${i}" style="--seat:${position};--seat-abs:${Math.abs(position)}"><div class="prem-card-turn"><div class="prem-card-face ${red?'prem-card-red':''}"><span class="prem-card-index"><b>${rank}</b>${premiumSuit(suit)}</span><span class="prem-card-crest">${premiumSuit(suit)}</span><span class="prem-card-index prem-card-index-end"><b>${rank}</b>${premiumSuit(suit)}</span></div><div class="prem-card-back"><span>${premiumSuit('spade')}</span></div></div></div>`;
+}
+function premiumHomeView() {
+  return `<main class="wrap main-menu prem-home">
+    <header class="hero prem-hero">
+      <div class="prem-showcase">
+        <div class="prem-table-art" aria-hidden="true"><span></span><i></i></div>
+        <div class="prem-deck-silhouette" aria-hidden="true"></div>
+        <div class="prem-deck" aria-hidden="true">${premiumCardPips.map(premiumCard).join('')}</div>
+        <button class="prem-replay" data-act="replayHomeCards" title="حرّك الكروت تاني" aria-label="حرّك الكروت تاني">${premiumBadge('replay')}</button>
+      </div>
+      <div class="prem-lockup"><h1>بريبا</h1><small class="prem-release" aria-label="الإصدار">${RELEASE}</small></div>
+    </header>
+    <section class="prem-menu" aria-label="ابدأ">
+      ${ROOM_API ? premiumBtn('onlineSetup','online','العب أونلاين','prem-primary') : premiumBtn('aiSetup','cpu','العب ضد الكمبيوتر','prem-primary')}
+      <div class="prem-modes">
+        ${ROOM_API ? premiumBtn('aiSetup','cpu','العب ضد الكمبيوتر') : ''}
+        ${premiumBtn('local','local','العب على موبايل واحد')}
+      </div>
+      <div class="prem-utility">
+        ${localSave() ? premiumBtn('resumeLocal','resume','كمّل الماتش المحفوظ','prem-resume') : ''}
+        ${premiumBtn('help','help','طريقة اللعب','prem-rules')}
+      </div>
+    </section>
+  </main>`;
+}
+
+let premiumDealAnimations = [];
+let premiumReplayAt = -1000;
+function premiumPlayCards(page, replay=false) {
+  if (!page || document.hidden) return;
+  const cards = [...page.querySelectorAll('[data-prem-card]')];
+  if (!cards.length) return;
+  const mutedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (mutedMotion || !cards[0].animate) {
+    if (replay && typeof cueHomeCards === 'function') cueHomeCards([0]);
+    return;
+  }
+  premiumDealAnimations.forEach(a => a.cancel());
+  premiumDealAnimations=[];
+  const bootDelay=replay?0:64, stagger=82;
+  const delayFor=i=>bootDelay+i*stagger;
+  cards.forEach((card,i)=>{
+    const turn=card.firstElementChild;
+    const opts={duration:630,delay:delayFor(i),easing:'linear',fill:'backwards'};
+    premiumDealAnimations.push(card.animate([
+      {opacity:.48,transform:'translate3d(calc(var(--deck-shift) * 2.7),calc(var(--card-w) * .46),0) rotate(20deg) scale(.82)',easing:'cubic-bezier(.15,.74,.32,1)'},
+      {offset:.61,opacity:1,transform:'translate3d(calc(var(--card-x) * .94),calc(var(--card-y) - 12px),0) rotate(calc(var(--card-r) * 1.03)) scale(1.035)',easing:'cubic-bezier(.25,.7,.25,1)'},
+      {offset:.84,opacity:1,transform:'translate3d(var(--card-x),calc(var(--card-y) + 3px),0) rotate(var(--card-r)) scale(.995)',easing:'ease-out'},
+      {opacity:1,transform:'translate3d(var(--card-x),var(--card-y),0) rotate(var(--card-r)) scale(1)'}
+    ],opts));
+    premiumDealAnimations.push(turn.animate([
+      {transform:'rotateY(-174deg)',easing:'ease-in'},
+      {offset:.22,transform:'rotateY(-154deg)',easing:'cubic-bezier(.2,.8,.25,1)'},
+      {offset:.64,transform:'rotateY(10deg)',easing:'ease-out'},
+      {transform:'rotateY(0deg)'}
+    ],opts));
+  });
+  if (typeof cueHomeCards === 'function') cueHomeCards(cards.map((_,i)=>delayFor(i)+58));
+}
+function premiumHomeMounted(page){ premiumPlayCards(page); }
+function premiumReplayHome() {
+  const now = performance.now();
+  if (now-premiumReplayAt < 730) return;
+  premiumReplayAt=now;
+  premiumPlayCards(document.querySelector('.shell-page[data-screen=main]:not(.leaving)'),true);
+}
+function premiumRefreshHome(active,next) {
+  const prevMenu=active.querySelector('.prem-menu'), nextMenu=next.querySelector('.prem-menu');
+  if (!prevMenu || !nextMenu) return false;
+  // Keep the artwork's live DOM/animations intact while polling or updating local save.
+  if (prevMenu.innerHTML!==nextMenu.innerHTML) prevMenu.replaceWith(nextMenu);
+  const prevRelease=active.querySelector('.prem-release'), nextRelease=next.querySelector('.prem-release');
+  if (prevRelease?.outerHTML!==nextRelease?.outerHTML) prevRelease?.replaceWith(nextRelease);
+  const prevTitle=active.querySelector('.prem-lockup h1'), nextTitle=next.querySelector('.prem-lockup h1');
+  if (prevTitle?.textContent!==nextTitle?.textContent) prevTitle.textContent=nextTitle.textContent;
+  const prevBtn=active.querySelector('.prem-replay'), nextBtn=next.querySelector('.prem-replay');
+  for(const attr of ['aria-label','title']) if(prevBtn && nextBtn) prevBtn.setAttribute(attr,nextBtn.getAttribute(attr)||'');
+  return true;
+}
+
+const EN_TEXT = {"بريبا": "Biriba", "بريبا أونلاين": "Biriba Online", "بريبا أونلاين · تجريبية": "Biriba Online · Beta", "الإصدار": "Version", "الإعدادات": "Settings", "المتجر": "Store", "البروفايل والمتجر": "Profile and store", "المظهر والمقتنيات": "Appearance and collection", "الكوتشينة بقواعدنا — أونلاين مع صحابك، كل واحد من موبايله": "Our house rules. Play online with friends, each on their own phone.", "الكوتشينة بقواعدنا — ضد الكمبيوتر أو مع صحابك على نفس الموبايل": "Our house rules. Play against the computer or share one phone with friends.", "ابدأ": "Get started", "اسمك على الترابيزة": "Your name at the table", "مثلاً: منصور": "e.g. Mansour", "وقت كل دور": "Turn timer", "وقت كل دور:": "Turn timer:", "أسامي الفريقين (اختياري)": "Team names (optional)", "اعمل ترابيزة لأصحابك": "Create a room for friends", "أو ادخل ترابيزة صاحبك": "Or join a friend's room", "كود الترابيزة": "Room code", "ادخل": "Join", "أو العب ضد الكمبيوتر": "Or play against the computer", "العب ضد الكمبيوتر": "Play against the computer", "درجة الصعوبة": "Difficulty", "سهل": "Easy", "متوسط": "Medium", "صعب": "Hard", "كمّل الماتش المحفوظ": "Resume saved match", "ابدأ ضد الكمبيوتر": "Play against the computer", "إنت وزميلك كمبيوتر، قصاد فريق كمبيوتر.": "Team up with a computer partner against two computer opponents.", "أو": "Or", "4 لاعيبة على موبايل واحد بالدور": "4 players on one phone", "طريقة اللعب": "How to play", "اقعد هنا": "Sit here", "محترف ·": "Expert ·", "شيل الكمبيوتر": "Remove computer", "(إنت)": "(you)", "إنت": "You", "خروج": "Exit", "ترابيزة رقم": "Room code", "انسخ الكود": "Copy code", "شارك لينك الترابيزة": "Share room link", "ابعته لصحابك": "Share with friends", "ابعت اللينك لأصحابك بس. يفتحوه، يكتبوا أساميهم ويدخلوا.": "Send the link only to friends. They can open it, enter a name, and join.", "اللي قاعدين قصاد بعض فريق واحد.": "Players sitting opposite each other are teammates.", "ضيف كمبيوتر محترف": "Add expert computer", "الكمبيوتر هيملا مكان فاضي. لو صاحبك وصل قبل البداية، شيله وسيب له المكان.": "A computer fills an empty seat. Remove it if a friend arrives before the match starts.", "يلا نبدأ": "Start match", "مستنيين صاحب الترابيزة يبدأ": "Waiting for the host to start", "مستنيين الباقيين يقعدوا": "Waiting for more players", "قوم من مكانك": "Leave seat", "اختار مكان فاضي عشان تقعد.": "Choose an empty seat.", "معاه الباكييه": "Has the packet", "كمبيوتر": "Computer", "بيفكر": "Thinking", "محترف": "Expert", "عدد الكروت في الإيد": "Cards in hand", "نقّل الجوكر للطرف التاني": "Move the joker to the other end", "بريبا بيور": "Pure Biriba", "بيريبا": "Biriba", "سيرتينا": "Sertina", "زوّد الكروت اللي اخترتها هنا": "Add selected cards here", "القايمة": "Menu", "من غير قاطوع الجولة دي": "No trump suit this round", "القاطوع": "Trump suit", "من غير قاطوع": "No trump suit", "النتيجة": "Result", "رتّب الورق": "Sort cards", "اللاعبين": "Players", "جولات من غير بيريبا": "Rounds without a Biriba", "دوس هنا عشان تنزّل الفتحة": "Tap to play the meld", "لسه مفيش فتحات": "No melds yet", "فتحة خاصة": "Private opening", "فتحة مخفية:": "Private opening:", "رجّع ورق الفتحة": "Return opening cards", "ثبّت الفتحة": "Confirm opening", "آخر حركة للكمبيوتر": "Last computer move", "دورك": "Your turn", "نزّل": "Meld", "اقفل الجولة": "End round", "دوس تاني": "Tap again", "ارمي هنا": "Discard here", "الأرض": "Discard pile", "ورقك": "Your hand", "إنت بتتفرج — الأماكن كلها محجوزة": "You're spectating. All seats are taken.", "أنا جاهز — ورّيني ورقي": "I'm ready — show my cards", "خد الأرض كلها": "Take the whole pile", "الأرض فاضية": "The discard pile is empty", "دوس على الورق أو على الزرار عشان تاخد الأرض كلها.": "Tap the cards or the button to take the entire pile.", "اقفل": "Close", "دلوقتي (على الترابيزة)": "Current table points", "ورقة النتايج": "Score sheet", "الجولة": "Round", "المجموع": "Total", "«دلوقتي» هي نقط كل فريق على الترابيزة في الجولة دي، من غير خصم الورق اللي في الإيد.": "Current points are the cards on the table this round, before deducting cards still in hand.", "ارجع للترابيزة": "Back to table", "نتيجة الجولة": "Round result", "إنهاء اللعبة": "End game", "اخرج من الترابيزة": "Leave room", "أسامي اللاعيبة": "Player names", "اللي قاعدين قصاد بعض في نفس الفريق. ممكن تسيب أي اسم فاضي.": "Players across from each other are teammates. Names are optional.", "وزّع الورق": "Deal cards", "رجوع": "Back", "رجوع للشاشة الرئيسية": "Back to home", "ماتش جديد": "New match", "ابدأ الراوند الفاصل": "Start tiebreaker", "الجولة الجاية": "Next round", "بص على الترابيزة": "View table", "مفيش ترابيزة بالرقم ده — اتأكد من الرقم.": "Room not found. Check the code.", "بيفتح الترابيزة…": "Opening room…", "خيارات بريبا": "Biriba options", "● دورك — بريبا": "● Your turn — Biriba", "دوس تاني عشان تخرج": "Tap again to leave", "جوكر": "Joker", "سحب من الكومة": "Drew from the stock", "خد الأرض": "Took the discard pile", "زوّد على فتحة": "Added to a meld", "نزّل فتحة": "Played a meld", "قفل الجولة": "Ended the round", "لعب حركة": "Made a move", "انسخ لينك الترابيزة": "Copy the room link", "تعالى على ترابيزة بريبا": "Join my Biriba table", "ضهر كلاسيك": "Classic card back", "ضهر ملكي": "Royal card back", "الترابيزة الخضرا": "Green table", "ترابيزة نص الليل": "Midnight table", "إطار بسيط": "Simple frame", "إطار دهبي": "Gold frame", "مقدرناش نحمّل رصيدك دلوقتي. جرّب تاني.": "Couldn't load your balance. Try again.", "اتضافت لمقتنياتك. دوس «استخدم» عشان تظهر في اللعب.": "Added to your collection. Tap Use to equip it.", "اتحفظ اختيارك.": "Your choice was saved.", "الدهب مش كفاية.": "Not enough gold.", "معرفناش نكمّل الطلب. جرّب تاني.": "We couldn't complete the request. Try again.", "مُستخدَم": "Equipped", "استخدم": "Use", "رصيد الدهب مش كفاية": "Not enough gold", "عاين": "Preview", "لاعب بريبا": "Biriba player", "ضهر الكوتشينة": "Card backs", "شكل الترابيزة": "Table themes", "إطار البروفايل": "Profile frames", "متجر بريبا": "Biriba Store", "إعدادات بريبا": "Biriba Settings", "رجوع للعبة": "Back to game", "إعدادات المظهر": "Appearance settings", "المستوى": "Level", "الخبرة": "XP", "الدهب": "Gold", "الجواهر": "Gems", "الدهب من الفوز بماتش أونلاين فيه لاعبين حقيقيين على الأقل. الجواهر لسه مش متاحة.": "Earn gold by winning an online match with at least two human players. Gems aren't available yet.", "البروفايل والرصيد مربوطين بالمتصفح ده. الحسابات وصور البروفايل لسه مش متاحة.": "Your profile and balance are linked to this browser. Accounts and profile photos aren't available yet.", "معاينة الشكل": "Appearance preview", "معاينة": "Preview", "ثواني…": "Loading…", "حاول تاني": "Try again", "رمز البروفايل": "Profile symbol", "رمز البستوني": "Spade symbol", "رمز القلب": "Heart symbol", "رمز الديناري": "Diamond symbol", "رمز السباتي": "Club symbol", "راجع البيانات وحاول تاني.": "Check your details and try again.", "الترابيزة مش موجودة أو انتهت صلاحيتها.": "This room doesn’t exist or has expired.", "الدخول للترابيزة محتاج دعوة ومكان فاضي.": "You need an invitation and an open seat to join.", "الترابيزة اتحدّثت. جرّب الحركة تاني.": "The room has changed. Try your move again.", "الصفحة مش موجودة.": "Page not found.", "الطلب ده غير متاح.": "This request isn’t supported.", "استنى دقيقة قبل ما تعمل ترابيزة تانية.": "Wait a minute before creating another room.", "مقدرناش نعمل ترابيزة دلوقتي. جرّب تاني.": "Couldn’t create the room. Try again.", "الماتش بدأ. مفيش دخول بعد توزيع الورق.": "The match has started. You can’t join after the deal.", "الترابيزة كاملة.": "The room is full.", "استنى دور الكمبيوتر.": "Wait for the computer to play.", "دور الكمبيوتر لسه مخلصش.": "The computer hasn’t finished its turn.", "وقت الدور لسه مخلصش.": "There’s still time left on this turn.", "الدور محتاج حركة من اللاعب.": "The player needs to make a move to finish this turn.", "وقت الدور خلص.": "Time’s up for this turn.", "الاتصال بالترابيزة وقف لحظة. جرّب تاني.": "Connection to the room was interrupted. Try again.", "الترابيزة مش موجودة أو انتهت.": "This room doesn’t exist or has expired.", "المكان ده مش مربوط بالمتصفح ده.": "This seat isn’t linked to this browser.", "الترابيزة كملت أربع لاعيبة.": "All four seats are taken.", "الاتصال وقف لحظة. جرّب تاني.": "Connection was interrupted. Try again.", "الاتصال قطع. اللعبة بتحاول ترجع.": "Connection lost. Reconnecting…", "مفيش ترابيزة محفوظة هنا.": "There’s no saved room in this browser.", "لينك الترابيزة اتنسخ": "Room link copied", "اشتري الشكل الأول.": "Buy this style first.", "مفيش فتحة مستنية ترجع.": "There’s no opening meld to undo.", "اختار ورق الفتحة الأول.": "Select the cards for your opening meld first.", "كمّل الحد الأدنى قبل ما تثبّت الفتحة.": "Reach the minimum score before confirming the opening.", "الفتحة كبيرة. ثبّتها أو رجّع الورق.": "This opening is too large. Confirm it or take your cards back.", "لازم تكمّل الحد الأدنى قبل ما تخلص الورق في إيدك.": "Reach the minimum score before playing your last card.", "ثبّت الفتحة لو جمّعت المطلوب، أو رجّع ورق الفتحة الأول.": "Confirm your opening if you’ve reached the minimum, or take the cards back first.", "خد الباكييه": "Took the packet", "الجولة مش شغالة": "The round isn’t in progress.", "مش دورك": "It isn’t your turn.", "انت سحبت خلاص": "You’ve already drawn.", "اسحب الأول": "Draw first.", "كُنكان!": "Went out!", "لازم يفضل معاك كارت ترميه — فريقكم لسه ملعبش بالباكييه": "Keep a card to discard. Your team hasn’t played from the packet yet.", "الكومة خلصت": "The draw pile is empty.", "الكومة خلصت — آخر فرصة: ياخد الأرض ويقفل من غير رمي": "The draw pile is empty. Last chance: take the discard pile and finish without discarding.", "من غير بيريبا": "No Biriba", "ملعبش بالباكييه": "Didn’t play from the packet", "الورق المتنزل": "Melded cards", "كُنكان": "Going out", "ورق فاضل في الإيد": "Cards left in hand", "اللعب بدأ خلاص": "The match has already started.", "مكان غلط": "Invalid seat.", "المكان ده محجوز": "That seat is taken.", "لاعب": "Player", "مفيش مكان فاضي": "There are no open seats.", "ده مش كمبيوتر": "That seat isn’t occupied by a computer.", "وقت الدور لازم يكون 30 أو 60 أو 90 ثانية": "Turn time must be 30, 60, or 90 seconds.", "لازم 4 لاعيبة يقعدوا الأول": "All four seats must be filled first.", "الكومة خلصت — اقفل الجولة": "The draw pile is empty. End the round.", "الكومة خلصت — خد الأرض أو اقفل الجولة": "The draw pile is empty. Take the discard pile or end the round.", "الكومة فاضية": "The draw pile is empty.", "سحب": "Drew a card", "اختار كروت الأول": "Select your cards first.", "الكروت دي مش معاك": "You don’t have those cards.", "تقدر تزوّد على فتحات فريقك بس": "You can only add to your team’s melds.", "السيرتينا اتقفلت": "The Sertina is complete and can’t be changed.", "الكروت دي مش بتركب على الفتحة دي": "These cards don’t fit this meld.", "الفتحة من نفس الرقم بعد ما اللي معاه الباكييه يلعب بيه": "You can play same-rank sets only after the packet holder has played from it.", "الفتحة لازم 3 كروت على الأقل": "A meld needs at least three cards.", "الكروت دي مش فتحة صح": "These cards don’t make a valid meld.", "مفيش جوكر يتنقل": "There’s no wild card to move.", "الجوكر في النص": "The wild card is in the middle of the run.", "الجوكر مينفعش يتنقل": "The wild card can’t be moved.", "الكارت ده مش معاك": "You don’t have that card.", "فريقكم لسه ملعبش بالباكييه": "Your team hasn’t played from the packet yet.", "مفيش حاجة ترجع": "There’s nothing to undo.", "الجولة لسه شغالة": "The round isn’t over yet.", "الماتش لسه شغال": "The match isn’t over yet.", "حركة مش معروفة": "Unknown move.", "اكتب كود الترابيزة اللي صاحبك بعته": "Enter the room code your friend sent.", "الوقت خلص — الدور اتلعب أوتوماتيك": "Time ran out. The game played your turn for you.", "الترابيزة دي اتمسحت": "This room was deleted.", "اكتب اسمك الأول": "Enter your name first.", "الحركة دي مش متاحة دلوقتي": "You can’t make this move right now.", "الكروت اللي اخترتها مش بتركب هنا": "Your selected cards don’t fit here.", "بيتصل بالسيرفر…": "Connecting…", "الحركة موصلتش، جرّب تاني": "The move didn’t go through. Try again.", "مقدرناش نحجز رقم ترابيزة جديد. جرّب تاني.": "Couldn’t reserve a new room code. Try again.", "ارجع واكتب اسمك الأول": "Go back and enter your name.", "تعادل!": "Tie!", "راوند فاصل — أول فتحات الفريقين لازم مجموعها 90": "Tiebreaker round: both teams need 90 points to open.", "الفريقين عدّوا 3 جولات من غير بيريبا — كسب صاحب المجموع الأكبر": "Both teams went three rounds without a Biriba. The higher total wins.", "بتحمّل…": "Loading…", "الرجوع للقائمة الرئيسية": "Back to main menu", "العب أونلاين": "Play online", "العب على موبايل واحد": "Play on one phone", "إنهاء الترابيزة؟": "End this table?", "الترابيزة هتتقفل لكل اللاعيبة والماتش مش هيكمّل. التقدم اللي اتحسب قبل كده هيفضل محفوظ.": "This ends the table for everyone. Any progress you already earned is kept.", "كمّل اللعب": "Keep playing", "إنهاء الترابيزة": "End table", "انتهت الترابيزة لكل اللاعيبة.": "The table was closed for everyone.", "صاحب الترابيزة أنهى اللعب.": "The host closed this table.", "صاحب الترابيزة بس هو اللي يقدر يقفلها.": "Only the host can end the table.", "أقسام بريبا": "Biriba sections", "الرئيسية": "Home", "أونلاين": "Online", "ضد الكمبيوتر": "Computer", "الباكيهين": "The two packets", "اختار واحد من الباكيهين": "Pick either packet", "اختار باكييه متاح": "Choose an available packet", "بريبا أوفلاين": "Biriba Offline", "الكوتشينة من غير نت: ضد الكمبيوتر أو على نفس الموبايل": "Play offline against the computer or on one phone", "نسخة الأوفلاين: جرّب المعاينات هنا، والشراء بالدهب من نسخة الأونلاين.": "Preview cosmetics offline; spend gold in the online edition.", "التعليقات أثناء اللعب بس.": "Quick comments are available during play only.", "استنى شوية قبل ما تبعت تعليق تاني.": "Wait a moment before sending another comment.", "أفاتارات المتجر": "Store avatars", "صورة ورمز البروفايل": "Profile picture and symbol", "رمز الشمس": "Sun symbol", "ضيف صورة من موبايلك": "Add a photo from your phone", "امسح الصورة": "Remove photo", "الصورة بتتحفظ على الجهاز ده بس ومش بتتشاف عند باقي اللاعيبة.": "Your photo stays on this device and is not visible to other players.", "الصورة اتحفظت على الجهاز ده بس.": "Photo saved on this device only.", "اختار صورة JPG أو PNG حجمها أقل من 24 ميجا.": "Choose a JPG or PNG under 24 MB.", "معرفناش نحفظ الصورة. جرّب صورة JPG أو PNG تانية.": "Could not save this photo. Try another JPG or PNG.", "أفاتاراتك": "Your avatars", "الرمز المجاني": "Free symbol", "الملك": "King", "الساحر": "Wizard", "الخنزير": "Pig", "النسر": "Eagle", "البومة": "Owl", "النار": "Fire", "الخطر البيولوجي": "Biohazard", "الإشعاع": "Radiation", "الجوكر": "Joker", "التقدم والجوائز": "Progress and rewards", "وصلت لأعلى مستوى": "You reached the maximum level", "جوائز المستويات": "Level rewards", "باقي المستويات بتديك 25 دهب.": "Other levels award 25 gold.", "أسطورة البريبا": "Biriba Legend", "ملك البريبا": "Biriba King", "معلم البريبا": "Biriba Master", "تعليق «أهو ابتدى الجد»": "“Now it gets serious!” comment", "ضهر كوتشينة أخضر": "Green card back", "فريم البداية": "Starter frame", "أرض رويال جرين": "Royal Green table", "تعليق «بريبا بيور!»": "“Pure Biriba!” comment", "لقب «معلم البريبا»": "Biriba Master title", "دخلة دهبية للترابيزة": "Golden table entrance", "لقب وفريم «ملك البريبا»": "Biriba King title and frame", "أرض زمردية": "Emerald table", "ضهر كوتشينة الأبطال": "Champion card back", "فريم ملك البريبا": "Biriba King frame", "فريم المحترفين": "Expert frame", "فريم أسطورة البريبا": "Biriba Legend frame", "لقب وفريم «أسطورة البريبا»": "Biriba Legend title and frame", "اتفتحت": "Unlocked", "وضع التجربة": "Test mode", "الكود بيفتح رصيد منفصل عشان تجرب المتجر والجوائز على الجهاز ده.": "Use your code to unlock a separate wallet and try the shop and rewards on this device.", "كود التيم": "Team test code", "فعّل الكود": "Activate code", "الكود مش صحيح أو المتصفح مش بيدعم تفعيله.": "Code not valid or unavailable in this browser.", "ده رصيد تجريبي على الجهاز ده بس. الماتشات الأونلاين العادية مش جزء من وضع التجربة.": "This test wallet stays on this device. Regular online matches are not part of test mode.", "اختار ليفل": "Choose a level", "طبّق": "Apply", "اختار 99 وجرّب فوز علشان تشوف جايزة 100.": "Choose level 99 then simulate a win to unlock the level 100 reward.", "محاكاة فوز": "Simulate a win", "محاكاة خسارة": "Simulate a loss", "الرجوع للرصيد العادي": "Return to the regular wallet", "رصيد تجريبي": "Test balance", "اقفل وضع التجربة من الإعدادات علشان تلعب أونلاين": "Turn off test mode in Settings to play online", "في الماتش الأونلاين المكتمل: 50 دهب للفوز، 15 للخسارة، و25 زيادة لأول فوز النهارده. لازم لاعبين حقيقيين على الأقل.": "Complete an online match: 50 gold for a win, 15 for a loss, and 25 extra for your first win of the day. Two human players required.", "الشكل ده لسه مقفول على مستواك.": "This cosmetic is still locked at your level.", "التعليق ده لسه مقفول على مستواك.": "This quick comment is still locked at your level.", "الباكيه اتاخد": "Packet picked up", "صوت الكروت": "Card sounds", "تقليب وسحب ورمي الورق": "Deal, draw and discard effects", "حرّك الكروت تاني": "Replay card animation", "جرّب الصوت": "Test sound", "بشغّل عيّنة…": "Starting a sample…", "التشغيل بدأ. لو مش سامع، علّي صوت الميديا.": "Playback started. If you hear nothing, turn up media volume.", "الصوت ما بدأش. اضغط جرّب الصوت تاني.": "Playback did not start. Press Test sound again."};
 const EN_RULES = "<div class=\"help\"><h2>How to play</h2>\n<h3>The deal</h3><ul>\n<li>Use two decks and four jokers, for 108 cards in all. Four players form two teams, with partners sitting opposite each other.</li>\n<li>Deal 11 cards to each player. Set aside a separate 11-card packet for each team. The rest form the draw pile.</li>\n<li>The suit of the first face-up discard is the <b>trump suit</b>. If that card is a joker, the round has no trump suit (☀).</li></ul>\n<h3>Your turn</h3><ul>\n<li>Draw one card from the draw pile or take the entire discard pile. Then you can lay down a meld or add to your team’s melds. Discard one card to end your turn.</li>\n<li>A run is three or more consecutive cards of the same suit. You can use one wild card per meld: a joker or a 2 used in place of another card.</li>\n<li>Same-rank sets are allowed only once the player holding your team’s packet has started playing with it.</li>\n<li>If you play the natural card that a wild card is replacing, the wild card moves to an end of the run.</li>\n<li>A complete Sertina (a 13-card run in one suit) is locked for the rest of the round.</li></ul>\n<h3>The packet and going out</h3><ul>\n<li>If you meld your last card without discarding, pick up your team’s packet and keep playing. If you discard your last card, use the packet on your next turn.</li>\n<li>You can go out (Kunkan) only after your team has played with its packet.</li>\n<li>The player who draws the last card finishes their turn. Then the round ends unless the next player’s team has already played with its packet. In that case, they get one last chance to take the discard pile and finish without discarding. Picking up the packet alone does not count.</li>\n<li>A team with 1,500–1,995 points needs at least 50 points in its opening melds. At 2,000–2,495 it needs 70, and at 2,500–2,995 it needs 90.</li>\n<li>Online, opening melds subject to a minimum stay private until you meet it and confirm. You can take the cards back before confirming.</li></ul>\n<h3>Scoring</h3><ul>\n<li>3–7: 5 points each · 8 through king and 2: 10 each · Ace: 15 · Joker: 25.</li>\n<li>A Biriba (at least seven cards in a meld) scores 100, plus 100 if pure and 100 if in the trump suit. A same-rank Biriba of aces earns an extra 100.</li>\n<li>A Sertina (a 13-card run) scores 500, plus 250 if pure and 250 if in the trump suit.</li>\n<li>Going out earns 100. Not playing with the packet costs 100. Cards left in hand count against your score.</li>\n<li>A team that makes no Biriba scores −200 for the round, or −300 if it also did not play with its packet.</li>\n<li>The match is played to 3,000 points. The team with the higher total wins. A tie at 3,000 or more goes to a tiebreak round with a 90-point opening minimum. A team with no Biriba for three straight rounds is disqualified.</li></ul>\n<h3>Controls</h3><ul>\n<li>Tap cards to select them. Legal destinations light up: an existing meld, your team’s area for a new meld, or the discard pile. Tap a highlighted destination or drag your cards there.</li>\n<li>Double-tap a card in your hand to discard it.</li>\n<li>Draw pile: tap once to select, then again to draw. Discard pile: tap to view the cards, then tap the displayed cards to take the pile.</li>\n<li>Set a turn limit of 30, 60, or 90 seconds before the match. If time runs out, the game draws and discards for you.</li>\n<li>⇄ moves a wild card to the other end · ⇅ sorts your hand · ☰ opens the menu with the score sheet.</li>\n<li>New cards in your hand glow green until you touch a card. A blue highlight shows who holds each team’s packet.</li></ul></div>\n";
 let language=ls.get('biriba.language')==='en'?'en':'ar';
 const western=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -3294,6 +3839,7 @@ let rzT = 0;
 languageDoc();
 if (ROOM_API && S.codeIn?.length === 16) S.sheet = 'onlineSetup';
 addEventListener('resize', () => { cancelAnimationFrame(rzT); rzT = requestAnimationFrame(() => { if (document.querySelector('.g')) render(); }); });
+cardAudioInit();
 render();
 (async () => {
   if (!ROOM_API) { S.ready=true; render(); return; }

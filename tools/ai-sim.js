@@ -2,7 +2,7 @@
 // usage: node tools/ai-sim.js <levelA> <levelB> [rounds]   e.g. node tools/ai-sim.js pro hard 400
 // Every deal is played twice with the teams swapped, so luck of the cards cancels out.
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(process.env.BIRIBA_HTML || path.join(__dirname, '..', 'index.html'), 'utf8');
 const grab = (start, end) => html.slice(html.indexOf(start), html.indexOf(end) + end.length);
 const ctx = { module: undefined, console };
 vm.createContext(ctx);

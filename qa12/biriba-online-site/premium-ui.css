@@ -1,0 +1,92 @@
+/* Biriba — a jewel-green card room. Game geometry remains with the base theme. */
+.app-shell{background:radial-gradient(65% 60% at 50% 3%,#205f4b 0%,#103f31 44%,transparent 100%),radial-gradient(70% 65% at 50% 100%,#112e25 0%,#081c16 74%)}
+.shell-top,.shell-dock{background:linear-gradient(170deg,#162e25,#0b211a 68%);border-color:#be9a5c59;box-shadow:0 4px 18px #0003}
+.shell-brand{color:#ffdf9b;letter-spacing:-.025em}
+.shell-brand>span{display:grid;place-items:center;width:30px;height:30px;color:#211c12;background:linear-gradient(145deg,#fff2c8,#d6a454);border:1px solid #ffe6a4;border-radius:9px;box-shadow:inset 0 1px #fff9,0 2px 0 #705027,0 4px 10px #0005}
+.shell-lang .nav-tile{background:linear-gradient(160deg,#88b6a52c,#e8f9f609 48%,#d2ece820);border-color:#b5d6c55c;box-shadow:inset 0 1px 0 #fff3,0 4px 12px #030e0a60}
+.dock-key{font-weight:750;color:#d0e3d4}
+.dock-key svg{border-radius:10px;background:radial-gradient(100% 105% at 25% 2%,#6eac93,#2c5f4c 36%,#132f27 80%);border-color:#8bbea557;color:#f8e6b5}
+.dock-key[aria-current=page]{color:#ffe5aa;background:linear-gradient(#f0b65622,#f0b6560a);border-color:#e4b35c48}
+.dock-key[aria-current=page] svg{border-color:#fff2bd;color:#1e2f24;background:linear-gradient(155deg,#ffffdc,#efc76c 46%,#bd8139 100%);box-shadow:inset 0 1px 0 #fff,0 2px 0 #754723,0 3px 10px #e8b95748}
+.profile-button .shell-avatar{background:radial-gradient(circle at 35% 10%,#629780,#205b42 45%,#0c2c22 88%)}
+.shell-page .prem-home{box-sizing:border-box;width:100%;max-width:660px;margin-inline:auto;padding:12px clamp(12px,4vw,28px) 18px;display:grid;gap:14px;align-content:start}
+.shell-page .prem-home .prem-hero{--card-w:clamp(46px,14.7vw,78px);--deck-shift:calc(var(--card-w) * .68);min-width:0;isolation:isolate;position:relative;display:grid;justify-items:center;align-content:end;padding:0;overflow:hidden;border:1px solid #d3aa6850;border-radius:24px;background:radial-gradient(ellipse at 50% 16%,#50957866,#1d5c4966 42%,transparent 70%),linear-gradient(160deg,#214e3f,#0b2920 62%,#081f18);box-shadow:inset 0 1px 0 #d8e9ca2f,inset 0 0 34px #c4eecb0c,0 12px 28px #020e0a5e}
+.prem-hero::before{content:"";pointer-events:none;position:absolute;z-index:-1;inset:7px;border:1px solid #d6ad6935;border-radius:17px;background:repeating-linear-gradient(132deg,transparent 0 30px,#b9e3ba0c 30px 31px,transparent 31px 60px);mask-image:linear-gradient(#000,transparent 90%)}
+.prem-showcase{position:relative;width:100%;height:clamp(128px,38vw,212px);isolation:isolate}
+.prem-table-art{position:absolute;z-index:-1;left:50%;top:53%;width:min(94%,455px);height:66%;transform:translate(-50%,-32%) rotateX(45deg);border-radius:50%;border:1px solid #e9b86655;box-shadow:inset 0 0 24px #09211caa,0 0 0 5px #1d5e4766,0 0 0 6px #f6c5772e,0 22px 35px #00160fa6;background:radial-gradient(ellipse,#4f886952 0%,#27614d37 55%,#21372d5f 100%)}
+.prem-table-art span,.prem-table-art i{position:absolute;inset:12%;display:block;border:1px solid #e9b86638;border-radius:50%}
+.prem-table-art i{inset:26%;border-style:dashed}
+.prem-deck{position:absolute;inset:19% 0 auto;height:72%;perspective:900px;pointer-events:none}
+.prem-deck-silhouette{position:absolute;left:50%;top:46%;width:calc(var(--card-w) * .78);height:calc(var(--card-w) * .94);transform:translate3d(calc(var(--deck-shift) * 2.25),8px,0) rotate(22deg);border-radius:8px;border:1px solid #c99b5270;background:repeating-linear-gradient(138deg,#255746 0 3px,#1d493b 3px 5px);box-shadow:2px 2px 0 #b68b5955,3px 5px 0 #103024,4px 6px 12px #08221a;opacity:.65}
+.prem-card{--card-x:calc(var(--seat) * var(--deck-shift));--card-y:calc(var(--seat-abs) * 8px);--card-r:calc(var(--seat) * 13deg);position:absolute;top:0;left:50%;margin-left:calc(var(--card-w) * -.5);width:var(--card-w);height:calc(var(--card-w) * 1.43);transform-origin:50% 83%;transform:translate3d(var(--card-x),var(--card-y),0) rotate(var(--card-r));perspective:500px}
+.prem-card-turn{width:100%;height:100%;position:relative;border-radius:calc(var(--card-w) * .12);transform-style:preserve-3d}
+.prem-card-face,.prem-card-back{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;box-shadow:0 1px 0 #fff8,0 2px 0 #b7aba0,0 9px 13px #06181180;box-sizing:border-box}
+.prem-card-face{color:#153e32;display:grid;place-items:center;border:1px solid #fff6df;background:linear-gradient(150deg,#fffef2,#f8edce 76%,#dbc498)}
+.prem-card-face::before{content:"";position:absolute;inset:6%;border:1px solid #aa753239;border-radius:calc(var(--card-w) * .08)}
+.prem-card-face.prem-card-red{color:#972536}
+.prem-card-index{position:absolute;top:7%;left:8%;display:grid;justify-items:center;gap:1px;font:700 calc(var(--card-w) * .23)/1 Georgia,serif;direction:ltr}
+.prem-card-index .prem-suit{width:calc(var(--card-w) * .15);height:auto;display:block}
+.prem-card-index-end{inset:auto 8% 7% auto;transform:rotate(180deg)}
+.prem-card-crest{width:51%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #d3aa67a3;border-radius:50%;background:#fff5d2;box-shadow:0 0 0 2px #d4ad7140}
+.prem-card-crest svg{width:70%;height:70%;filter:drop-shadow(0 1px 0 #fff);display:block}
+.prem-card-back{transform:rotateY(180deg);display:grid;place-items:center;border:1px solid #ffe3a5;color:#f9cf77;background:repeating-conic-gradient(from 45deg,#2b5e50 0 25%,#194437 0 50%) 0 0/10px 10px}
+.prem-card-back::before{content:"";position:absolute;inset:8%;border:1px solid #e8b571a3;border-radius:inherit}
+.prem-card-back>span{display:grid;place-items:center;width:55%;aspect-ratio:1;border:1px solid #e6b45d;border-radius:50%;background:#153b30}
+.prem-card-back svg{width:64%;height:64%}
+.prem-replay{position:absolute;z-index:2;inset-block-start:9px;inset-inline-end:9px;width:44px;height:44px;display:grid;place-items:center;border:1px solid #d7bd8a65;border-radius:14px;color:#f6deb0;background:linear-gradient(150deg,#2f574c,#15362d);box-shadow:inset 0 1px #fff3,0 3px 9px #06161165;cursor:pointer}
+.prem-replay svg{width:20px;height:20px}
+.prem-lockup{position:relative;width:100%;padding:0 10px 12px;margin-top:-8px;text-align:center}
+.shell-page .prem-home .prem-lockup h1{margin:0;color:#ffe5a0;font-size:clamp(43px,12vw,72px);line-height:1.04;letter-spacing:-.035em;font-family:'El Messiri',Cairo,system-ui,sans-serif;font-weight:900;text-shadow:0 2px #95632a,0 4px 15px #0009}
+.prem-lockup h1::before,.prem-lockup h1::after{content:"";width:clamp(14px,5.9vw,40px);height:1px;display:inline-block;vertical-align:middle;margin-inline:10px;background:linear-gradient(90deg,#d6a85522,#e9bd67bb,#d6a85522)}
+.prem-release{display:inline-flex;margin:6px 0 1px;color:#d7e6cd;font:700 12px/1.15 system-ui,Cairo,sans-serif;padding:4px 10px;border:1px solid #b9d2aa3d;border-radius:999px;background:#10352a}
+.prem-menu{display:grid;min-width:0;gap:8px}
+.prem-modes,.prem-utility{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;min-width:0}
+.prem-action{font:700 clamp(13px,3.4vw,16px)/1.23 system-ui,Cairo,sans-serif;min-width:0;min-height:54px;padding:7px 9px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:15px;border:1px solid #9ac4ad53;color:#fff4d6;background:linear-gradient(165deg,#295346,#123329 76%);box-shadow:inset 0 1px #bce0c82c,0 3px 0 #061e16,0 6px 13px #0003;cursor:pointer;text-align:center;transition:box-shadow .13s,scale .13s}
+.prem-action-glyph{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;color:#ffd895;border:1px solid #b7b9834d;background:radial-gradient(95% 70% at 20% 0%,#7a9e79,#316354 47%,#183e33);box-shadow:inset 0 1px #fff3,0 2px #06291d,0 3px 6px #0003}
+.prem-action-glyph svg{width:18px;height:18px;display:block;filter:drop-shadow(0 1px 0 #0004)}
+.prem-primary{min-height:60px;font-size:clamp(17px,5vw,22px);color:#183427;border-color:#ffe8a9;background:linear-gradient(150deg,#fff4c0,#ffd984 37%,#d5a451 95%);box-shadow:inset 0 1px #ffffde,0 4px 0 #7b4b21,0 9px 20px #100c0755}
+.prem-primary .prem-action-glyph{width:33px;height:33px;background:linear-gradient(155deg,#fff0c0,#e6b761);border-color:#956b2f65;box-shadow:inset 0 1px #fff8,0 2px #a36b2a85;color:#183b2d}
+.prem-utility .prem-action{min-height:44px;background:#16342b80;border-color:#86aa9537;box-shadow:none;color:#dce7cb}
+.prem-utility .prem-action-glyph{width:24px;height:24px;border:0;box-shadow:none;background:transparent;color:#eac478}
+.prem-rules .prem-action-glyph svg,.prem-resume .prem-action-glyph svg{width:16px;height:16px}
+.prem-action:active,.prem-replay:active{scale:.985;box-shadow:inset 0 2px 5px #0004}
+.prem-action:focus-visible,.prem-replay:focus-visible{outline:2px solid #ffe9a1;outline-offset:2px}
+/* Playing-table touchups: no dimensions, ranks, layout, or rules changed. */
+.g .gbar{background:linear-gradient(180deg,#15342be8,#0c261ddb);box-shadow:inset 0 -1px #dcb26b4a}
+.g .gbar .ib,.g .gbar .sp{box-shadow:inset 0 1px #ddeac329,0 2px 4px #041d175c}
+.g .pc{background:linear-gradient(147deg,#24463bf2,#153129ec);box-shadow:inset 0 1px #a2ccad28,0 2px 6px #001b1780}
+.g .pc.turn{box-shadow:inset 0 1px #efe0ab55,0 0 0 1px #eac87bae,0 2px 12px #e8b66638}
+.g .zone{background-image:repeating-linear-gradient(124deg,transparent 0 9px,#e6f6d50a 10px 11px,transparent 12px 23px);box-shadow:inset 0 1px 0 #f7db9836,inset 0 0 23px #001a1438}
+.g .zl{box-shadow:0 3px 8px #041e1670}
+.g .packet-slot:not([disabled]){box-shadow:0 0 0 1px #fff0ad66,0 0 11px #eac46b6e}
+.g .pc .bot-av:has(.pk-mark){overflow:visible}
+.g .pc .bot-av:has(.pk-mark) .bot-art{border-radius:50%}
+@media(max-width:355px){
+ .shell-page .prem-home{padding-inline:9px;gap:10px}
+ .prem-modes .prem-action{gap:5px;padding-inline:6px}
+ .prem-modes .prem-action-glyph{width:26px;height:26px}
+}
+@media(orientation:portrait) and (max-height:690px){
+ .shell-page .prem-home{padding-top:9px;gap:10px}
+ .shell-page .prem-home .prem-hero{--card-w:clamp(44px,13vw,62px)}
+ .prem-showcase{height:clamp(111px,34vw,165px)}
+ .prem-lockup{padding-bottom:9px}
+ .prem-lockup .prem-release{margin-top:4px}
+}
+@media(orientation:landscape) and (min-width:620px){
+ .shell-page .prem-home{max-width:1040px;min-height:100%;grid-template-columns:minmax(235px,1.07fr) minmax(240px,1fr);align-content:center;align-items:center;gap:clamp(12px,3vw,34px);padding:13px clamp(14px,4vw,42px)}
+ .shell-page .prem-home .prem-hero{--card-w:clamp(48px,8.5vw,84px)}
+ .prem-showcase{height:clamp(144px,24vw,228px)}
+ .prem-menu{align-self:center}
+}
+@media(orientation:landscape) and (min-width:620px) and (max-height:435px){
+ .shell-page .prem-home .prem-hero{--card-w:clamp(45px,13vh,58px)}
+ .prem-showcase{height:clamp(117px,34vh,147px)}
+ .shell-page .prem-home .prem-lockup h1{font-size:clamp(38px,12vh,52px)}
+ .prem-lockup{padding-bottom:9px}
+ .prem-action{min-height:47px}
+ .prem-primary{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){.prem-action,.prem-replay{transition:none}}
+/* The earlier home's fanned hand sits in the showcase in place of the QA11 deck. */
+.prem-showcase .prem-fan{position:absolute;inset:auto 0 4px;margin:0 auto;height:100%;width:min(330px,86vw)}

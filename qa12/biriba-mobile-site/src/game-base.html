@@ -617,7 +617,7 @@ const B = (() => {
     undo(G, seat) {
       needTurn(G, seat, 'play');
       if (!G.r.undo) no('مفيش حاجة ترجع');
-      const u = JSON.parse(G.r.undo); if (u.seen == null) delete u.seen;
+      const u = JSON.parse(G.r.undo); if (u.seen == null) { delete u.seen; delete G.r.seen; }
       Object.assign(G.r, u);
     },
     choosePacket(G, seat, a) {
@@ -687,7 +687,6 @@ const AI = (() => {
   const okWild = (c, su, ctx) => ctx.trump == null || ctx.trump < 0 || su !== ctx.trump || ctx.forced || (!B.isJ(c) && B.suit(c) === su);
   function forcedWild(G, t, P, needNow, wantOut) {
     const r = G.r, hand = r.hands[G.r.turn];
-    if (P && P.forceW) return true; // hard/pro: a wild in hand is worth more on the table
     return !!needNow || r.stock.length <= 4 || (!r.melds[t].some(B.isBiriba) && r.stock.length <= 12) || (wantOut && hand.length <= 3);
   }
   const setsOK = (r, t, seat) => r.pk[t] && (r.pkPlayed[t] || r.pkHolder[t] === seat);
@@ -704,8 +703,8 @@ const AI = (() => {
            cannot use (it would only be penalty points in hand); reads the cards the next player took from
            the pile and does not feed them; uses its wilds instead of sitting on them.
      pro:  all of that, plus it builds melds with a wild early and stops taking useless piles sooner. */
-  LV.hard = { ...LV.hard, pro: true, danger: 1, pileBar: -1e9, minPile: 2, late: 12, lateG: 0, forceW: 1, wp: 0 };
-  LV.pro = { ...LV.hard, late: 18, wp: 1 };
+  LV.hard = { ...LV.hard, pro: true, danger: 1, pileBar: -1e9, minPile: 2, late: 12 };
+  LV.pro = { ...LV.hard, late: 18, wp: 1, protectAce: true };
   const NAMES = { easy: 'سهل', medium: 'متوسط', hard: 'صعب', pro: 'محترف' };
 
   function rng(seed) {
@@ -757,6 +756,7 @@ const AI = (() => {
           if (!ctx.preferWild) { found = tr; break; }
           const edge = run && (run.w === 0 || run.w === 2);
           const weakAce = run && run.lo === 1 && run.w === 1 && B.isJ(wc);
+          if (weakAce && ctx.holdAceGap && !set) continue;
           const score = (set ? 40 : edge ? 25 : 10) + B.pts(a) + B.pts(b) - (B.isJ(wc) ? 12 : 0) - (weakAce ? 25 : 0);
           if (score > best) { best = score; found = tr; }
         }
@@ -813,6 +813,7 @@ const AI = (() => {
     const wilds = pile.filter(isW).length;
     const toBiriba = pile.some(c => !isW(c) && own.some(m => m.c.length === 6 && fits(m, c))) || pile.some(c => isW(c) && own.some(m => m.c.length === 6 && m.w < 0 && fits(m, c) && okWild(c, m.s, { trump: r.trump })));
     const score = gain + wilds * 25 + (toBiriba ? 120 : 0) - P.pileCost * B.sum(pile);
+    if (P.protectAce && pile.length <= 2 && gain <= 0 && !wilds && !toBiriba) return false;
     return score > P.pileBar;
   }
 
@@ -944,6 +945,7 @@ const AI = (() => {
           wBir: P.wildBir === 'always' || r.stock.length < 30,
           wPairs: P.pile === 'easy' || closing || urgent || P.wp === 1,
           preferWild: P.pile !== 'easy',
+          holdAceGap: P.protectAce && !closing && !urgent,
         };
         if (own.length && !needNow && rnd() >= P.addSkip) {
           const add = findAdd(G, seat, P, keepMin, wantOut, forced);
@@ -952,7 +954,7 @@ const AI = (() => {
           if (br && tryA({ k: 'meld', cards: br.cards, to: br.id })) continue;
         }
         let plan = planMelds(hand, ctx);
-        if (needNow && plan.reduce((a, m) => a + B.sum(m), 0) < needNow) plan = planMelds(hand, { ...ctx, wBir: true, wPairs: true });
+        if (needNow && plan.reduce((a, m) => a + B.sum(m), 0) < needNow) plan = planMelds(hand, { ...ctx, wBir: true, wPairs: true, holdAceGap: false });
         let chosen = [], left = hand.length;
         const runs = openRuns(own).slice(), dump = r.stock.length <= 4;
         for (const m of plan) {

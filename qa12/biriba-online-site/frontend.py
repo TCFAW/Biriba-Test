@@ -191,7 +191,7 @@ for css in ('comments.css','packet-notice.css','sound-control.css'):
  rep('</head>', '<style>'+Path(__file__).with_name(css).read_text()+'</style></head>')
 # Load avatar sizing after the original full-screen game styles.
 rep('</style>\n<div id="toast"', Path(__file__).with_name('claude-theme.css').read_text()+Path(__file__).with_name('royal.css').read_text()+Path(__file__).with_name('premium-ui.css').read_text()+'</style>\n<div id="toast"')
-rep("/* ---------- start ---------- */", Path(__file__).with_name('room-ui.js').read_text() + '\n' + Path(__file__).with_name('cosmetics-ui.js').read_text() + '\n' + Path(__file__).with_name('navigation.js').read_text() + '\n' + '\n'.join(Path(__file__).with_name(f).read_text() for f in ('opening.mjs','local-opening.js','comments-ui.js','progression-ui.js','bot-avatar.js','packet-notice.js','card-audio.js','sound-control.js','premium-ui.js')) + '\n' + js_locale + "\n/* ---------- start ---------- */")
+rep("/* ---------- start ---------- */", Path(__file__).with_name('room-ui.js').read_text() + '\n' + Path(__file__).with_name('cosmetics-ui.js').read_text() + '\n' + Path(__file__).with_name('navigation.js').read_text() + '\n' + '\n'.join(Path(__file__).with_name(f).read_text() for f in ('opening.mjs','local-opening.js','comments-ui.js','progression-ui.js','bot-avatar.js','packet-notice.js','card-audio.js','sound-control.js','premium-ui.js','card-motion.js')) + '\n' + js_locale + "\n/* ---------- start ---------- */")
 rep("  const G = S.G, res = G.r.res, over = G.status === 'over';","  const G = S.G, res = G.r.res, over = G.status === 'over';\n  if (over) betaMatchResult(G);")
 rep("let G = B.newGame('local', 'local'); G.packetChoiceEnabled=true;", "let G = B.newGame('local', 'local'); G.packetChoiceEnabled=true; if(betaActive)G.betaMatchId=makeBetaMatchId();")
 rep("if (S.mode === 'online') return sendRoomAction(a);\n  if","if (S.mode === 'online') return sendRoomAction(a);\n  if (S.mode === 'local' && a.k==='rematch' && betaActive && S.G) S.G.betaMatchId=makeBetaMatchId();\n  if")
@@ -205,7 +205,7 @@ rep('  stage.append(next);', "  stage.append(next);\n  if(key==='main')premiumHo
 rep("  if(S.mode!=='home'){app.replaceChildren(htmlFragment(h));return;}", "  if(S.mode!=='home'){cardAudioCancelHome();app.replaceChildren(htmlFragment(h));return;}")
 rep("  if(!active)return;", "  if(key!=='main')cardAudioCancelHome();\n  if(!active)return;")
 rep("  S.G = G; S.shown = -1; S.cover = !S.ai; onState();", "  S.G = G; S.shown = -1; S.cover = !S.ai; onState();\n  cardAudioDeal();")
-rep("  paintPacketNotice();", "  paintPacketNotice();\n  cardAudioObserve(S.G,S.mode);")
+rep("  paintPacketNotice();", "  paintPacketNotice();\n  cardAudioObserve(S.G,S.mode);\n  paintCardMotion();")
 rep(' ${progressionView()}', " ${!store?soundSettingsView():''}\n ${progressionView()}")
 rep('    <button class="btn" data-act="score">ورقة النتايج</button>', '    ${soundControl(true)}\n    <button class="btn" data-act="score">ورقة النتايج</button>')
 rep("    case 'cosSettings': openCosmetics('settings'); break;", '''    case 'testCardSound': runSoundTest(); break;

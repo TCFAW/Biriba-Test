@@ -10,8 +10,13 @@ function cueHomeCards(delaysMs) {
 }
 
 let soundTestMessage='', soundTestRequest=0;
+function settingsBuildId() {
+  const native=!!globalThis.Capacitor?.isNativePlatform?.();
+  const runtime=native?(globalThis.Capacitor.getPlatform?.()||'native'):ROOM_API?(location.hostname.endsWith('.workers.dev')?'Cloudflare online':'Web online'):'Web offline';
+  return 'QA13 • '+runtime;
+}
 function soundSettingsView() {
-  return `<div class="sound-settings">${soundControl()}<button class="btn sound-test" data-act="testCardSound" type="button" ${cardAudioEnabled()?'':'disabled'}>جرّب الصوت</button><p class="sound-test-status" role="status" aria-live="polite">${soundTestMessage}</p></div>`;
+  return `<div class="sound-settings">${soundControl()}<button class="btn sound-test" data-act="testCardSound" type="button" ${cardAudioEnabled()?'':'disabled'}>جرّب الصوت</button><p class="sound-test-status" role="status" aria-live="polite">${soundTestMessage}</p><small class="build-id" dir="ltr">${settingsBuildId()}</small></div>`;
 }
 function updateSoundTest(msg) {
   soundTestMessage=msg;

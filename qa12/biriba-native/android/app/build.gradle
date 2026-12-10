@@ -19,8 +19,8 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix ".qa"
-            androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { v -> v.outputs.each { it.versionCode.set(11) } }
-            versionNameSuffix "-qa12"
+            androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { v -> v.outputs.each { it.versionCode.set(12) } }
+            versionNameSuffix "-qa13"
         }
         release {
             minifyEnabled false

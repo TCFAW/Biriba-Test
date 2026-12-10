@@ -49,10 +49,10 @@ function premiumPlayCards(page, replay=false) {
   if (!page || document.hidden) return;
   const cards = [...page.querySelectorAll('[data-prem-card]')];
   if (!cards.length) return;
-  if (replay) cards.forEach(card => { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; });
+  if (replay) { cards.forEach(card=>{card.style.animation='none';}); void page.offsetWidth; cards.forEach(card=>{card.style.animation='';}); }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { if (replay && typeof cueHomeCards === 'function') cueHomeCards([0]); return; }
-  // One soft card snap as each card lands (matches the fanIn delays in claude-theme.css).
-  if (typeof cueHomeCards === 'function') cueHomeCards(cards.filter((_,i)=>i%2===0).map((_,i)=>i*80+120));
+  // Pick cue times from the CSS stagger; no layout reads per card.
+  if (typeof cueHomeCards === 'function') cueHomeCards(cards.map((_,i)=>i*40+200));
 }
 function premiumHomeMounted(page){ premiumPlayCards(page); }
 function premiumReplayHome() {

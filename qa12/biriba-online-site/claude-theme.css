@@ -152,7 +152,7 @@ input::placeholder{color:var(--mute)}
 .bg{border-radius:6px;background:rgba(255,255,255,.1);font-family:var(--font)}
 .bg.warn{background:rgba(255,107,94,.18);color:#ffb3ab}
 .melds .empty{color:var(--mute)}
-.ml{border-radius:12px;transition:background .2s,border-color .2s;animation:meldIn .35s cubic-bezier(.2,.9,.3,1.2) both}
+.ml{border-radius:12px;transition:background .2s,border-color .2s}
 @keyframes meldIn{from{opacity:0;transform:translateY(10px) scale(.92)}}
 .ml.bir{border-color:rgba(247,198,74,.65);background:linear-gradient(180deg,rgba(247,198,74,.18),rgba(247,198,74,.05));box-shadow:0 0 18px rgba(247,198,74,.18)}
 .ml.tgt{border:2px dashed var(--gold);background:rgba(247,198,74,.1)}
@@ -171,7 +171,7 @@ input::placeholder{color:var(--mute)}
 .pile2.tgt{border:2px dashed var(--gold);background:rgba(247,198,74,.1)}
 .pile2 .empty{color:var(--mute)}
 .phint,.zhint{font-family:var(--font);background:linear-gradient(135deg,#ffd768,#f0a91e);box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.cd.p:last-child{animation:drop .35s cubic-bezier(.2,.9,.3,1.25)}
+
 @keyframes drop{from{transform:translateY(-26px) rotate(-8deg) scale(1.15);opacity:0}}
 .yt{border-radius:999px;font-family:var(--font);font-size:12.5px;padding:4px 12px;background:linear-gradient(135deg,#ffd768,#f0a91e);box-shadow:0 4px 14px rgba(240,169,30,.35)}
 .yt b{font-family:var(--num)}
@@ -185,7 +185,7 @@ input::placeholder{color:var(--mute)}
 .handbar.pk::after{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:linear-gradient(90deg,transparent,var(--pk),transparent)}
 .cd.h{transition:transform .18s cubic-bezier(.2,.9,.3,1.3),box-shadow .18s;box-shadow:-4px 0 10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}
 .cd.h.sel{transform:translateY(-16px);box-shadow:0 0 0 3px var(--gold),0 10px 22px rgba(0,0,0,.45),0 0 22px rgba(247,198,74,.35)}
-.cd.h.new{box-shadow:0 0 0 3px var(--fresh),0 0 18px rgba(93,242,160,.5);animation:dealIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+.cd.h.new{box-shadow:0 0 0 3px var(--fresh),0 0 18px rgba(93,242,160,.5)}
 @keyframes dealIn{from{transform:translateY(-40px) scale(.85);opacity:0}}
 .cd.h.sel.new{box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(93,242,160,.5)}
 .drag-ghost{filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
@@ -229,3 +229,10 @@ body{background:
     radial-gradient(circle at 50% 50%,rgba(247,198,74,.9) 0 9%,transparent 10%),
     repeating-conic-gradient(from 45deg at 50% 50%,#1f3a8a 0 25%,#16296a 0 50%) 0 0/12px 12px;border-color:#fff}
 .cos-preview{background:radial-gradient(circle at 50% 30%,var(--felt),var(--felt2));border-radius:20px}
+
+/* Only genuinely changed cards animate; rendering a clock, selection, or the same online snapshot doesn't replay them. */
+.g .cd.p:last-child{animation:none}
+.g .cd.p:last-child.move-enter{animation:drop .3s cubic-bezier(.2,.9,.3,1.15)}
+.g .ml.move-enter{animation:meldIn .28s ease-out both}
+.g .cd.h.move-enter{animation:dealIn .3s ease-out both}
+.build-id{font:700 .78rem system-ui;display:block;direction:ltr;text-align:center;margin:8px auto 0;color:var(--dim);overflow-wrap:anywhere;user-select:all}

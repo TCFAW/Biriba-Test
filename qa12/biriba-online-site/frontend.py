@@ -69,11 +69,6 @@ rep("    case 'help': S.sheet = 'help';", '''    case 'cosSettings': openCosmeti
     case 'cosPreview': { const item=COS.find(x=>x.id===el.dataset.id); if(onCosPage()&&item){cosPreview[item.group]=item.id;render();} break; }
     case 'cosEquip': changeCosmetic('equip',el.dataset.id); break;
     case 'cosBuy': changeCosmetic('buy',el.dataset.id); break;
-    case 'enterBeta': enterBeta(); break;
-    case 'exitBeta': toggleBeta(false); break;
-    case 'betaLevel': setBetaLevel(Number($('#beta-level')?.value)); break;
-    case 'betaWin': showBetaResult(true); break;
-    case 'betaLoss': showBetaResult(false); break;
     case 'help': S.sheet = 'help';''')
 rep("S.sheet === 'localSetup' ? 'local' : ''", "S.sheet === 'localSetup' ? 'local' : S.sheet === 'settings' ? 'cosSettings' : S.sheet === 'store' ? 'cosStore' : ''")
 rep('</head>', '<style>'+Path(__file__).with_name('cosmetics.css').read_text()+'</style></head>')
@@ -168,7 +163,7 @@ rep("  const previous=lastNavScreen;", "  const previous=lastNavScreen;") if Fal
 # The shell owns the only persistent tab controls; update its viewport, not the entire shell.
 s=s.replace('  <nav class="cos-home" aria-label="البروفايل والمتجر"><span class="cos-avatar" aria-hidden="true">${cosAvatar}</span>${navButton("settings")}${navButton("store")}${navButton("language")}</nav>\n', '')
 rep("  if(language==='en'){const view=document.createElement('template');view.innerHTML=h;localize(view.content);$('#app').replaceChildren(view.content);}else $('#app').innerHTML = h;\n  playScreenTransition();", "  mountView(h);")
-rep("    case 'onlineSetup': case 'aiSetup': openStartScreen(a); break;", "    case 'homeScreen': openStartScreen(null); break;\n    case 'onlineSetup': if(betaActive){toast('اقفل وضع التجربة من الإعدادات علشان تلعب أونلاين');break;} void refreshMatchLevel(); openStartScreen(a); break;\n    case 'aiSetup': openStartScreen(a); break;")
+rep("    case 'onlineSetup': case 'aiSetup': openStartScreen(a); break;", "    case 'homeScreen': openStartScreen(null); break;\n    case 'onlineSetup': void refreshMatchLevel(); openStartScreen(a); break;\n    case 'aiSetup': openStartScreen(a); break;")
 rep('</head>', '<style>'+Path(__file__).with_name('navigation.css').read_text()+'</style></head>')
 # Same private-opening reducer in browser local play and the authoritative room Worker.
 rep("  const G = S.G, seat = actSeat(), res = B.apply(G, seat, a);","  const G = S.G, seat = actSeat(), res = S.mode === 'local' ? moveLocalWithOpening(G,seat,a) : B.apply(G, seat, a);")
@@ -192,9 +187,10 @@ for css in ('comments.css','packet-notice.css','sound-control.css'):
 # Load avatar sizing after the original full-screen game styles.
 rep('</style>\n<div id="toast"', Path(__file__).with_name('claude-theme.css').read_text()+Path(__file__).with_name('royal.css').read_text()+Path(__file__).with_name('premium-ui.css').read_text()+'</style>\n<div id="toast"')
 rep("/* ---------- start ---------- */", Path(__file__).with_name('room-ui.js').read_text() + '\n' + Path(__file__).with_name('cosmetics-ui.js').read_text() + '\n' + Path(__file__).with_name('navigation.js').read_text() + '\n' + '\n'.join(Path(__file__).with_name(f).read_text() for f in ('opening.mjs','local-opening.js','comments-ui.js','progression-ui.js','bot-avatar.js','packet-notice.js','card-audio.js','sound-control.js','premium-ui.js','card-motion.js')) + '\n' + js_locale + "\n/* ---------- start ---------- */")
-rep("  const G = S.G, res = G.r.res, over = G.status === 'over';","  const G = S.G, res = G.r.res, over = G.status === 'over';\n  if (over) betaMatchResult(G);")
-rep("let G = B.newGame('local', 'local'); G.packetChoiceEnabled=true;", "let G = B.newGame('local', 'local'); G.packetChoiceEnabled=true; if(betaActive)G.betaMatchId=makeBetaMatchId();")
-rep("if (S.mode === 'online') return sendRoomAction(a);\n  if","if (S.mode === 'online') return sendRoomAction(a);\n  if (S.mode === 'local' && a.k==='rematch' && betaActive && S.G) S.G.betaMatchId=makeBetaMatchId();\n  if")
+rep("  const G = S.G, res = G.r.res, over = G.status === 'over';","  const G = S.G, res = G.r.res, over = G.status === 'over';\n  if (over) void botMatchResult(G);")
+rep("  S.G = G; S.shown = -1; S.cover = !S.ai; onState();\n}", "  S.G = G; S.shown = -1; S.cover = !S.ai; onState();\n  if (S.ai) void botMatchStart();\n}")
+rep("let G = B.newGame('local', 'local'); G.packetChoiceEnabled=true;", "let G = B.newGame('local', 'local'); G.packetChoiceEnabled=true;")
+rep("if (S.mode === 'online') return sendRoomAction(a);\n  if","if (S.mode === 'online') return sendRoomAction(a);\n  if (S.mode === 'local' && a.k==='rematch' && S.ai && S.G) { S.G.botMatch=null; S.G.botClaimed=false; setTimeout(()=>void botMatchStart(),0); }\n  if")
 rep('<div id="toast"', '<div id="packet-notice" role="status" aria-live="polite" aria-atomic="true"></div>\n<div id="toast"')
 rep("${online ? `<i class=\"dot ${S.online.has(x.id) ? '' : 'off'}\"></i>` : ''}</div>", "${online ? `<i class=\"dot ${S.online.has(x.id) ? '' : 'off'}\"></i>` : ''}${pk ? packetHolderBadge() : ''}</div>")
 # Premium artwork and audio are presentation only, shared by native and both web builds.

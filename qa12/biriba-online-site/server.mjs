@@ -152,11 +152,11 @@ function canCreate(req){
 async function handler(req,env){
   const u=new URL(req.url),path=u.pathname;
   if(req.method==='GET'&&(path==='/'||path==='/index.html'))return new Response(SITE_HTML,{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':SITE_CSP}});
-  if(!['/api/create','/api/join','/api/state','/api/action','/api/profile','/api/cosmetics','/api/comment'].includes(path))return err(404,'not_found','الصفحة مش موجودة.');
+  if(!['/api/create','/api/join','/api/state','/api/action','/api/profile','/api/cosmetics','/api/comment','/api/botStart','/api/botResult'].includes(path))return err(404,'not_found','الصفحة مش موجودة.');
   if(req.method!==(path==='/api/state'||path==='/api/profile'?'GET':'POST'))return err(405,'method','الطلب ده غير متاح.');
   if(req.method==='POST'&&req.headers.get('sec-fetch-site')==='cross-site')return denied();
   const db=env.DB,v=req.method==='POST'?await body(req):{code:u.searchParams.get('code')};
-  if(path==='/api/profile'||path==='/api/cosmetics')return economy(req,path,db,v);
+  if(['/api/profile','/api/cosmetics','/api/botStart','/api/botResult'].includes(path))return economy(req,path,db,v);
   if(path==='/api/create'){
     const name=txt(v.name,16),token=pickKey(v.token);if(!name||!token)return invalid();
     if(!canCreate(req))return err(429,'rate','استنى دقيقة قبل ما تعمل ترابيزة تانية.');

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import worker from './dist/server/index.js';
 const sql=new DatabaseSync(':memory:');
-for(const f of ['0000_rooms.sql','0001_room_expiry.sql','0002_match_rewards.sql','0003_purchases.sql','0004_equipped.sql','0005_quick_comments.sql','0006_daily_win_rewards.sql'])sql.exec(readFileSync('drizzle/'+f,'utf8'));
+for(const f of ['0000_rooms.sql','0001_room_expiry.sql','0002_match_rewards.sql','0003_purchases.sql','0004_equipped.sql','0005_quick_comments.sql','0006_daily_win_rewards.sql','0007_bot_matches.sql'])sql.exec(readFileSync('drizzle/'+f,'utf8'));
 const DB={prepare(q){return {bind(...p){return {first:async()=>sql.prepare(q).get(...p)??null,run:async()=>({meta:sql.prepare(q).run(...p)}),all:async()=>({results:sql.prepare(q).all(...p)})};}}},async batch(stmts){sql.exec('BEGIN');try{const out=[];for(const st of stmts)out.push(await st.run());sql.exec('COMMIT');return out;}catch(e){sql.exec('ROLLBACK');throw e;}}};
 const token=i=>String(i).padStart(64,'0');
 async function req(path, json, key) {
@@ -345,3 +345,33 @@ for(const [n,sizes] of [[0,[0]],[9,[9]],[10,[10]],[11,[6,5]],[12,[6,6]],[20,[10,
  assert.deepEqual(Array.from(fan.flat()),hand);
 }
 console.log('PASS: second hand row starts at 11, balances both rows and keeps every card in order');
+{
+  // Games against the computer: smaller rewards, one claim per ticket, minimum length, daily cap.
+  const bot=token(91),other=token(92),realNow=Date.now;let clock=Date.parse('2026-12-11T10:00:00Z');
+  try{
+    Date.now=()=>clock;
+    const start=async(level='pro',key=bot)=>(await req('/api/botStart',{level},key)).data.match;
+    assert.equal((await req('/api/botStart',{level:'pro'})).status,403);
+    assert.equal((await req('/api/botStart',{level:'godlike'},bot)).status,400);
+    let m=await start();
+    assert.match(m,/^[0-9a-f]{24}$/);
+    assert.equal((await req('/api/botResult',{match:m,win:true},bot)).data.error,'too_fast');
+    clock+=3*60*1000;
+    assert.equal((await req('/api/botResult',{match:m,win:true},other)).status,404); // someone else's ticket
+    const won=(await req('/api/botResult',{match:m,win:true},bot)).data;
+    assert.deepEqual(won.reward,{xp:50,gold:25});
+    assert.equal(won.profile.xp,50);assert.equal(won.profile.gold,25);
+    assert.equal((await req('/api/botResult',{match:m,win:true},bot)).status,404); // paid once
+    m=await start('easy');clock+=3*60*1000;
+    assert.deepEqual((await req('/api/botResult',{match:m,win:false},bot)).data.reward,{xp:5,gold:3});
+    for(let i=2;i<10;i++){m=await start('medium');clock+=3*60*1000;assert.equal((await req('/api/botResult',{match:m,win:true},bot)).status,200);}
+    m=await start('pro');clock+=3*60*1000;
+    assert.equal((await req('/api/botResult',{match:m,win:true},bot)).data.error,'daily_cap');
+    const p=(await req('/api/profile',null,bot)).data;
+    assert.equal(p.xp,50+5+8*30);assert.equal(p.gold,25+3+8*15+p.levelBonusGold);
+    clock+=24*60*60*1000;
+    m=await start('hard');clock+=3*60*1000;
+    assert.deepEqual((await req('/api/botResult',{match:m,win:true},bot)).data.reward,{xp:40,gold:20}); // new Cairo day
+  }finally{Date.now=realNow;}
+  console.log('PASS: computer matches pay less, once per ticket, after three minutes, up to ten a day, and add to XP and gold');
+}

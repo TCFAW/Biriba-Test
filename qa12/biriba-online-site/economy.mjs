@@ -26,7 +26,8 @@ function cairoDay(at=Date.now()){
   return [parts.year,parts.month,parts.day].join('-');
 }
 const PROFILE_BALANCE_SQL=`WITH thresholds(xp) AS (VALUES ${MINOR_LEVEL_XP.map(x=>'('+x+')').join(',')}),
-  reward AS (SELECT COALESCE(SUM(xp),0) AS xp,COALESCE(SUM(gold),0) AS base FROM match_rewards WHERE profile=?1)
+  reward AS (SELECT (SELECT COALESCE(SUM(xp),0) FROM match_rewards WHERE profile=?1)+(SELECT COALESCE(SUM(xp),0) FROM bot_matches WHERE profile=?1) AS xp,
+    (SELECT COALESCE(SUM(gold),0) FROM match_rewards WHERE profile=?1)+(SELECT COALESCE(SUM(gold),0) FROM bot_matches WHERE profile=?1) AS base)
   SELECT xp,base+(SELECT COUNT(*)*25 FROM thresholds WHERE thresholds.xp<=reward.xp)
   +(SELECT COALESCE(SUM(gold),0) FROM daily_win_rewards WHERE profile=?1)
   -(SELECT COALESCE(SUM(gold),0) FROM purchases WHERE profile=?1) AS gold FROM reward`;
@@ -41,11 +42,37 @@ async function profileView(db,profile){
   const milestones=Object.entries(STORE).filter(([,item])=>item[2]&&state.level>=item[2]).map(([id])=>id);
   return {xp,...state,gold:balances.gold||0,gems:0,dailyWinClaimed:!!daily,owned:[...new Set([...bought.results.map(x=>x.item),...milestones])],equipped:{...PROFILE_DEFAULT,...Object.fromEntries(shown.results.map(x=>[x.category,x.item]))}};
 }
+// Games against the computer run on the phone, so the server cannot see them. They pay less than
+// online matches, only once per ticket, only after a real match length, and only a few times a day.
+const BOT_REWARD={easy:[20,10,5,3],medium:[30,15,10,4],hard:[40,20,15,5],pro:[50,25,20,6]}; // win xp, win gold, loss xp, loss gold
+const BOT_MIN_MS=3*60*1000, BOT_MAX_MS=24*60*60*1000, BOT_DAILY=10, BOT_STARTS_DAILY=60;
+async function botMatch(db,path,profile,v){
+  const now=Date.now();
+  if(path==='/api/botStart'){
+    const level=Object.hasOwn(BOT_REWARD,v.level)?v.level:null;if(!level)return invalid();
+    const opened=await db.prepare('SELECT COUNT(*) AS n FROM bot_matches WHERE profile=? AND started_at>?').bind(profile,now-24*60*60*1000).first();
+    if((opened?.n||0)>=BOT_STARTS_DAILY)return err(429,'rate','استنى شوية قبل ماتش تاني.');
+    const match=randomId();
+    await db.prepare('INSERT INTO bot_matches(profile,match,level,started_at) VALUES (?,?,?,?)').bind(profile,match,level,now).run();
+    if(secureRnd()<0.05)await db.prepare('DELETE FROM bot_matches WHERE claimed_at IS NULL AND started_at<?').bind(now-BOT_MAX_MS).run().catch(()=>{});
+    return reply({match});
+  }
+  if(typeof v.match!=='string'||!/^[0-9a-f]{24}$/.test(v.match)||typeof v.win!=='boolean')return invalid();
+  const row=await db.prepare('SELECT level,started_at,claimed_at FROM bot_matches WHERE profile=? AND match=?').bind(profile,v.match).first();
+  if(!row||row.claimed_at!=null||now-row.started_at>BOT_MAX_MS)return err(404,'no_match','الماتش ده مش متسجل.');
+  if(now-row.started_at<BOT_MIN_MS)return err(409,'too_fast','الماتش ده كان أقصر من إنه ياخد جايزة.');
+  const [wx,wg,lx,lg]=BOT_REWARD[row.level],xp=v.win?wx:lx,gold=v.win?wg:lg,day=cairoDay(now);
+  const res=await db.prepare('UPDATE bot_matches SET claimed_at=?1,day=?2,xp=?3,gold=?4 WHERE profile=?5 AND match=?6 AND claimed_at IS NULL AND (SELECT COUNT(*) FROM bot_matches WHERE profile=?5 AND day=?2)<?7')
+    .bind(now,day,xp,gold,profile,v.match,BOT_DAILY).run();
+  if(!res.meta.changes)return err(429,'daily_cap','خدت أقصى جوايز ماتشات الكمبيوتر النهارده. كمّل أونلاين!');
+  return reply({reward:{xp,gold},profile:await profileView(db,profile)});
+}
 async function economy(req,path,db,v){
   const token=(req.headers.get('authorization')||'').match(/^Bearer ([A-Za-z0-9_-]{32,128})$/)?.[1];
   if(!token)return denied();
   const profile=await hash('profile:'+token);
   if(path==='/api/profile')return reply(await profileView(db,profile));
+  if(path==='/api/botStart'||path==='/api/botResult')return botMatch(db,path,profile,v);
   if(typeof v.id!=='string'||!Object.hasOwn(STORE,v.id)||!['buy','equip'].includes(v.action))return invalid();
   const [category,price,unlockLevel]=STORE[v.id];
   if(unlockLevel){

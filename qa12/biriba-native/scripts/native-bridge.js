@@ -1,7 +1,7 @@
 /* Native transport is limited to Biriba's fixed HTTPS API. No remote app code. */
 const BiribaNative = (() => {
   const origin = 'https://biriba-online-beta.typical-weaver.workers.dev';
-  const routes = new Set(['/api/create','/api/state','/api/join','/api/action','/api/profile','/api/cosmetics','/api/comment']);
+  const routes = new Set(['/api/create','/api/state','/api/join','/api/action','/api/profile','/api/cosmetics','/api/comment','/api/botStart','/api/botResult']);
   const plugin = name => {
     const cap = globalThis.Capacitor;
     if (!cap?.isNativePlatform?.()) return null;

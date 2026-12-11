@@ -1025,7 +1025,7 @@ const S = {
   sheet: null, ai: false, level: ls.get('biriba.level') || 'medium', botMoving: false, botFor: -1, botFails: 0,
   teamDraft: ['', ''], playerDraft: ['', '', '', ''],
   fresh: new Set(), prevHand: null, handKey: '', hideOv: false,
-  timer: +ls.get('biriba.timer') || 60, mark: null, markAt: 0,
+  timer: +ls.get('biriba.timer') || 60, mark: null, markAt: 0, paused: false, pausedAt: 0,
 };
 ls.set('biriba.id', S.me.id);
 
@@ -1076,7 +1076,8 @@ function timeLeft() {
   if (!G || !G.timer || G.status !== 'playing' || !r || !r.tAt) return null;
   const x = G.seats[r.turn];
   if (!x || x.bot || (S.mode === 'local' && !S.ai && S.cover)) return null;
-  return Math.max(0, Math.ceil(G.timer - (Date.now() - r.tAt) / 1000));
+  // while paused the clock stands still: add back the time spent paused
+  return Math.max(0, Math.ceil(G.timer - (Date.now() - r.tAt) / 1000 + (S.paused ? (Date.now() - S.pausedAt) / 1000 : 0)));
 }
 // where the selected cards may go: our melds, our ground (a new meld) or the pile (a discard)
 function targets(sel = [...S.sel]) {
@@ -1210,6 +1211,7 @@ function gameView() {
   let h = `<div class="g ${showHand ? '' : 'nohand'}">
   <header class="gbar">
     <button class="ib" data-act="menu" aria-label="القايمة">☰</button>
+    ${local && S.ai && G.status === 'playing' ? '<button class="ib" data-act="pauseGame" aria-label="وقّف الماتش مؤقتًا">⏸</button>' : ''}
     ${[0,1].map(t => `<span class="sp t${t}"><bdi class="team-caption" title="${esc(tName(t))}">${esc(tName(t))}</bdi><b>${AR(G.scores[t])}</b></span>`).join('')}
     <span class="trc ${tr === 1 || tr === 2 ? 'rd' : ''}" title="${tr < 0 ? 'من غير قاطوع الجولة دي' : 'القاطوع'}" aria-label="${tr < 0 ? 'من غير قاطوع' : 'القاطوع'}">${B.trumpSym(tr)}</span>
     <span class="flex"></span>
@@ -1242,7 +1244,9 @@ function gameView() {
     h += `<footer class="handbar ${myTurn ? 'mine' : ''} ${r.pkHolder[myT] === vs ? 'pk' : ''}" style="--rows:${rows.length}"><div class="hand2" role="group" aria-label="ورقك">${rows.map(row => `<div class="hrow">${row.map(cardH).join('')}</div>`).join('')}</div></footer>`;
   } else h += `<footer class="handbar"><div class="spec">${S.mode === 'online' && S.seat < 0 ? 'إنت بتتفرج — الأماكن كلها محجوزة' : ''}</div></footer>`;
   h += '</div>';
-  if (S.sheet) h += sheetView(myT);
+  if (S.paused) h += `<div class="ov"><div class="sheet" style="text-align:center"><h2>الماتش واقف</h2>
+    <p>الكمبيوتر مستنيك والوقت متوقف.</p><button class="btn pri" data-act="resumeGame">كمّل</button></div></div>`;
+  else if (S.sheet) h += sheetView(myT);
   else if (G.status === 'roundEnd' || G.status === 'over') h += resultView();
   else if (local && !S.ai && S.cover) h += `<div class="ov"><div class="sheet" style="text-align:center"><h2>دور ${esc(nameOf(r.turn))}</h2>
     <p>سلّم الموبايل لـ${esc(nameOf(r.turn))} من غير ما حد يبص على الورق.</p><button class="btn pri" data-act="reveal">أنا جاهز — ورّيني ورقي</button></div></div>`;
@@ -1529,7 +1533,7 @@ function firstOnline() {
 let upBusy = null;
 async function timeUp() {
   const G = S.G;
-  if (!G || upBusy || S.busy || S.botMoving || G.status !== 'playing') return;
+  if (!G || upBusy || S.busy || S.botMoving || S.paused || G.status !== 'playing') return;
   const {turn: seat, tAt} = G.r, x = G.seats[seat];
   if (!x || x.bot || !tAt || !G.timer) return;
   const mine = S.mode === 'local' ? (S.ai ? seat === 0 : !S.cover) : seat === S.seat;
@@ -1571,9 +1575,24 @@ function stepDelay(prev, next, last) {
   return j(700, 1200);
 }
 let botTimer = null, botToken = 0;
+const canPause = () => S.mode === 'local' && S.ai && S.G && S.G.status === 'playing';
+function pauseGame() {
+  if (!canPause() || S.paused) return;
+  // stop a computer in the middle of its turn; it plans again from the same spot on resume
+  botToken++; clearTimeout(botTimer); S.botMoving = false; S.botFor = -1;
+  S.paused = true; S.pausedAt = Date.now(); S.sheet = null; S.sel.clear(); S.mark = null;
+  saveLocal(); render();
+}
+function resumeGame() {
+  if (!S.paused) return;
+  S.paused = false;
+  if (S.G && S.G.r && S.G.r.tAt) S.G.r.tAt += Date.now() - S.pausedAt;
+  onState();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && canPause()) pauseGame(); });
 function scheduleBots() {
   const G = S.G;
-  if (!G || G.status !== 'playing' || S.botMoving) return;
+  if (!G || G.status !== 'playing' || S.botMoving || S.paused) return;
   const s = G.r.turn, x = G.seats[s];
   if (!x || !x.bot) { S.botFor = -1; return; }
   if (S.botFor === G.v) return;
@@ -1711,7 +1730,7 @@ async function lockedAct(a) {
 
 function closeTable() {
   S.busy = false; upBusy = null;
-  botToken++; clearTimeout(botTimer); S.botMoving = false; S.botFor = -1; S.ai = false;
+  botToken++; clearTimeout(botTimer); S.botMoving = false; S.botFor = -1; S.ai = false; S.paused = false;
   if (S.unsub) { try { S.unsub(); } catch {} S.unsub = null; }
   if (S.nroom) { S.nroom.leave().catch(() => {}); S.nroom = null; }
   S.G = null; S.ref = null; S.code = ''; S.loading = false; S.missing = false; S.note = ''; S.online = new Set(); S.sel.clear(); S.hideOv = false; S.sheet = null; S.mark = null; S.prevHand = null; S.handKey = ''; S.fresh.clear();
@@ -1913,6 +1932,8 @@ document.addEventListener('click', e => {
     case 'ai': startLocal(true); break;
     case 'lvl': S.level = el.dataset.l; ls.set('biriba.level', S.level); render(); break;
     case 'help': S.sheet = 'help'; render(); if (S.mode === 'home') { window.scrollTo(0,0); $('.back-rules')?.focus({preventScroll:true}); } break;
+    case 'pauseGame': pauseGame(); break;
+    case 'resumeGame': resumeGame(); break;
     case 'menu': S.sheet = 'menu'; render(); break;
     case 'score': S.sheet = 'score'; render(); break;
     case 'closeSheet':

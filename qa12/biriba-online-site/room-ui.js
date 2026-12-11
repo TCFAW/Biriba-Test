@@ -96,7 +96,6 @@ function armPoll(link, after = 1450) {
 }
 async function connectRoom(kind, rawCode) {
   if (S.busy || S.mode !== 'home') return;
-  if(betaActive){toast('اقفل وضع التجربة من الإعدادات علشان تلعب أونلاين');return;}
   void refreshMatchLevel();
   const code = normalizeRoom(rawCode);
   if (kind !== 'resume' && !saveName()) return;

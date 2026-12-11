@@ -35,7 +35,7 @@ function setAvatarSymbol(symbol){
 }
 function avatarBody(preview=null) {
  const chosen=(preview&&preview!=='avatar-default')?preview:
-   (betaActive||cosAvatarMode==='store')?(cosProfile?.equipped.avatar||(betaActive?betaWallet?.equipped?.avatar:readCosmetics()?.avatar)):null;
+   cosAvatarMode==='store'?(cosProfile?.equipped.avatar||readCosmetics()?.avatar):null;
  const premium=AVATAR_SHOP.find(([id])=>id===chosen);
  if(premium)return '<span class="avatar-glyph">'+premium[2]+'</span>';
  if(cosAvatarMode==='photo'&&cosPhoto)return '<img class="avatar-photo" src="'+cosPhoto+'" alt="">';
@@ -75,12 +75,11 @@ function acceptCosmetics(p){
  if(!p||!Array.isArray(p.owned)||!p.equipped||![p.xp,p.level,p.gold,p.gems].every(n=>Number.isFinite(n)&&n>=0))throw Error('invalid profile');
  const equipped=validEquipped(p.equipped);if(cosProfile?.equipped.avatar!==equipped.avatar)avatarRevision++;
  cosProfile={...p,equipped};
- if(!betaActive)ls.set('biriba.cos.equipped',JSON.stringify(cosProfile.equipped));
+ ls.set('biriba.cos.equipped',JSON.stringify(cosProfile.equipped));
  applyCosmetics(cosProfile.equipped);
 }
 async function refreshCosmetics(){
  if(cosBusy)return;
- if(betaActive){acceptCosmetics(betaProfile());cosPreview={...cosProfile.equipped};cosNotice='';repaintCosmetics();return;}
  if(!ROOM_API){acceptCosmetics({owned:[],equipped:validEquipped(readCosmetics()),xp:0,level:1,gold:0,gems:0});cosPreview={...cosProfile.equipped,avatar:cosAvatarMode==='store'?cosProfile.equipped.avatar:'avatar-default'};repaintCosmetics();return;}
  cosBusy=true;cosNotice='';repaintCosmetics();
  try{acceptCosmetics(await roomFetch('/api/profile',null,profileToken()));cosPreview={...cosProfile.equipped,avatar:cosAvatarMode==='store'?cosProfile.equipped.avatar:'avatar-default'};}
@@ -92,13 +91,6 @@ async function changeCosmetic(action,id){
  if(!item||!cosProfile||cosBusy||!onCosPage())return;
  if(action==='buy'&&(item.unlock||cosOwns(item)||cosProfile.gold<item.price))return;
  if(action==='equip'&&!cosOwns(item))return;
- if(betaActive){
-  if(action==='buy'){betaWallet.owned.push(id);betaWallet.gold-=item.price;}
-  else{betaWallet.equipped[item.group]=id;}
-  saveBeta();acceptCosmetics(betaProfile());cosPreview={...cosProfile.equipped};
-  cosNotice=action==='buy'?'اتضافت لمقتنياتك. دوس «استخدم» عشان تظهر في اللعب.':'اتحفظ اختيارك.';
-  repaintCosmetics();return;
- }
  if(!ROOM_API){cosProfile.equipped[item.group]=id;acceptCosmetics(cosProfile);cosNotice='اتحفظ اختيارك.';repaintCosmetics();return;}
  cosBusy=true;cosNotice='';repaintCosmetics();
  try{acceptCosmetics(await roomFetch('/api/cosmetics',{action,id},profileToken()));if(action==='equip'&&item.group==='avatar'){setAvatarMode(id==='avatar-default'?'symbol':'store');cosPreview.avatar=id;}cosNotice=action==='buy'?'اتضافت لمقتنياتك. دوس «استخدم» عشان تظهر في اللعب.':'اتحفظ اختيارك.';}
@@ -113,7 +105,7 @@ function openCosmetics(page){
  if(!wasOn)refreshCosmetics();
 }
 function cosButton(item){
- const owned=cosOwns(item),eq=cosProfile?.equipped[item.group]===item.id&&(item.group!=='avatar'||betaActive||cosAvatarMode==='store');
+ const owned=cosOwns(item),eq=cosProfile?.equipped[item.group]===item.id&&(item.group!=='avatar'||cosAvatarMode==='store');
  const locked=item.unlock&&!owned;
  const text=locked?(language==='en'?'Unlocks at level ':'بيتفتح عند ليفل ')+AR(item.unlock):eq?'مُستخدَم':owned?'استخدم':`اشتري بـ ${AR(item.price)} دهب`;
  const disabled=locked||eq||cosBusy||!cosProfile||(!owned&&cosProfile.gold<item.price);
@@ -127,9 +119,7 @@ function cosmeticsView(){
  <h2>${store?'متجر بريبا':'إعدادات المظهر'}</h2>
  ${cosProfile?`<dl class="cos-wallet"><div><dt>المستوى</dt><dd>${AR(cosProfile.level)}</dd></div><div><dt>الخبرة</dt><dd>${AR(cosProfile.xp)}</dd></div><div><dt>الدهب</dt><dd>${AR(cosProfile.gold)}</dd></div><div><dt>الجواهر</dt><dd>${AR(cosProfile.gems)}</dd></div></dl>`:''}
  ${progressionView()}
- ${betaActive?'<p class="beta-tag">رصيد تجريبي</p>':''}
- <p class="note">${!ROOM_API&&!betaActive?'نسخة الأوفلاين: جرّب المعاينات هنا، والشراء بالدهب من نسخة الأونلاين.':store&&!betaActive?'في الماتش الأونلاين المكتمل: ٥٠ دهب للفوز، ١٥ للخسارة، و٢٥ زيادة لأول فوز النهارده. لازم لاعبين حقيقيين على الأقل.':!store?'الصورة بتتحفظ على الجهاز ده بس ومش بتتشاف عند باقي اللاعيبة.':''}</p>
- ${!store?betaView():''}
+ <p class="note">${!ROOM_API?'نسخة الأوفلاين: جرّب المعاينات هنا، والشراء بالدهب من نسخة الأونلاين.':store?'في الماتش الأونلاين المكتمل: ٥٠ دهب للفوز، ١٥ للخسارة، و٢٥ زيادة لأول فوز النهارده. لازم لاعبين حقيقيين على الأقل. ضد الكمبيوتر: من ١٠ لـ٢٥ دهب للفوز حسب المستوى، لحد ١٠ ماتشات في اليوم.':!store?'الصورة بتتحفظ على الجهاز ده بس ومش بتتشاف عند باقي اللاعيبة.':''}</p>
  <div class="cos-preview" data-table="${cosPreview.table}" data-back="${cosPreview.back}" data-frame="${cosPreview.frame}" aria-label="معاينة الشكل"><div>${avatarBadge("profile-preview",cosPreview.avatar)}<b>${name}</b></div><div class="cd back" aria-hidden="true"></div><small>معاينة</small></div>
  <p class="note cos-status" role="status">${cosBusy?'ثواني…':cosNotice}</p>
  ${!cosBusy&&!cosProfile?'<button class="btn" data-act="cosRetry">حاول تاني</button>':''}
